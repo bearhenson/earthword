@@ -2,7 +2,19 @@
 
 ![Earthword logo](brand/logo.png)
 
-As of 17 December 2026. Notion is the master copy of this file.
+As of 20 December 2026. Notion is the master copy of this file.
+
+## Current review: responsive design
+
+Scott selected A plus C: phone usability first, while preserving scenery around a centered card on larger screens. The implementation is on codex/responsive-design-audit; local checkpoint 20bc8eb contains the first iteration. It has not been pushed, merged or released. DESIGN.md records the direction; docs/DESIGN-AUDIT.md records the audit and test evidence.
+
+- [x] Audit representative phone, tablet and laptop viewports.
+- [x] Implement the first iteration and verify its fitting logic and browser layout.
+- [ ] Scott tests iPhone 13 mini, iPad mini 6 and the 13-inch MacBook Air, including rotation, Bigger text, Safari bars, dark mode and home-screen mode.
+- [ ] Review scrolling guesses and landscape controls; iterate on Scott's feedback.
+- [ ] After approval, push the review branch, review the pull request and authorize merge to main.
+
+The shipped-feature inventory below describes the live baseline; local improvements remain under review until release.
 
 ## Vision and principles
 

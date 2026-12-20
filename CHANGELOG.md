@@ -4,6 +4,9 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ## Unreleased
 
+### Added
+- Shared documentation review and handoff rules for Codex and Claude, with a design document and explicit local-versus-live status.
+
 ### Changed
 - Larger phone controls and readable puzzle tiles: short screens scroll the guesses and follow the current row instead of shrinking the letters.
 - A compact phone header, larger tablet-landscape keys and a centered game card that keeps the surrounding scenery visible.

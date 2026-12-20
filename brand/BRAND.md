@@ -40,6 +40,10 @@ Letters are Fredoka Bold, white, centred on each tile. In the SVG files the lett
 - **Don't** stretch it, recolour the tiles, swap the order, put Earth in a different tile, add outlines or drop shadows, or set "Earthword" in another font beside it.
 - **Do** keep it joyful and hopeful, like the game.
 
+## Responsive use in local review
+
+The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. These layout changes are local review work, not a released brand redesign. DESIGN.md owns the broader interface direction.
+
 ## Rebuilding the files
 
 Every file comes from one script, so a change to the design happens in one place.

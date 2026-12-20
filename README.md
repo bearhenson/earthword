@@ -6,6 +6,8 @@ A daily five-letter climate and nature word game for kids and families, made to 
 
 **Play it here:** https://bearhenson.github.io/earthword/
 
+The responsive improvements described here are implemented on codex/responsive-design-audit and await device review; the live site still follows main. See DESIGN.md for the approved direction and docs/DESIGN-AUDIT.md for review status.
+
 ## How to play
 
 Guess the word in six tries. After each guess the tiles change colour:
