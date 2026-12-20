@@ -2,6 +2,8 @@
 
 ![Earthword logo](brand/logo.png)
 
+**A little word. A bigger world.**
+
 A daily five-letter climate and nature word game for kids and families, made to spark joy and invite action to protect our common home.
 
 **Play it here:** https://bearhenson.github.io/earthword/
@@ -11,6 +13,12 @@ Scott approved the responsive and design-quality improvements for release on 20 
 ## Local design-quality review
 
 The review branch now gives short boards an explicit scrolling cue, puts Let's play near the top of Help, keeps keyboard focus inside dialogs and on keyboard-activated letter keys, and improves text contrast in both themes and colour-blind mode. The playful tiles, nature scenes, facts and optional quests remain central. These changes are included in the approved release; see docs/DESIGN-AUDIT.md for evidence and pending device/accessibility checks.
+
+## Local review: guide tabs and tagline
+
+On codex/help-about-credits, the ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash and its photographers, repeats the loaded photo's attribution, and links to Pale Blue's Zen sound research. About connects daily play with Project Drawdown, Regeneration.org and Pachamama Alliance's introduction to four levels of action.
+
+Scott approved the tagline “A little word. A bigger world.” It appears in the rebuilt full logo, share artwork, Help, About, wider game headers and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. This iteration is local and awaits Scott's review; the live site remains unchanged.
 
 ## How to play
 

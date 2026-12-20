@@ -46,6 +46,10 @@ Earthword is a game at heart. Preserve joyful tiles, nature, hopeful facts, live
 
 Use `python3 tools/serve.py` for the HTTPS preview, following `docs/LOCAL-HTTPS.md`. Certificates and private keys stay in `~/Library/Application Support/Earthword Preview/`, never in Git or Notion. Only the public CA certificate may be transferred to Scott's devices. Serve the selected public assets, never the repository or certificate directory itself. Ask Scott to complete device profile installation and trust locally; do not collect device passcodes. Keep device trust and acceptance checks marked pending until verified.
 
+## Earthword tagline
+
+Scott approved “A little word. A bigger world.” as the Earthword tagline. Use the exact wording and punctuation and follow brand/BRAND.md for full-logo, share-image and compact-mark placements. Current Help-tab and tagline work is on codex/help-about-credits for local review; do not release it without Scott's approval.
+
 ## Logo and brand
 
 The Earthword logo (EARTH over WORD on game tiles, with Earth as the O) and its rules are in `brand/BRAND.md`. Use the files in `brand/` rather than redrawing the logo, and change the design only in `brand/build.py`, then rebuild every file as BRAND.md explains.

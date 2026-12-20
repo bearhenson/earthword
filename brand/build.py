@@ -20,6 +20,19 @@ def glyph(ch,size=50,cx=50,base=62):
     pen=SVGPathPen(GS);g.draw(TransformPen(pen,(k,0,0,-k,cx-w/2,base)))
     return pen.getCommands()
 
+TAGLINE='A little word. A bigger world.'
+def tagline():
+    """Outlined lettering stays readable without a font download."""
+    size=32
+    widths=[GS[CMAP[ord(ch)]].width*size/UPM for ch in TAGLINE]
+    assert sum(widths)<=500, 'Tagline must fit the logo with comfortable side margins'
+    x=(540-sum(widths))/2
+    paths=[]
+    for ch,width in zip(TAGLINE,widths):
+        paths.append(glyph(ch,size,x+width/2,269))
+        x+=width
+    return '<rect x="0" y="234" width="540" height="54" rx="18" fill="#28773b"/><path fill="#fff" d="'+''.join(paths)+'"/>'
+
 def earth(i,x=0,y=0,s=100,detail=True):
     k=s/100
     clouds=(f'<rect width="100" height="100" filter="url(#{i}n)" opacity=".95"/><g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#{i}b)" opacity=".55"><path d="M22 22c10-7 24-8 32-3s6 13-2 14-11-5-6-8" stroke-width="2.4"/><path d="M66 42c7-2 13 1 14 7s-4 9-9 7" stroke-width="2"/></g>' if detail else
@@ -58,9 +71,9 @@ def appicon(p):
 X='xmlns="http://www.w3.org/2000/svg"'
 here=os.path.dirname(os.path.abspath(__file__));root=os.path.dirname(here)
 def w(path,body): open(path,'w').write(body+'\n');print('wrote',os.path.relpath(path,root))
-w(f'{here}/logo.svg',f'<svg {X} viewBox="0 0 540 214" role="img" aria-label="Earthword">{board("b")}</svg>')
+w(f'{here}/logo.svg',f'<svg {X} viewBox="0 0 540 288" role="img" aria-label="Earthword. {TAGLINE}">{board("b")}{tagline()}</svg>')
 w(f'{here}/mark.svg',f'<svg {X} viewBox="0 0 100 100" role="img" aria-label="Earthword">{icontile("m")}</svg>')
 w(f'{here}/mark-small.svg',f'<svg {X} viewBox="0 0 100 100" role="img" aria-label="Earthword">{icontile("s",False)}</svg>')
 w(f'{here}/app-icon.svg',f'<svg {X} viewBox="0 0 100 100" width="1024" height="1024">{appicon("a")}</svg>')
-w(f'{here}/banner.svg',f'<svg {X} viewBox="0 0 1200 630" width="1200" height="630"><defs><radialGradient id="bg" cx="50%" cy="35%" r="110%"><stop offset="0" stop-color="#1a3360"/><stop offset=".7" stop-color="#050a14"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><g transform="translate(150 95) scale(1.6667)">{board("o")}</g></svg>')
+w(f'{here}/banner.svg',f'<svg {X} viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Earthword. {TAGLINE}"><defs><radialGradient id="bg" cx="50%" cy="35%" r="110%"><stop offset="0" stop-color="#1a3360"/><stop offset=".7" stop-color="#050a14"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><g transform="translate(150 75) scale(1.6667)">{board("o")}{tagline()}</g></svg>')
 w(f'{root}/icon.svg',f'<svg {X} viewBox="0 0 100 100">{icontile("f")}</svg>')

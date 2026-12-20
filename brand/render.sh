@@ -9,10 +9,11 @@ shot() { # svg width height out.png
   "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --default-background-color=00000000 \
     --window-size="$2,$3" --screenshot="$4" "file://$PWD/_r.html" >/dev/null 2>&1
 }
-shot logo.svg 1080 428 logo.png
+shot logo.svg 1080 576 logo.png
 shot mark.svg 512 512 mark.png
 shot app-icon.svg 1024 1024 app-icon-1024.png
 shot banner.svg 1200 630 banner.png
+cp banner.png ../og.png
 rm -f _r.html
-echo "Rendered logo.png, mark.png, app-icon-1024.png and banner.png."
+echo "Rendered logo.png, mark.png, app-icon-1024.png, banner.png and ../og.png."
 echo "Site icons: resize app-icon-1024.png to ../apple-touch-icon.png (180), ../icon-192.png and ../icon-512.png."

@@ -6,6 +6,14 @@ Scott's shared design and usability standard is mastered in Notion: Project Docs
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
 
+## Local review: guide and tagline
+
+Branch codex/help-about-credits adds three visible tabs to the ? dialog: How to Play, Credits and About. Use a familiar segmented appearance with labelled web tabs, one active panel, 44 px or taller targets, arrow/Home/End navigation and a single tab stop in the tab list. Close and tabs remain outside the scrolling content. Wider landscape panels use two columns for attribution cards; portrait stays stacked. Reopening Help returns to How to Play.
+
+Scott approved “A little word. A bigger world.” as Earthword's tagline. Preserve it exactly, including both periods. The full tile logo gains an outlined Fredoka tagline on a forest-green ribbon; compact Earth marks and app icons stay legible without tiny text. Use the lockup in Help, README and share artwork, and text in About and wider headers. The phone header prioritizes space for play. Brand rules and exports live in brand/BRAND.md.
+
+Browser checks covered phone, tablet and Mac sizes, Bigger text, keyboard navigation, scrolling, dark appearance and the updated logo. These are local checks, not physical Safari or VoiceOver certification. Scott's copy, artwork and actual-device review remain pending; no release is authorized for this branch.
+
 ## Current release state
 
 The live site follows main. Scott approved the A plus C responsive and design-quality work for release on 20 December 2026 after local review and confirmation of the balanced Mac fullscreen layout. The release includes the changes through checkpoint ed6b1b4. Remaining device/accessibility verification is documented below and in the audit; approval does not imply WCAG conformance. Historical measurements and iteration checks live in docs/DESIGN-AUDIT.md; implementation details belong in ARCHITECTURE.md and delivery status belongs in ROADMAP.md.

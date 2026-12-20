@@ -27,6 +27,16 @@ The website uses copies of these at the repo root: `icon.svg` (tab icon), `apple
 
 The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. In the approved 20 December 2026 release, game tiles and actions use forest green #28773B and absent-letter grey #626C65 for readable white text. Colour-blind fills use orange #AD4D0F and blue #236BA5. These game colours complement the unchanged logo palette; do not recolour the master logo assets. Forty solid text/background combinations are regression-checked across themes and colour-blind states, with full scene/device contrast review still pending.
 
+## Tagline and full logo lockup
+
+Scott's approved tagline is **A little word. A bigger world.** Keep that exact sentence case, punctuation and upbeat sense of discovery. It expresses the game's daily invitation to connect with Earth and friends; do not turn it into a claim of scientific or health benefit.
+
+The local branch codex/help-about-credits adds the tagline below the unchanged EARTH / W🌍RD tiles, in outlined Fredoka lettering on a forest-green #28773B ribbon with white text. The master full logo is 540 × 288 in SVG and 1080 × 576 in PNG. Use it at roughly 270 CSS px or larger when the tagline must be read comfortably. The 1200 × 630 banner includes the same lockup, and og.png is an exact copy of banner.png.
+
+Use the full lockup in Help, the README and share artwork. About uses the tagline as its opening line; wide game headers also show it as live text. Browser and app descriptions use the same wording. Compact phone headers, favicon, Earth mark and home-screen icons omit the tagline so they remain clear; never squeeze the sentence into an icon. The tagline ribbon protects white lettering in both light and dark surroundings. Existing tile colours and Earth artwork are unchanged.
+
+These assets and placements are implemented locally for Scott's review, not yet released. The About and Credits voice stays warm, hopeful and playful, with clear source attribution. See DESIGN.md and docs/DESIGN-AUDIT.md for interaction decisions and verification.
+
 ## Type
 
 Letters are Fredoka Bold, white, centred on each tile. In the SVG files the letters are already turned into shapes, so they look right even where Fredoka isn't installed. For words set next to the logo, use Fredoka (headings) and Nunito (body text), both free from Google Fonts.
@@ -35,14 +45,14 @@ Letters are Fredoka Bold, white, centred on each tile. In the SVG files the lett
 
 - **Keep the tile colours in this order:** grey, green, green, grey, green on top; green, Earth, gold, green below. It reads like a game in progress.
 - **Give it room.** Leave clear space around the logo of at least half a tile on every side.
-- **Mind the size.** Use the full logo at 160 px wide or more. Below that, use the Earth tile on its own.
+- **Mind the size.** Use the full tagline lockup at roughly 270 px wide or more. For smaller placements, use the Earth tile on its own.
 - **Light or dark both work.** The tiles carry their own colour, so the logo sits happily on white, on the game's scenes or on deep space blue. Avoid busy photos right behind it.
 - **Don't** stretch it, recolour the tiles, swap the order, put Earth in a different tile, add outlines or drop shadows, or set "Earthword" in another font beside it.
 - **Do** keep it joyful and hopeful, like the game.
 
 ## Responsive use in local review
 
-The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. These layout changes are local review work, not a released brand redesign. DESIGN.md owns the broader interface direction.
+The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. Those responsive layout changes shipped in the 20 December 2026 release. The new tagline lockup is a separate local review iteration. DESIGN.md owns the broader interface direction.
 
 Tablet and desktop headers also use a compact 28 px Earth mark, with the same name typography and 44 px controls, to leave more space for play. Landscape game and dialog panels can widen while keeping scenery around them. Brand assets are unchanged.
 

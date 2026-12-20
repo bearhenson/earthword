@@ -4,7 +4,11 @@
 
 As of 20 December 2026. Notion is the master copy of this file.
 
-## Current review: responsive design
+## Current local review: guide tabs and brand tagline
+
+codex/help-about-credits adds How to Play, Credits and About tabs, source attribution and Scott's approved tagline, “A little word. A bigger world.” Full logo and share artwork, Help, About, wide headers, page metadata and app descriptions are updated locally. The compact Earth icons stay unchanged. Keyboard/tab tests and representative browser checks pass; Scott's copy, artwork and device review are next. Do not push or merge this iteration until approved.
+
+## Responsive design release
 
 Scott selected A plus C: phone usability first, while preserving scenery around a centered card on larger screens. The implementation is on codex/responsive-design-audit; local checkpoint 20bc8eb contains the first iteration. Scott approved release through checkpoint ed6b1b4 on 20 December 2026 after local review and confirmation that Mac fullscreen placement looks better. DESIGN.md records the direction; docs/DESIGN-AUDIT.md records the audit and test evidence.
 

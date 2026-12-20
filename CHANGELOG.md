@@ -2,6 +2,17 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+### Added
+
+- How to Play, Credits and About tabs in the ? dialog, with keyboard navigation and persistent Close/tab controls.
+- Credits for Unsplash and the current photographer, Pale Blue's Zen sound research, Project Drawdown, Regeneration.org and Pachamama Alliance.
+
+### Changed
+
+- Adopted “A little word. A bigger world.” as Earthword's tagline in the full logo, share artwork, Help, About, wider header and page/app descriptions. Compact icons retain the Earth mark.
+
 ## 2026-12-20
 
 ### Design-quality review
