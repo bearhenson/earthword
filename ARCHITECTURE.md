@@ -36,6 +36,12 @@ Dialogs retain their existing focus handling and use a sticky Close button insid
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
 
+## Local accessibility and zoom recovery
+
+main uses safe centering with vertical overflow scrolling so high zoom does not strand input below the viewport. fit() gives the guesses wrapper the exact fitted tile width, preventing the cue from widening the flex column; it keeps a minimum of one tile row and a 96 px minimum landscape control window. Below 600 px width, the short-landscape split layout gives way to stacking. Help uses a compact Close/tab row below 361 px height so its scrollable body remains nonzero.
+
+node tools/test-fit.cjs now checks the one-row minimum and cue-wrapper width in addition to stable fitting and active-row scrolling. Browser viewport probes and actual Mac Safari zoom inspection supplement the fixtures. These are local changes on codex/accessibility-verification; mobile Safari and VoiceOver outcomes are tracked separately in the audit.
+
 ## Tabbed guide and tagline assets
 
 The existing Help overlay contains a fixed title/Close row and tab list, with one scrollable content region. A max-width:430px rule widens the phone guide using 8 px safe-area-aware side margins, 12 px sheet padding and 14 px card padding; larger layouts retain their existing dimensions. selectHelpTab() updates aria-selected, roving tabindex and hidden panels, resets content scroll and supports Left/Right/Home/End navigation. Reopening from ? selects How to Play. The shared dialog focus trap now excludes controls with negative tabindex. node tools/test-help.cjs checks selection and keyboard behavior; tools/test-dialog.cjs covers the roving-tab boundary.

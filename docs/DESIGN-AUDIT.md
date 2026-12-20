@@ -210,3 +210,39 @@ Browser checks: at 375 × 548 with Bigger text, Help's unboxed logo and Let's pl
 Scott approved the completed local experience and explicitly authorized final checks, Notion/Markdown synchronization and merge to main. This approval through ea36619 supersedes the local-only holds above; historical observations remain intact. Unverified accessibility and Safari checks remain follow-up gaps, not passes.
 
 Final checks passed: Help tabs, dialog focus, fitting, fullscreen/fallback, 40 palette contrast pairs, HTTPS public-file boundary, JavaScript/manifest syntax, tagline export dimensions and transform, absence of tagline rectangles, inline/master logo equality, banner/og equality and whitespace. The fresh Notion query and sync plan found all 16 Markdown mirrors aligned before release-status edits. PR #6 merged as d11cb50f4515804cb5e99bb7f4bdaef9b96877bd. GitHub Pages deployment 50677585295 completed successfully. The public index.html, og.png, full logo SVG/PNG, banner PNG and manifest exactly matched the reviewed files. Live How to Play, Credits and About tabs rendered correctly with no captured browser errors; computed tagline typography reports weight 500 and oblique 12deg. Local main was fast-forwarded to the merge. This release is live.
+
+## Accessibility verification: local review
+
+Branch codex/accessibility-verification, baseline released main at 3de46d6. Changes stay local. Scott selected iPhone 13 mini first; iOS/iPadOS versions are not yet recorded. VoiceOver has not been listened to or verified on either mobile device.
+
+### Findings and local fixes
+
+1. Mac Safari at confirmed 300% page zoom clipped the right side of the keyboard. A 488 × 258 browser probe with Bigger text and a hint reproduced it: the fitted board was 165 px wide, but the cue enlarged its wrapper to about 192 px, placing the keyboard's right edge at x492 in a 488 px window. fit() now constrains the wrapper width. Below 600 px, narrow landscape windows stack rather than forcing a 260 px controls column beside the board.
+2. Too little available height could reduce the board to a sliver and strand controls. A complete row is now retained; main can scroll vertically with safe top alignment when content exceeds its height. Side-by-side controls retain at least a 96 px scrolling window.
+3. At 320 × 180, Help's title and tabs left a zero-height content region. A compact Close/tab row below 361 px height leaves a 50 px content window in the checked Bigger text state; Let's play can be brought fully into view. The dialog's accessible name remains Explore Earthword in the browser accessibility tree. Actual VoiceOver announcement remains unverified.
+
+### Evidence and status
+
+| Check | Evidence | Status |
+| --- | --- | --- |
+| Mac Safari page zoom | Native Safari Page Menu confirmed 200% and 300%. The original 300% clipping was visually captured; after local changes the layout stacks and the rightmost P key is visible. Safari zoom was restored to 100% and the test tab closed. Native scroll-gesture automation failed, so full Mac Safari scrolling acceptance remains incomplete. | Partial |
+| Browser high-zoom probes | At 488 × 258, the game stacks with no horizontal main overflow and a 36 px board row; Delete can be brought into view. At 320 × 180, main width/content width both 320 px; Delete was reachable and compact Help retained its accessible name, Close and tabs. | Passed checked cases |
+| Normal layout regression | Checked Bigger text/hint states at 375 × 548, 812 × 320, 744 × 1000 and 1133 × 650 without horizontal main overflow. Tablet portrait board height 510 px; landscape 414 px. Phone portrait keys remain 48 px high. | Passed checked cases |
+| Code regressions | Fitting, Help tabs, dialog focus, fullscreen/fallback, palette contrast and HTTPS public-file boundary checks pass; whitespace check passes. | Passed |
+| iPhone 13 mini Safari 200% | Scott reported clipping, overlap or an unreachable control in the first zoom round. Asked for the affected screen/orientation and a refreshed test of the new local fixes. | Failed report; diagnosis/retest pending |
+| iPhone VoiceOver | Spoken names, selected tabs/switches, touch exploration, modal containment, guess/error/hint announcements and return to play. | Not yet tested |
+| iPad mini 6 Safari and VoiceOver | Same flows, both orientations, browser bars and multitasking where used. | Not yet tested |
+
+The in-app viewport probes are not browser zoom or iOS emulation certification. The game's Bigger text setting is not a substitute for a 200% text-resize test. These partial checks do not establish WCAG 2.2 AA conformance.
+
+### Device review procedure
+
+Use the trusted local URL https://Scotts-MacBook-Air-2.local:8443/ and refresh after each checkpoint. Record device/OS, orientation, browser zoom, Bigger text state, screen/action, expected result and what happened. Preserve existing progress; do not reset storage.
+
+1. With VoiceOver off, check Safari Page Menu zoom at 100% and 200%, then pinch zoom/pan. In portrait and landscape, inspect the puzzle with a hint, Settings and all three Help tabs. Verify every essential action is reachable by scrolling, content is readable, tabs and Close remain usable, and browser bars do not cover input. Restore the preferred zoom afterward.
+2. At 100%, enable VoiceOver through Settings > Accessibility > VoiceOver or the user's existing shortcut. Remember that swiping left/right moves focus, double-tapping activates, and three-finger swiping scrolls. Know how to turn it off first (the configured shortcut or Siri).
+3. Explore the ? control, dialog name, Close, tabs and each panel. Activate Credits/About and hear their selected state. Confirm the puzzle behind the modal is not navigable; close and verify return to the originating control. Check Settings switches announce their state and change it correctly.
+4. Enter a short guess and activate Enter: hear the error and retain the attempt. Enter a valid five-letter guess of the user's choice: hear letter feedback and the hint once, including when sound is muted. Explore the current row and Delete. Do not mark this passed from an accessibility-tree snapshot alone.
+5. Repeat on iPad mini 6, including both orientations. Combine VoiceOver and enlargement only after each works separately. For completion/results, clipboard and sharing, use an available completed round and avoid sending an invitation solely as a test.
+
+References: https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios, https://support.apple.com/guide/iphone/customize-your-safari-settings-iphb3100d149/26/ios/26, https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html and https://www.w3.org/WAI/WCAG22/Understanding/reflow.html. Safari menu labels vary by OS version.

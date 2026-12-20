@@ -73,7 +73,7 @@ h1{font:700 clamp(22px,5.5vw,30px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
 .btns{display:flex;flex:none;gap:8px}
 .icon{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font:700 19px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
 .icon svg{width:22px;height:22px}
-main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:safe center;overflow-y:auto;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 /* The card is see-through glass so the day's photo shows behind the board; a light blur keeps letters, hints and keys easy to read. */
 .card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex:none;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
 .side{display:contents}
@@ -138,6 +138,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 :root[data-big] #helpTabs button{font-size:19px}
 @media (min-width:800px) and (orientation:landscape){.help-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:430px){#helpOver{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}#helpOver .sheet{padding:12px}.help-card{padding:14px}}
+@media (max-height:360px){#helpOver .sheet{padding:12px}.help-top{position:absolute;right:12px;top:12px}.help-top h2{display:none}#helpTabs{margin:0 54px 8px 0}}
 #endOver .acts{margin-bottom:16px}
 [data-screen][hidden]{display:none}
 @media (max-width:699px){header [data-screen]{display:none}}
@@ -211,8 +212,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 @media (max-width:430px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:4px}.chip{padding:6px 10px 6px 6px;gap:6px}.globe{width:28px;height:28px}h1{font-size:21px}#sub{font-size:13px}.scn,.dl,.ds{display:none}main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.card{padding:10px 8px;gap:8px;border-radius:22px}.kr{gap:4px}.k{height:48px}#keys{gap:6px}#hint{padding:8px 10px}}
 @media (max-width:360px){.chip{padding-left:8px}.globe{display:none}h1{font-size:19px}}
 /* Phones on their side: board on the left, hint and keyboard on the right. */
-@media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
-@media (orientation:landscape) and (max-height:560px){.card{padding:8px 12px}.side{gap:6px;overflow-y:auto;overscroll-behavior:contain;align-self:center}.side>*{flex:none}#hint{padding:6px 10px}#hint b{display:inline;margin-right:6px}}
+@media (min-width:600px) and (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
+@media (min-width:600px) and (orientation:landscape) and (max-height:560px){.card{padding:8px 12px}.side{gap:6px;overflow-y:auto;overscroll-behavior:contain;align-self:center}.side>*{flex:none}#hint{padding:6px 10px}#hint b{display:inline;margin-right:6px}}
 /* Keep the scenery around a centered card, with larger keys in tablet landscape too. */
 @media (min-width:700px) and (min-height:600px){.card{width:min(100%,560px)}.k{max-width:54px;height:clamp(48px,6.5vh,62px)}.k.wide{max-width:86px}}
 /* Tall tablets have room for a bigger board. */
@@ -708,8 +709,8 @@ const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),cue=$('#boardCue'
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
  // Keep letters readable; scroll the board rather than shrinking it to postage-stamp size.
  const wide=(w-4*gap)/5,t=Math.floor(Math.min(wide,Math.max(36,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(h-5*gap)/6))));
- b.style.setProperty('--t',Math.max(1,t)+'px');$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(1,h)+'px':'';
- cue.hidden=6*t+5*gap<=h;if(!cue.hidden)h-=cue.offsetHeight+6;b.style.maxHeight=Math.max(1,h)+'px';
+ b.style.setProperty('--t',Math.max(1,t)+'px');$('.guesses').style.width=(5*Math.max(1,t)+4*gap)+'px';$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(96,h)+'px':'';
+ cue.hidden=6*t+5*gap<=h;if(!cue.hidden)h-=cue.offsetHeight+6;b.style.maxHeight=Math.max(1,t,h)+'px';
  const row=b.children[Math.min(g.guesses.length,5)];if(row){const top=row.offsetTop,bottom=top+row.offsetHeight;if(top<b.scrollTop)b.scrollTop=top;else if(bottom>b.scrollTop+b.clientHeight)b.scrollTop=bottom-b.clientHeight}};
 addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 

@@ -4,6 +4,10 @@
 
 As of 20 December 2026. Notion is the master copy of this file.
 
+## Current local review: accessibility verification
+
+Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; affected screen/orientation and refreshed retest remain pending. VoiceOver and iPad mini 6 acceptance have not been completed. Do not merge these changes until Scott reviews them. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
+
 ## Approved release: guide tabs and brand tagline
 
 The release adds How to Play, Credits and About tabs, source attribution and Scott's approved tagline, “A little word. A bigger world.” Full logo and share artwork, Help, About, wide headers, page metadata and app descriptions are included in the release. The approved visual treatment is Fredoka Medium italic with no box, black on light surfaces and white on dark surfaces. The compact Earth icons stay unchanged. Keyboard/tab tests and representative browser checks pass. Scott approved the local experience and authorized merge through ea36619. Remaining VoiceOver, zoom and broader Safari verification stay open; deployment evidence is recorded in the audit.

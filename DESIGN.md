@@ -6,6 +6,12 @@ Scott's shared design and usability standard is mastered in Notion: Project Docs
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
 
+## Local accessibility verification
+
+The high-zoom review on codex/accessibility-verification preserves at least one complete guess row, constrains the scrolling cue to the fitted board width, and lets the whole game region scroll vertically when needed. Side-by-side short landscape play requires at least 600 px of available width; narrower windows stack. Landscape controls keep at least a 96 px scroll window. At heights up to 360 px, Help places Close alongside the tabs and hides the visible title while retaining the dialog's accessible name, reserving actual space for scrollable content.
+
+Mac Safari 200%/300% inspection and browser reflow probes are recorded separately from mobile testing. Scott's iPhone 200% report is an unresolved failure pending specifics and retest; VoiceOver and iPad checks remain pending. These local changes do not establish WCAG conformance or authorize release.
+
 ## Approved guide and tagline
 
 The released ? dialog has three visible tabs to the ? dialog: How to Play, Credits and About. Use a familiar segmented appearance with labelled web tabs, one active panel, 44 px or taller targets, arrow/Home/End navigation and a single tab stop in the tab list. Close and tabs remain outside the scrolling content. At phone widths up to 430 px, the guide uses 8 px outer side margins (respecting safe areas), 12 px sheet padding and 14 px card padding to avoid excessive nesting. At 375 px wide, the Credits heading fits on one line without reducing its font size; narrower screens may still wrap naturally. Wider landscape panels use two columns for attribution cards; portrait stays stacked. Reopening Help returns to How to Play.

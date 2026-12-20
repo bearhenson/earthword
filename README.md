@@ -14,6 +14,10 @@ Scott approved the responsive and design-quality improvements for release on 20 
 
 The review branch now gives short boards an explicit scrolling cue, puts Let's play near the top of Help, keeps keyboard focus inside dialogs and on keyboard-activated letter keys, and improves text contrast in both themes and colour-blind mode. The playful tiles, nature scenes, facts and optional quests remain central. These changes are included in the approved release; see docs/DESIGN-AUDIT.md for evidence and pending device/accessibility checks.
 
+## Local accessibility review
+
+Branch codex/accessibility-verification adds high-zoom recovery: the game can scroll vertically when space is too short, narrow landscape layouts stack, and Help compacts its header in very short windows. These fixes are local, not live. The ongoing device/VoiceOver checklist and honest pass/fail record are in docs/DESIGN-AUDIT.md; Scott reported an iPhone 200% zoom problem that is awaiting detail and retest.
+
 ## Guide tabs and tagline
 
 The ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash and its photographers, repeats the loaded photo's attribution, and links to Pale Blue's Zen sound research. About connects daily play with Project Drawdown, Regeneration.org and Pachamama Alliance's introduction to four levels of action.
