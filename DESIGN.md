@@ -25,7 +25,7 @@ The primary devices are iPhone 13 mini, iPad mini 6 and a 13-inch MacBook Air. C
 
 Before release, Scott confirms that guesses remain readable, the current row is obvious, touch controls feel comfortable, dialogs are easy to leave, and scenery supports the game without compromising legibility. Browser viewport probes supplement these checks.
 
-Use the trusted HTTPS preview for physical-device acceptance; setup and certificate instructions are in docs/LOCAL-HTTPS.md. Mac HTTPS verification is complete, while mobile certificate trust and secure-context feature checks remain pending.
+Use the trusted HTTPS preview for physical-device acceptance; setup and certificate instructions are in docs/LOCAL-HTTPS.md. Mac HTTPS verification is complete. Scott confirmed certificate trust, local-network access and working sounds on both the iPhone and iPad mini on 20 December 2026. Clipboard, sharing, home-screen behavior and design acceptance remain pending.
 
 ## Review and handoff
 

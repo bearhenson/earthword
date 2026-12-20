@@ -21,8 +21,8 @@ The shipped-feature inventory below describes the live baseline; local improveme
 The Mac HTTPS preview is configured and verified. The setup and certificate lifecycle are in `docs/LOCAL-HTTPS.md`.
 
 - [x] Set up local HTTPS, trust the CA on the Mac and check the public-file boundary.
-- [ ] Install and trust the public CA on Scott's iPhone and iPad.
-- [ ] Verify mobile Safari reachability, clipboard, sharing and home-screen behavior over HTTPS.
+- [x] Install and trust the public CA on Scott's iPhone and iPad; Scott confirmed HTTPS loads and sounds work on both over the local network on 20 December 2026.
+- [ ] Verify clipboard, sharing and home-screen behavior over HTTPS; layout acceptance remains pending.
 
 ## Vision and principles
 

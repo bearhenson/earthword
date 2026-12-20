@@ -2,7 +2,7 @@ Local HTTPS testing for Earthword. Notion is the master copy of this guide.
 
 ## Ready on Scott's Mac
 
-The HTTPS preview is configured and running. The development CA is trusted in Scott's login keychain. The iPhone and iPad still need the one-time installation below; their trust and connectivity have not been verified.
+The HTTPS preview is configured and running. The development CA is trusted in Scott's login keychain. Scott confirmed that the CA is installed and fully trusted on both the iPhone and iPad mini, that the HTTPS preview loads on both over the local network, and that sounds now work (20 December 2026).
 
 - Mac: https://localhost:8443/
 - iPhone and iPad on the Mac's Wi-Fi: https://Scotts-MacBook-Air-2.local:8443/
@@ -25,6 +25,10 @@ Repeat all these steps on each device.
 Install only this development CA. It can validate certificates issued using the CA's private key, which stays on the Mac. If checking certificate details during installation, its SHA-256 fingerprint is:
 
 BA:0B:1B:48:12:6B:AD:12:8E:56:5D:9E:B5:CE:33:1A:13:3F:E7:86:E3:F9:8C:3C:F2:07:BE:67:E4:1C:AB:3F
+
+## Using with Claude Code
+
+The setup belongs to this Mac, not to an assistant. Claude Code can use the same repository, certificates and device trust without reinstalling them. Read CLAUDE.md and this guide, sync the master Notion docs, and check whether port 8443 is already serving the preview. Reuse a running server; if it has stopped, run python3 tools/serve.py from this repository. Keep working on codex/responsive-design-audit and refresh the same HTTPS URL after edits. Never start both assistants on the checkout at once or regenerate the CA during a handoff.
 
 ## Starting and stopping the preview
 
@@ -77,6 +81,7 @@ When local testing is no longer needed, stop the servers and remove the mkcert p
 - Mac HTTPS requests to localhost, its .local name and Wi-Fi IP returned 200 with certificate verification enabled. localhost also passed using the Mac's normal trust.
 - Requests for .git/HEAD and server-key.pem returned 404.
 - The public certificate download returned 200.
-- Physical-device installation, Safari secure-context features, firewall reachability, clipboard, sharing and home-screen testing remain pending Scott's checks.
+- Scott confirmed installation, full trust, local-network reachability and working sounds on the iPhone and iPad mini on 20 December 2026. This is user-reported device verification.
+- Clipboard, native sharing, home-screen mode and responsive design acceptance remain pending. An actual Claude Code session has not been exercised here; it uses the same local tools and files.
 
 Reference instructions: [Apple certificate trust](https://support.apple.com/en-us/102390) and [mkcert](https://github.com/FiloSottile/mkcert).
