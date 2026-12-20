@@ -59,7 +59,7 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 #soundNote{color:#b4442c;font-weight:700}
 #soundNote[hidden]{display:none}
 header,main{position:relative;z-index:1}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
+header{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
 .chip{background:var(--panel);border-radius:999px;padding:5px 18px 5px 6px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .globe{width:38px;height:38px;flex:none}
 .logo{display:block;width:min(calc(100% - 110px),300px);height:auto;margin:4px auto 10px}
@@ -67,16 +67,15 @@ h1{font:700 clamp(22px,5.5vw,30px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
 #sub{font-size:14px;color:var(--soft);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip>div{min-width:0}
 .ds{display:none}
-@media (max-width:430px){.scn{display:block;overflow:hidden;text-overflow:ellipsis}.scn>span{display:none}.dl{display:none}.ds{display:inline}}
-.btns{display:flex;gap:8px}
+.btns{display:flex;flex:none;gap:8px}
 .icon{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font:700 19px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
 .icon svg{width:22px;height:22px}
 main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 /* The card is see-through glass so the day's photo shows behind the board; a light blur keeps letters, hints and keys easy to read. */
-.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex:none;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
 .side{display:contents}
 /* The tile size (--t) is worked out in fit() from the space the screen really has; this is only the starting guess. */
-#board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;gap:6px;flex:none}
+#board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;grid-auto-rows:max-content;gap:6px;flex:none;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .row{display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:6px}
 .tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
 .tile.full{border-color:var(--soft);animation:pop .12s}
@@ -98,17 +97,19 @@ main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap
 .k.ok{background:var(--ok);color:#fff;font-weight:500}.k.near{background:var(--near);color:var(--nearInk);font-weight:500}.k.no{background:var(--kbNo);color:var(--kbNoInk)}
 .kr.mid{padding:0 5%}
 @media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
-.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:16px}
+.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .over.on{display:grid}
-.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
 .sheet h2{font:700 30px/1.05 Fredoka,sans-serif;margin:0 0 6px}
 .sheet{text-align:left}
 .sheet p{margin:0 0 12px}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.sheet h2{padding-right:44px}
+#endOver .acts{margin-bottom:16px}
 .mini{display:flex;gap:5px;margin:8px 0 14px}
 .mini .tile{width:44px;height:44px;font-size:24px}
 .endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
@@ -171,12 +172,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes glow{from{opacity:.35}to{opacity:.85}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-height:640px){.k{height:44px}#board{gap:5px}.row{gap:5px}}
-@media (max-height:580px){.k{height:40px}.kr{gap:4px}#keys{gap:6px}}
-/* Narrow phones: smaller header buttons so the title still fits. */
-@media (max-width:400px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:5px}.icon{width:40px;height:40px}.chip{padding-right:12px;gap:7px}.globe{width:32px;height:32px}h1{font-size:21px}}
+@media (max-height:580px){.kr{gap:4px}#keys{gap:6px}}
+/* Phones keep the keyboard wide and the header controls easy to tap. */
+@media (max-width:430px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:4px}.chip{padding:6px 10px 6px 6px;gap:6px}.globe{width:28px;height:28px}h1{font-size:21px}#sub{font-size:13px}.scn,.dl,.ds{display:none}main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.card{padding:10px 8px;gap:8px;border-radius:22px}.kr{gap:4px}.k{height:48px}#keys{gap:6px}#hint{padding:8px 10px}}
+@media (max-width:360px){.chip{padding-left:8px}.globe{display:none}h1{font-size:19px}}
 /* Phones on their side: board on the left, hint and keyboard on the right. */
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
-/* Tablets such as iPad: a bigger board and keys. */
+@media (orientation:landscape) and (max-height:560px){.card{padding:8px 12px}.side{gap:6px;overflow-y:auto;overscroll-behavior:contain;align-self:center}.side>*{flex:none}#hint{padding:6px 10px}#hint b{display:inline;margin-right:6px}}
+/* Keep the scenery around a centered card, with larger keys in tablet landscape too. */
+@media (min-width:700px) and (min-height:600px){.card{width:min(100%,560px)}.k{max-width:54px;height:clamp(48px,6.5vh,62px)}.k.wide{max-width:86px}}
+/* Tall tablets have room for a bigger board. */
 @media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:26px}.k.wide{max-width:86px;font-size:18px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
 /* Settings */
 .opts{display:grid;gap:10px;margin:14px 0 18px}
@@ -219,7 +224,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </header>
 <main>
   <div class="card">
-    <div id="board" role="group" aria-label="Guesses"></div>
+    <div id="board" role="group" aria-label="Guesses" tabindex="0" aria-describedby="boardScroll"></div>
+    <span id="boardScroll" class="sr">On a small screen, scroll the guesses to see other rows. The current row stays in view as you type.</span>
     <div class="side">
     <div class="fact" id="hint" hidden><b></b><span></span></div>
     <div id="keys" role="group" aria-label="Keyboard"></div>
@@ -292,6 +298,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="x" data-close aria-label="Close">×</button>
     <h2 id="endH">Brilliant!</h2>
     <div class="endw"><div class="mini" id="endWord"></div><a class="wiki" id="endWiki" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span class="t" aria-hidden="true">Wikipedia</span></a></div>
+    <div class="acts">
+      <button class="btn" id="copyBtn">Copy result</button>
+      <button class="btn alt" id="practiceBtn">Practice word</button>
+    </div>
     <div class="fact" id="endFact"><b>Did you know?</b><span></span></div>
     <section class="quest" id="quest" aria-labelledby="qH">
       <div class="qh"><b id="qH">🤝 Today's team quest</b><span class="lvl" id="qLvl"></span></div>
@@ -303,10 +313,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </section>
     <div class="stats" id="stats"></div>
     <div class="dist" id="dist"></div>
-    <div class="acts">
-      <button class="btn" id="copyBtn">Copy result</button>
-      <button class="btn alt" id="practiceBtn">Practice word</button>
-    </div>
   </div>
 </div>
 
@@ -607,7 +613,10 @@ const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedSty
  const gap=px(getComputedStyle(b).rowGap)||6,nav=$('#photoNav'),navH=nav.offsetHeight?nav.offsetHeight+px(ms.rowGap):0;
  const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
- b.style.setProperty('--t',Math.floor(Math.max(16,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(w-4*gap)/5,(h-5*gap)/6)))+'px')};
+ // Keep letters readable; scroll the board rather than shrinking it to postage-stamp size.
+ const wide=(w-4*gap)/5,t=Math.floor(Math.min(wide,Math.max(36,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(h-5*gap)/6))));
+ b.style.setProperty('--t',Math.max(1,t)+'px');b.style.maxHeight=Math.max(1,h)+'px';$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(1,h)+'px':'';
+ const row=b.children[Math.min(g.guesses.length,5)];if(row){const top=row.offsetTop,bottom=top+row.offsetHeight;if(top<b.scrollTop)b.scrollTop=top;else if(bottom>b.scrollTop+b.clientHeight)b.scrollTop=bottom-b.clientHeight}};
 addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 let tt;const toast=(m,ms=1800)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};

@@ -2,6 +2,13 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+### Changed
+- Larger phone controls and readable puzzle tiles: short screens scroll the guesses and follow the current row instead of shrinking the letters.
+- A compact phone header, larger tablet-landscape keys and a centered game card that keeps the surrounding scenery visible.
+- Dialog close buttons stay visible while scrolling; Copy result and Practice word appear near the top of results.
+
 ## 2026-12-18
 
 ### Added
