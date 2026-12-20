@@ -1,6 +1,6 @@
 # Earthword brand guide
 
-![Earthword logo](logo.png)
+![Earthword logo](banner.png)
 
 Notion is the master copy of this file. The logo mixes the game's chunky letter tiles with a real view of Earth from space: EARTH on the top row, WORD below, and the O is our planet.
 
@@ -31,9 +31,9 @@ The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold cont
 
 Scott's approved tagline is **A little word. A bigger world.** Keep that exact sentence case, punctuation and upbeat sense of discovery. It expresses the game's daily invitation to connect with Earth and friends; do not turn it into a claim of scientific or health benefit.
 
-The local branch codex/help-about-credits adds the tagline below the unchanged EARTH / W🌍RD tiles, in outlined Fredoka lettering on a forest-green #28773B ribbon with white text. The master full logo is 540 × 288 in SVG and 1080 × 576 in PNG. Use it at roughly 270 CSS px or larger when the tagline must be read comfortably. The 1200 × 630 banner includes the same lockup, and og.png is an exact copy of banner.png.
+The local branch codex/help-about-credits adds the tagline below the unchanged EARTH / W🌍RD tiles, in Fredoka Medium (500), slanted 12 degrees to match Scott's approved italic preview, with no box, ribbon, border or background behind the tagline. Fredoka has no dedicated italic face; the SVG uses a 12-degree oblique transform and live text uses the matching CSS oblique style. Primary logo lettering is black; use it on a light background. The dark share banner uses white lettering. The master full logo is 540 × 288 in SVG and 1080 × 576 in PNG. Use it at roughly 270 CSS px or larger when the tagline must be read comfortably. The 1200 × 630 banner includes the same lockup, and og.png is an exact copy of banner.png.
 
-Use the full lockup in Help, the README and share artwork. About uses the tagline as its opening line; wide game headers also show it as live text. Browser and app descriptions use the same wording. Compact phone headers, favicon, Earth mark and home-screen icons omit the tagline so they remain clear; never squeeze the sentence into an icon. The tagline ribbon protects white lettering in both light and dark surroundings. Existing tile colours and Earth artwork are unchanged.
+Use the full lockup in Help, the README and share artwork. About uses the tagline as its opening line; wide game headers also show it as live text. Browser and app descriptions use the same wording. Compact phone headers, favicon, Earth mark and home-screen icons omit the tagline so they remain clear; never squeeze the sentence into an icon. In-game logo and text lettering adapt between black on light surfaces and white on dark surfaces. Use the self-contained dark banner for documentation images so the tagline remains readable in either document appearance. Existing tile colours and Earth artwork are unchanged.
 
 These assets and placements are implemented locally for Scott's review, not yet released. The About and Credits voice stays warm, hopeful and playful, with clear source attribution. See DESIGN.md and docs/DESIGN-AUDIT.md for interaction decisions and verification.
 
@@ -60,8 +60,8 @@ Tablet and desktop headers also use a compact 28 px Earth mark, with the same na
 
 Every file comes from one script, so a change to the design happens in one place.
 
-1. Get Fredoka Bold (`Fredoka-Bold.ttf`, free from Google Fonts) and run `pip install fonttools`.
-2. From the repo root, run `python3 brand/build.py path/to/Fredoka-Bold.ttf`. This writes the SVGs in `brand/` and the site's `icon.svg`.
+1. Get Fredoka Bold and Fredoka Medium (`Fredoka-Bold.ttf`, free from Google Fonts) and run `pip install fonttools`.
+2. From the repo root, run `python3 brand/build.py path/to/Fredoka-Bold.ttf path/to/Fredoka-Medium.ttf`. This writes the SVGs in `brand/` and the site's `icon.svg`.
 3. Run `sh brand/render.sh` to turn the SVGs into PNGs with headless Chrome. It then tells you which site icons to resize from `app-icon-1024.png`.
 4. The game's header and How to play logo are inline SVG inside `index.html` (look for `class="globe"` and `class="logo"`). If the design changes, paste the new SVG in there too.
 

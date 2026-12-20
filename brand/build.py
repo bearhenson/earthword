@@ -2,7 +2,7 @@
 """Earthword brand builder: writes every logo and icon file from one design.
 
 Usage (from the repo root):
-  python3 brand/build.py path/to/Fredoka-Bold.ttf
+  python3 brand/build.py path/to/Fredoka-Bold.ttf path/to/Fredoka-Medium.ttf
 Then render the PNGs (see brand/BRAND.md, "Rebuilding the files").
 
 Needs fontTools (pip install fonttools). Letters are turned into outlines,
@@ -13,25 +13,26 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-FONT=TTFont(sys.argv[1]);GS=FONT.getGlyphSet();CMAP=FONT.getBestCmap();UPM=FONT['head'].unitsPerEm
-def glyph(ch,size=50,cx=50,base=62):
+FONT=TTFont(sys.argv[1])
+def glyph(ch,size=50,cx=50,base=62,font=FONT):
     """Outline of one letter, centred on a 100x100 tile like the game's text."""
-    name=CMAP[ord(ch)];g=GS[name];k=size/UPM;w=g.width*k
-    pen=SVGPathPen(GS);g.draw(TransformPen(pen,(k,0,0,-k,cx-w/2,base)))
+    gs=font.getGlyphSet();g=gs[font.getBestCmap()[ord(ch)]];k=size/font['head'].unitsPerEm;w=g.width*k
+    pen=SVGPathPen(gs);g.draw(TransformPen(pen,(k,0,0,-k,cx-w/2,base)))
     return pen.getCommands()
 
 TAGLINE='A little word. A bigger world.'
-def tagline():
-    """Outlined lettering stays readable without a font download."""
+TAGFONT=TTFont(sys.argv[2])
+def tagline(ink='#000'):
+    """Fredoka has no italic face; preserve Scott's approved 12-degree oblique."""
     size=32
-    widths=[GS[CMAP[ord(ch)]].width*size/UPM for ch in TAGLINE]
+    widths=[TAGFONT.getGlyphSet()[TAGFONT.getBestCmap()[ord(ch)]].width*size/TAGFONT['head'].unitsPerEm for ch in TAGLINE]
     assert sum(widths)<=500, 'Tagline must fit the logo with comfortable side margins'
     x=(540-sum(widths))/2
     paths=[]
     for ch,width in zip(TAGLINE,widths):
-        paths.append(glyph(ch,size,x+width/2,269))
+        paths.append(glyph(ch,size,x+width/2,269,TAGFONT))
         x+=width
-    return '<rect x="0" y="234" width="540" height="54" rx="18" fill="#28773b"/><path fill="#fff" d="'+''.join(paths)+'"/>'
+    return f'<g class="tagline" fill="{ink}" transform="translate(-3 269) skewX(-12) translate(0 -269)"><path d="'+''.join(paths)+'"/></g>'
 
 def earth(i,x=0,y=0,s=100,detail=True):
     k=s/100
@@ -75,5 +76,5 @@ w(f'{here}/logo.svg',f'<svg {X} viewBox="0 0 540 288" role="img" aria-label="Ear
 w(f'{here}/mark.svg',f'<svg {X} viewBox="0 0 100 100" role="img" aria-label="Earthword">{icontile("m")}</svg>')
 w(f'{here}/mark-small.svg',f'<svg {X} viewBox="0 0 100 100" role="img" aria-label="Earthword">{icontile("s",False)}</svg>')
 w(f'{here}/app-icon.svg',f'<svg {X} viewBox="0 0 100 100" width="1024" height="1024">{appicon("a")}</svg>')
-w(f'{here}/banner.svg',f'<svg {X} viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Earthword. {TAGLINE}"><defs><radialGradient id="bg" cx="50%" cy="35%" r="110%"><stop offset="0" stop-color="#1a3360"/><stop offset=".7" stop-color="#050a14"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><g transform="translate(150 75) scale(1.6667)">{board("o")}{tagline()}</g></svg>')
+w(f'{here}/banner.svg',f'<svg {X} viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Earthword. {TAGLINE}"><defs><radialGradient id="bg" cx="50%" cy="35%" r="110%"><stop offset="0" stop-color="#1a3360"/><stop offset=".7" stop-color="#050a14"/></radialGradient></defs><rect width="1200" height="630" fill="url(#bg)"/><g transform="translate(150 75) scale(1.6667)">{board("o")}{tagline("#fff")}</g></svg>')
 w(f'{root}/icon.svg',f'<svg {X} viewBox="0 0 100 100">{icontile("f")}</svg>')

@@ -1,6 +1,6 @@
 # Earthword
 
-![Earthword logo](brand/logo.png)
+![Earthword logo](brand/banner.png)
 
 **A little word. A bigger world.**
 
@@ -18,7 +18,7 @@ The review branch now gives short boards an explicit scrolling cue, puts Let's p
 
 On codex/help-about-credits, the ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash and its photographers, repeats the loaded photo's attribution, and links to Pale Blue's Zen sound research. About connects daily play with Project Drawdown, Regeneration.org and Pachamama Alliance's introduction to four levels of action.
 
-Scott approved the tagline “A little word. A bigger world.” It appears in the rebuilt full logo, share artwork, Help, About, wider game headers and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. This iteration is local and awaits Scott's review; the live site remains unchanged.
+Scott approved the tagline “A little word. A bigger world.” The approved visual treatment is medium italic lettering without a box: black on light backgrounds and white on dark backgrounds. It appears in the rebuilt full logo, share artwork, Help, About, wider game headers and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. This iteration is local and awaits Scott's review; the live site remains unchanged.
 
 ## How to play
 

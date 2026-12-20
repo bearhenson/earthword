@@ -196,3 +196,11 @@ Refresh the trusted HTTPS preview and open ?. Review all three tabs, the copy an
 Scott's iPhone screenshot showed “A world worth looking at” wrapping with its last word alone. At widths up to 430 px, the guide now uses 8 px safe-area-aware outer side margins, 12 px sheet padding and 14 px card padding. At 375 px, this increases heading space from 259 to 299 px and the dialog from 343 to 359 px; typography is unchanged.
 
 Browser verification with Bigger text: the heading occupies one 26.25 px line at 375 × 640 with no horizontal content overflow. At 375 × 548, Let's play ends at y499.59 within the content boundary y520. At 320 px wide, the heading wraps naturally and content still does not overflow. The 744 px tablet dialog remains 640 px wide. This is a local viewport check; Scott's refreshed iPhone Safari confirmation remains pending. No push or release.
+
+### Approved medium italic tagline refinement
+
+Scott approved the unboxed medium italic preview after rejecting the green ribbon and heavier lettering. The full logo now uses Fredoka Medium (500), outlined with a 12-degree oblique transform matching the approved preview. There is no box, ribbon or border. The primary transparent logo uses black; Help, About and wider header text adapt black/white to the theme, while the existing dark share banner uses white. README and brand-guide images use the banner for legibility in both document appearances. Compact marks and app icons are unchanged.
+
+Rebuilt logo/banner SVG and PNG plus og.png, refreshed the inline Help logo, and verified export dimensions, tagline transforms, absence of a tagline rectangle, exact banner/og equality and inline/master SVG consistency. The builder now takes Bold and Medium font files. Existing tile outlines and Earth artwork are unchanged.
+
+Browser checks: at 375 × 548 with Bigger text, Help's unboxed logo and Let's play remain visible, and About has no horizontal content overflow. Computed About and wide-header text report weight 500 and oblique 12deg; the light logo/text are black. An isolated dark-theme preview shows white unboxed lettering, visually inspected in Help. No Mac appearance setting was changed. Existing Help-tab checks and whitespace validation pass. Scott's final device review remains pending; this checkpoint stays local and unmerged.
