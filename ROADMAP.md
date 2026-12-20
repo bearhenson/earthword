@@ -16,6 +16,14 @@ Scott selected A plus C: phone usability first, while preserving scenery around 
 
 The shipped-feature inventory below describes the live baseline; local improvements remain under review until release.
 
+## Local HTTPS testing
+
+The Mac HTTPS preview is configured and verified. The setup and certificate lifecycle are in `docs/LOCAL-HTTPS.md`.
+
+- [x] Set up local HTTPS, trust the CA on the Mac and check the public-file boundary.
+- [ ] Install and trust the public CA on Scott's iPhone and iPad.
+- [ ] Verify mobile Safari reachability, clipboard, sharing and home-screen behavior over HTTPS.
+
 ## Vision and principles
 
 Earthword is a free daily word game that leaves kids and families a little happier about the planet and a little more ready to help it. The game is in good shape, and the second half of the goal, turning a moment of joy into action, has begun with daily team quests.

@@ -53,6 +53,12 @@ No analytics, accounts or trackers.
 
 None when the game runs. Python 3 runs the tools in `tools/` and `brand/`.
 
+## Local HTTPS preview
+
+`tools/serve.py` uses Python's standard-library HTTPS server on port 8443 and a temporary directory containing links to explicitly selected public game assets and the public CA certificate. The repository, Markdown, Git metadata and private keys are not served. `python3 tools/test-serve.py` checks this file boundary and that edits reach the preview.
+
+mkcert is a development-only tool for issuing the server certificate. Certificates and keys are in `~/Library/Application Support/Earthword Preview/`, outside Git. The CA is trusted in Scott's Mac login keychain; each mobile device needs its own manual trust installation. See `docs/LOCAL-HTTPS.md` and decision 0004. Production remains static GitHub Pages.
+
 ## Hosting
 
 Tier 0: GitHub Pages from `main`. Anything merged to `main` goes live within a minute or two.

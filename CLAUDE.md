@@ -34,6 +34,10 @@ Notion is the master of all these documents. Write new pages there first, bring 
 
 Distinguish what is live on main from work implemented on a review branch, proposals and unverified claims. Do not mark a feature shipped or a test passed until that step has actually happened. At handoff, report the branch/checkpoint, affected docs and Notion sync status, remaining checks and next action. Scott works with one assistant at a time.
 
+## Local preview
+
+Use `python3 tools/serve.py` for the HTTPS preview, following `docs/LOCAL-HTTPS.md`. Certificates and private keys stay in `~/Library/Application Support/Earthword Preview/`, never in Git or Notion. Only the public CA certificate may be transferred to Scott's devices. Serve the selected public assets, never the repository or certificate directory itself. Ask Scott to complete device profile installation and trust locally; do not collect device passcodes. Keep device trust and acceptance checks marked pending until verified.
+
 ## Logo and brand
 
 The Earthword logo (EARTH over WORD on game tiles, with Earth as the O) and its rules are in `brand/BRAND.md`. Use the files in `brand/` rather than redrawing the logo, and change the design only in `brand/build.py`, then rebuild every file as BRAND.md explains.

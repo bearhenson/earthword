@@ -5,6 +5,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ## Unreleased
 
 ### Added
+- A local HTTPS preview server and certificate setup guide for secure iPhone, iPad and Mac testing.
 - Shared documentation review and handoff rules for Codex and Claude, with a design document and explicit local-versus-live status.
 
 ### Changed

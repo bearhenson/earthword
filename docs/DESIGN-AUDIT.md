@@ -65,13 +65,9 @@ Tradeoff: the calm visual balance stays closest to today's game, but landscape t
 
 ## Local preview
 
-On the Mac: http://localhost:8765/
+The HTTPS preview is now configured. On the Mac use https://localhost:8443/. On the iPhone and iPad use https://Scotts-MacBook-Air-2.local:8443/ (or https://192.168.4.207:8443/) after installing and trusting the public CA on each device. Follow docs/LOCAL-HTTPS.md for the exact steps and how to restart the server.
 
-On the phone and iPad, while on the Mac's Wi-Fi: http://192.168.4.207:8765/
-
-The preview serves game assets through links in /private/tmp/earthword-preview. It follows local edits on the checked-out branch after refresh. Repository metadata and the private integration repository are not served; a request for .git/HEAD returned 404. The server was verified from the Mac using its Wi-Fi address; reachability from the physical devices still needs Scott's confirmation. Leave the Mac awake and the preview process running. The IP may change after reconnecting Wi-Fi.
-
-A LAN HTTP preview is suitable for layout testing. Clipboard copying, native sharing and home-screen installation may be restricted without HTTPS; verify those separately on a suitable secure preview before release. Local preview progress and settings are separate from the live site's saved data.
+Mac certificate verification and public-file boundary checks passed. Mobile installation, trust and secure-context features are still pending. The earlier HTTP preview on port 8765 remains temporarily available for downloading the public CA certificate. Use HTTPS for acceptance testing. Saved progress is separate for each browser origin.
 
 ## Physical-device checks for Scott
 
