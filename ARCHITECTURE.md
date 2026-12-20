@@ -38,7 +38,7 @@ The regression check is node tools/test-fit.cjs (Node.js, built-in modules only)
 
 ## Local review: tabbed guide and tagline assets
 
-The existing Help overlay contains a fixed title/Close row and tab list, with one scrollable content region. selectHelpTab() updates aria-selected, roving tabindex and hidden panels, resets content scroll and supports Left/Right/Home/End navigation. Reopening from ? selects How to Play. The shared dialog focus trap now excludes controls with negative tabindex. node tools/test-help.cjs checks selection and keyboard behavior; tools/test-dialog.cjs covers the roving-tab boundary.
+The existing Help overlay contains a fixed title/Close row and tab list, with one scrollable content region. A max-width:430px rule widens the phone guide using 8 px safe-area-aware side margins, 12 px sheet padding and 14 px card padding; larger layouts retain their existing dimensions. selectHelpTab() updates aria-selected, roving tabindex and hidden panels, resets content scroll and supports Left/Right/Home/End navigation. Reopening from ? selects How to Play. The shared dialog focus trap now excludes controls with negative tabindex. node tools/test-help.cjs checks selection and keyboard behavior; tools/test-dialog.cjs covers the roving-tab boundary.
 
 Credits copies the existing photo-credit markup after the current image loads and hides it while a new image loads; it uses the same photographer/profile and original-image links rather than a second photo database. The content adds source links only; gameplay and saved progress are unchanged.
 

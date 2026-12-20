@@ -11,6 +11,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ### Changed
 
+- Widened the phone guide and reduced nested padding so Credits headings use the available screen space.
 - Adopted “A little word. A bigger world.” as Earthword's tagline in the full logo, share artwork, Help, About, wider header and page/app descriptions. Compact icons retain the Earth mark.
 
 ## 2026-12-20

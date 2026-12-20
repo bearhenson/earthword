@@ -135,6 +135,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 .help-link{margin-right:12px}
 :root[data-big] #helpTabs button{font-size:19px}
 @media (min-width:800px) and (orientation:landscape){.help-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:430px){#helpOver{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}#helpOver .sheet{padding:12px}.help-card{padding:14px}}
 #endOver .acts{margin-bottom:16px}
 [data-screen][hidden]{display:none}
 @media (max-width:699px){header [data-screen]{display:none}}

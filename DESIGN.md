@@ -8,7 +8,7 @@ A joyful daily climate and nature word game for kids and families. Preserve the 
 
 ## Local review: guide and tagline
 
-Branch codex/help-about-credits adds three visible tabs to the ? dialog: How to Play, Credits and About. Use a familiar segmented appearance with labelled web tabs, one active panel, 44 px or taller targets, arrow/Home/End navigation and a single tab stop in the tab list. Close and tabs remain outside the scrolling content. Wider landscape panels use two columns for attribution cards; portrait stays stacked. Reopening Help returns to How to Play.
+Branch codex/help-about-credits adds three visible tabs to the ? dialog: How to Play, Credits and About. Use a familiar segmented appearance with labelled web tabs, one active panel, 44 px or taller targets, arrow/Home/End navigation and a single tab stop in the tab list. Close and tabs remain outside the scrolling content. At phone widths up to 430 px, the guide uses 8 px outer side margins (respecting safe areas), 12 px sheet padding and 14 px card padding to avoid excessive nesting. At 375 px wide, the Credits heading fits on one line without reducing its font size; narrower screens may still wrap naturally. Wider landscape panels use two columns for attribution cards; portrait stays stacked. Reopening Help returns to How to Play.
 
 Scott approved “A little word. A bigger world.” as Earthword's tagline. Preserve it exactly, including both periods. The full tile logo gains an outlined Fredoka tagline on a forest-green ribbon; compact Earth marks and app icons stay legible without tiny text. Use the lockup in Help, README and share artwork, and text in About and wider headers. The phone header prioritizes space for play. Brand rules and exports live in brand/BRAND.md.
 
