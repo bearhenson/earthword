@@ -6,7 +6,7 @@ As of 20 December 2026. Notion is the master copy of this file.
 
 ## Current local review: accessibility verification
 
-Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; the screenshot identifies portrait guesses collapsing above the scrolling cue. A refreshed retest of checkpoint ec6c06e remains pending. VoiceOver and iPad mini 6 acceptance have not been completed. Do not merge these changes until Scott reviews them. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
+Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; the screenshot identifies portrait guesses collapsing above the scrolling cue. Scott confirmed the refreshed fix restores guess scrolling and keyboard reachability at 200% in portrait. VoiceOver testing is next. VoiceOver and iPad mini 6 acceptance have not been completed. Do not merge these changes until Scott reviews them. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
 
 ## Approved release: guide tabs and brand tagline
 

@@ -10,7 +10,7 @@ A joyful daily climate and nature word game for kids and families. Preserve the 
 
 The high-zoom review on codex/accessibility-verification preserves at least one complete guess row, constrains the scrolling cue to the fitted board width, and lets the whole game region scroll vertically when needed. Side-by-side short landscape play requires at least 600 px of available width; narrower windows stack. Landscape controls keep at least a 96 px scroll window. At heights up to 360 px, Help places Close alongside the tabs and hides the visible title while retaining the dialog's accessible name, reserving actual space for scrollable content.
 
-Mac Safari 200%/300% inspection and browser reflow probes are recorded separately from mobile testing. Scott's portrait iPhone 200% screenshot shows the guesses collapsed and unscrollable; a refreshed retest of the local fix is pending; VoiceOver and iPad checks remain pending. These local changes do not establish WCAG conformance or authorize release.
+Mac Safari 200%/300% inspection and browser reflow probes are recorded separately from mobile testing. Scott confirmed the local fix resolves the portrait iPhone 200% failure: guesses scroll and the keyboard is reachable; VoiceOver and iPad checks remain pending. These local changes do not establish WCAG conformance or authorize release.
 
 ## Approved guide and tagline
 
