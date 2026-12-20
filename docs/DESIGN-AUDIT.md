@@ -229,7 +229,7 @@ Branch codex/accessibility-verification, baseline released main at 3de46d6. Chan
 | Browser high-zoom probes | At 488 × 258, the game stacks with no horizontal main overflow and a 36 px board row; Delete can be brought into view. At 320 × 180, main width/content width both 320 px; Delete was reachable and compact Help retained its accessible name, Close and tabs. | Passed checked cases |
 | Normal layout regression | Checked Bigger text/hint states at 375 × 548, 812 × 320, 744 × 1000 and 1133 × 650 without horizontal main overflow. Tablet portrait board height 510 px; landscape 414 px. Phone portrait keys remain 48 px high. | Passed checked cases |
 | Code regressions | Fitting, Help tabs, dialog focus, fullscreen/fallback, palette contrast and HTTPS public-file boundary checks pass; whitespace check passes. | Passed |
-| iPhone 13 mini Safari 200% | Scott reported clipping, overlap or an unreachable control in the first zoom round. Asked for the affected screen/orientation and a refreshed test of the new local fixes. | Failed report; diagnosis/retest pending |
+| iPhone 13 mini Safari 200% | Scott's screenshot identifies portrait Safari at 200%: guesses have collapsed above the scrolling cue and cannot be scrolled. Requested a refresh/retest of local checkpoint ec6c06e, which preserves a complete row and allows main to scroll. This device failure remains unresolved until Scott confirms the retest. | Failed report; diagnosis/retest pending |
 | iPhone VoiceOver | Spoken names, selected tabs/switches, touch exploration, modal containment, guess/error/hint announcements and return to play. | Not yet tested |
 | iPad mini 6 Safari and VoiceOver | Same flows, both orientations, browser bars and multitasking where used. | Not yet tested |
 

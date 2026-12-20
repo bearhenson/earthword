@@ -16,7 +16,7 @@ The review branch now gives short boards an explicit scrolling cue, puts Let's p
 
 ## Local accessibility review
 
-Branch codex/accessibility-verification adds high-zoom recovery: the game can scroll vertically when space is too short, narrow landscape layouts stack, and Help compacts its header in very short windows. These fixes are local, not live. The ongoing device/VoiceOver checklist and honest pass/fail record are in docs/DESIGN-AUDIT.md; Scott reported an iPhone 200% zoom problem that is awaiting detail and retest.
+Branch codex/accessibility-verification adds high-zoom recovery: the game can scroll vertically when space is too short, narrow landscape layouts stack, and Help compacts its header in very short windows. These fixes are local, not live. The ongoing device/VoiceOver checklist and honest pass/fail record are in docs/DESIGN-AUDIT.md; Scott reported that portrait iPhone Safari at 200% collapses the guesses so they cannot be scrolled. A refresh/retest of the local minimum-row and game-scrolling fixes is pending.
 
 ## Guide tabs and tagline
 
