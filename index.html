@@ -115,7 +115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 #endOver .acts{margin-bottom:16px}
 [data-screen][hidden]{display:none}
 @media (max-width:699px){header [data-screen]{display:none}}
-@media (min-width:700px){header{padding-top:max(6px,env(safe-area-inset-top))}.chip{padding:4px 12px 4px 6px;gap:7px}.globe{width:28px;height:28px}h1{font-size:22px}#sub{font-size:12px}main{justify-content:flex-start;padding-top:4px;gap:6px}.card{padding:12px;gap:12px}.sheet{width:min(100%,640px)}}
+@media (min-width:700px){header{padding-top:max(6px,env(safe-area-inset-top))}.chip{padding:4px 12px 4px 6px;gap:7px}.globe{width:28px;height:28px}h1{font-size:22px}#sub{font-size:12px}main{justify-content:safe center;padding-top:4px;gap:6px}.card{padding:12px;gap:12px}.sheet{width:min(100%,640px)}}
 /* Wide screens use their width for dialog content instead of a phone-shaped column. */
 @media (min-width:800px) and (orientation:landscape){.sheet{width:min(100%,760px)}.opts,.perks{grid-template-columns:repeat(2,minmax(0,1fr))}#endOver .sheet{width:min(100%,940px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'close close' 'title title' 'word actions' 'fact quest' 'stats quest' 'dist quest';gap:12px 24px;align-items:start}#endOver .x{grid-area:close;justify-self:end}#endH{grid-area:title}#endOver .endw{grid-area:word}#endOver .acts{grid-area:actions;margin:0}#endFact{grid-area:fact;margin:0}#quest{grid-area:quest;margin:0}#stats{grid-area:stats;margin:0}#dist{grid-area:dist;margin:0}}
 .mini{display:flex;gap:5px;margin:8px 0 14px}

@@ -156,3 +156,9 @@ Implemented locally on codex/responsive-design-audit; not pushed, merged or rele
 ### Review and remaining checks
 
 Refresh the trusted HTTPS preview on all three devices. Review the deeper green, board scrolling with a hint, both tablet orientations, Help and completion dialogs, Bigger text, and whether play still feels joyful. Verify VoiceOver, browser zoom/larger system text, muted and reduced-motion feedback, Safari browser bars/safe areas, fullscreen/Home Screen, sharing and clipboard before release. Real touch accuracy remains essential for the compact keyboard-width exception. Prior device HTTPS/sound confirmation remains valid; refreshed design acceptance is pending.
+
+## Iteration 4: balanced vertical placement
+
+Scott's Mac fullscreen screenshot showed excess scenery below the game because the wide-screen rule anchored it immediately under the header. The game panel and photo credit now center together within main's usable space below the header. CSS safe center falls back to start alignment if content exceeds that space; the existing fitting budget and phone rules remain unchanged.
+
+Browser viewport checks with Bigger text, colour-blind tiles and a hint: at 1470 × 918, the free space above and below the panel-plus-credit group measured 139.10 and 139.11 px after main padding. At 1133 × 650, all six rows still fit (414 px board), the card begins at y117.39 and credit ends at y586.89. At 812 × 320 the card stays below the header (y56.29 versus header bottom y54.29), and the credit ends at y310.04. At 375 × 548 the credit remains within the viewport (y537.89) and keys remain 48 px high. The rendered Mac layout was visually inspected. These are browser viewport checks; refreshed Mac fullscreen and Safari device acceptance remain pending. Local review only; no push or release.

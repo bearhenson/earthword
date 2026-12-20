@@ -18,7 +18,7 @@ The shipped-feature inventory below describes the live baseline; local improveme
 
 ### Current screenshot feedback
 
-Scott requested wider, orientation-aware dialogs, less wasted tablet header space and fullscreen/Home Screen access. Iteration 2 implements a wider landscape game panel, top-aligned play area, two-column wide results and native fullscreen with a Home Screen instruction fallback. Browser checks and handler tests pass; refreshed physical-device review is pending. Historical measurements and the exact test sizes are in docs/DESIGN-AUDIT.md.
+Scott requested wider, orientation-aware dialogs, less wasted tablet header space and fullscreen/Home Screen access. The review branch implements a wider landscape game panel, two-column wide results and native fullscreen with a Home Screen instruction fallback. Following Scott's Mac fullscreen feedback, the panel and photo credit now center vertically in the usable space below the header, with safe start alignment if space is tight. Browser checks and handler tests pass; refreshed physical-device review is pending. Historical measurements and the exact test sizes are in docs/DESIGN-AUDIT.md.
 
 ## Design quality gate
 

@@ -18,7 +18,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 - Shared documentation review and handoff rules for Codex and Claude, with a design document and explicit local-versus-live status.
 
 ### Changed
-- Wider landscape dialogs with two-column results, compact tablet and desktop headers, and top-aligned landscape gameplay with the board beside hints and keys.
+- Wider landscape dialogs with two-column results, compact tablet and desktop headers, and vertically centered landscape gameplay with the board beside hints and keys.
 - Browser layouts track dynamic viewport height while preserving the existing home-screen height calibration.
 - Larger phone controls and readable puzzle tiles: short screens scroll the guesses and follow the current row instead of shrinking the letters.
 - A compact phone header, larger tablet-landscape keys and a centered game card that keeps the surrounding scenery visible.
