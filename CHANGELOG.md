@@ -2,6 +2,28 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## 2026-12-20
+
+### Design-quality review
+
+- Added a visible cue when guesses need scrolling on short screens.
+- Improved green, grey and colour-blind text contrast, dark glass legibility, tile boundaries and focus indicators.
+- Moved Let's play near the beginning of Help.
+- Fixed dialog Tab/Shift-Tab boundaries and preserved focus when activating letter keys from the keyboard.
+
+### Added
+- Shared design and accessibility standards, with explicit game delight and documented acceptance criteria for Codex and Claude.
+- A Full screen control, with Safari Home Screen instructions when page fullscreen is unavailable; hidden when running as a Home Screen app.
+- A local HTTPS preview server and certificate setup guide for secure iPhone, iPad and Mac testing.
+- Shared documentation review and handoff rules for Codex and Claude, with a design document and explicit local-versus-live status.
+
+### Changed
+- Wider landscape dialogs with two-column results, compact tablet and desktop headers, and vertically centered landscape gameplay with the board beside hints and keys.
+- Browser layouts track dynamic viewport height while preserving the existing home-screen height calibration.
+- Larger phone controls and readable puzzle tiles: short screens scroll the guesses and follow the current row instead of shrinking the letters.
+- A compact phone header, larger tablet-landscape keys and a centered game card that keeps the surrounding scenery visible.
+- Dialog close buttons stay visible while scrolling; Copy result and Practice word appear near the top of results.
+
 ## 2026-12-18
 
 ### Added

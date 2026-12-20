@@ -7,6 +7,7 @@ Short notes on the big choices in Earthword: what we decided, why, and what it c
 | 0001 | `0001-one-self-contained-page.md`: one self-contained page, no build step | Accepted |
 | 0002 | `0002-scrambled-word-list.md`: keep the answers in a scrambled `words.js` | Accepted |
 | 0003 | `0003-two-year-word-schedule.md`: a two-year word cycle | Accepted |
+| 0004 | `0004-local-https.md`: trusted HTTPS for local device testing | Accepted for local testing |
 
 ## Writing a new one
 

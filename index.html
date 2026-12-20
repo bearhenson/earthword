@@ -24,12 +24,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--brand:#3b9a4f;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.58));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#8b8b90);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#858d87,#2a2d2c);--kbNoInk:light-dark(#fff,#8d948f);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
+:root{color-scheme:light dark;--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.72));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
 /* Colour-blind tiles: orange for the right spot, blue for another spot. */
-:root[data-cb]{--ok:#d4661c;--near:#2f7fc1;--nearInk:#fff}
+:root[data-cb]{--ok:#ad4d0f;--near:#236ba5;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
 /* Home-screen app: pin the page to the screen so iOS can never scroll it up under the clock. */
 /* iOS home-screen app: it starts one status bar short (a blank band at the bottom) unless the root is 100vh, which makes iOS grow it to the full screen.
    See github.com/LivingSparks10/ios-pwa-status-bar-gap */
@@ -40,14 +40,14 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 #photo{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
 #photo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
-#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:999px;text-align:center}
+#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.65);padding:3px 12px;border-radius:999px;text-align:center}
 #credit[hidden]{display:none}
 #credit a{color:#fff;text-decoration:underline}
 #photoNav{display:flex;align-items:center;gap:8px;max-width:100%}
 .pnav{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
 .pnav[hidden]{display:none}
 .pnav:disabled{opacity:.35;cursor:default}
-#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:999px;flex:none}
+#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.65);padding:3px 9px;border-radius:999px;flex:none}
 #photoCount[hidden]{display:none}
 .icon.on{background:var(--brand);color:#fff}
 .sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
@@ -56,10 +56,10 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 .vol{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
 .vol input{flex:1;accent-color:var(--brand)}
 .vol.off{opacity:.4}
-#soundNote{color:#b4442c;font-weight:700}
+#soundNote{color:light-dark(#a73520,#ffad96);font-weight:700}
 #soundNote[hidden]{display:none}
 header,main{position:relative;z-index:1}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
+header{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
 .chip{background:var(--panel);border-radius:999px;padding:5px 18px 5px 6px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .globe{width:38px;height:38px;flex:none}
 .logo{display:block;width:min(calc(100% - 110px),300px);height:auto;margin:4px auto 10px}
@@ -67,16 +67,18 @@ h1{font:700 clamp(22px,5.5vw,30px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
 #sub{font-size:14px;color:var(--soft);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip>div{min-width:0}
 .ds{display:none}
-@media (max-width:430px){.scn{display:block;overflow:hidden;text-overflow:ellipsis}.scn>span{display:none}.dl{display:none}.ds{display:inline}}
-.btns{display:flex;gap:8px}
+.btns{display:flex;flex:none;gap:8px}
 .icon{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font:700 19px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
 .icon svg{width:22px;height:22px}
 main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 /* The card is see-through glass so the day's photo shows behind the board; a light blur keeps letters, hints and keys easy to read. */
-.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex:none;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
 .side{display:contents}
+.guesses{display:flex;flex:none;flex-direction:column;align-items:center;gap:6px;min-height:0}
+#boardCue{margin:0;font-size:13px;line-height:1.25;text-align:center;color:var(--ink);background:var(--panel);padding:4px 10px;border-radius:99px}
+#boardCue[hidden]{display:none}
 /* The tile size (--t) is worked out in fit() from the space the screen really has; this is only the starting guess. */
-#board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;gap:6px;flex:none}
+#board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;grid-auto-rows:max-content;gap:6px;flex:none;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .row{display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:6px}
 .tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
 .tile.full{border-color:var(--soft);animation:pop .12s}
@@ -98,17 +100,24 @@ main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap
 .k.ok{background:var(--ok);color:#fff;font-weight:500}.k.near{background:var(--near);color:var(--nearInk);font-weight:500}.k.no{background:var(--kbNo);color:var(--kbNoInk)}
 .kr.mid{padding:0 5%}
 @media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--solid)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
-.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:16px}
+.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .over.on{display:grid}
-.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
 .sheet h2{font:700 30px/1.05 Fredoka,sans-serif;margin:0 0 6px}
 .sheet{text-align:left}
 .sheet p{margin:0 0 12px}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.sheet h2{padding-right:44px}
+#endOver .acts{margin-bottom:16px}
+[data-screen][hidden]{display:none}
+@media (max-width:699px){header [data-screen]{display:none}}
+@media (min-width:700px){header{padding-top:max(6px,env(safe-area-inset-top))}.chip{padding:4px 12px 4px 6px;gap:7px}.globe{width:28px;height:28px}h1{font-size:22px}#sub{font-size:12px}main{justify-content:safe center;padding-top:4px;gap:6px}.card{padding:12px;gap:12px}.sheet{width:min(100%,640px)}}
+/* Wide screens use their width for dialog content instead of a phone-shaped column. */
+@media (min-width:800px) and (orientation:landscape){.sheet{width:min(100%,760px)}.opts,.perks{grid-template-columns:repeat(2,minmax(0,1fr))}#endOver .sheet{width:min(100%,940px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'close close' 'title title' 'word actions' 'fact quest' 'stats quest' 'dist quest';gap:12px 24px;align-items:start}#endOver .x{grid-area:close;justify-self:end}#endH{grid-area:title}#endOver .endw{grid-area:word}#endOver .acts{grid-area:actions;margin:0}#endFact{grid-area:fact;margin:0}#quest{grid-area:quest;margin:0}#stats{grid-area:stats;margin:0}#dist{grid-area:dist;margin:0}}
 .mini{display:flex;gap:5px;margin:8px 0 14px}
 .mini .tile{width:44px;height:44px;font-size:24px}
 .endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
@@ -171,13 +180,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes glow{from{opacity:.35}to{opacity:.85}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-height:640px){.k{height:44px}#board{gap:5px}.row{gap:5px}}
-@media (max-height:580px){.k{height:40px}.kr{gap:4px}#keys{gap:6px}}
-/* Narrow phones: smaller header buttons so the title still fits. */
-@media (max-width:400px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:5px}.icon{width:40px;height:40px}.chip{padding-right:12px;gap:7px}.globe{width:32px;height:32px}h1{font-size:21px}}
+@media (max-height:580px){.kr{gap:4px}#keys{gap:6px}}
+/* Phones keep the keyboard wide and the header controls easy to tap. */
+@media (max-width:430px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:4px}.chip{padding:6px 10px 6px 6px;gap:6px}.globe{width:28px;height:28px}h1{font-size:21px}#sub{font-size:13px}.scn,.dl,.ds{display:none}main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.card{padding:10px 8px;gap:8px;border-radius:22px}.kr{gap:4px}.k{height:48px}#keys{gap:6px}#hint{padding:8px 10px}}
+@media (max-width:360px){.chip{padding-left:8px}.globe{display:none}h1{font-size:19px}}
 /* Phones on their side: board on the left, hint and keyboard on the right. */
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
-/* Tablets such as iPad: a bigger board and keys. */
+@media (orientation:landscape) and (max-height:560px){.card{padding:8px 12px}.side{gap:6px;overflow-y:auto;overscroll-behavior:contain;align-self:center}.side>*{flex:none}#hint{padding:6px 10px}#hint b{display:inline;margin-right:6px}}
+/* Keep the scenery around a centered card, with larger keys in tablet landscape too. */
+@media (min-width:700px) and (min-height:600px){.card{width:min(100%,560px)}.k{max-width:54px;height:clamp(48px,6.5vh,62px)}.k.wide{max-width:86px}}
+/* Tall tablets have room for a bigger board. */
 @media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:26px}.k.wide{max-width:86px;font-size:18px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
+@media (min-width:700px) and (orientation:landscape){.card{flex-direction:row;width:min(100%,900px);padding:12px;gap:16px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px;overflow-y:auto;overscroll-behavior:contain}.side>*{flex:none}#hint{padding:8px 12px}#hint b{display:inline;margin-right:6px}}
 /* Settings */
 .opts{display:grid;gap:10px;margin:14px 0 18px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
@@ -211,6 +225,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div><h1>Earthword</h1><p id="sub">Daily climate word</p></div>
   </div>
   <div class="btns">
+    <button class="icon" data-screen aria-label="Full screen" title="Full screen">⛶</button>
     <button class="icon" id="soundBtn" aria-label="Calm sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.7z" fill="currentColor"/></svg></button>
     <button class="icon" id="helpBtn" aria-label="How to play">?</button>
     <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.09 4.98L9.32 4.89L9.43 2.34L14.57 2.34L14.68 4.89L14.91 4.98L15.14 5.08L17.02 3.35L20.65 6.98L18.92 8.86L19.02 9.09L19.11 9.32L21.66 9.43L21.66 14.57L19.11 14.68L19.02 14.91L18.92 15.14L20.65 17.02L17.02 20.65L15.14 18.92L14.91 19.02L14.68 19.11L14.57 21.66L9.43 21.66L9.32 19.11L9.09 19.02L8.86 18.92L6.98 20.65L3.35 17.02L5.08 15.14L4.98 14.91L4.89 14.68L2.34 14.57L2.34 9.43L4.89 9.32L4.98 9.09L5.08 8.86L3.35 6.98L6.98 3.35L8.86 5.08ZM12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7Z"/></svg></button>
@@ -219,7 +234,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </header>
 <main>
   <div class="card">
-    <div id="board" role="group" aria-label="Guesses"></div>
+    <div class="guesses">
+    <div id="board" role="group" aria-label="Guesses" tabindex="0" aria-describedby="boardScroll"></div>
+    <p id="boardCue" hidden>↕ Scroll to see all six guesses</p>
+    </div>
+    <span id="boardScroll" class="sr">On a small screen, scroll the guesses to see other rows. The current row stays in view as you type.</span>
     <div class="side">
     <div class="fact" id="hint" hidden><b></b><span></span></div>
     <div id="keys" role="group" aria-label="Keyboard"></div>
@@ -238,6 +257,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <svg class="logo" viewBox="0 0 540 214" role="img" aria-label="Earthword"><g><g transform="translate(0 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#6c726b"/><rect width="100" height="90" rx="24" fill="#878d86"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">E</text></g><g transform="translate(110 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">A</text></g><g transform="translate(220 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">R</text></g><g transform="translate(330 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#6c726b"/><rect width="100" height="90" rx="24" fill="#878d86"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">T</text></g><g transform="translate(440 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">H</text></g></g><g transform="translate(55 114)"><g transform="translate(0 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">W</text></g><g transform="translate(110 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#1b406c"/><rect width="100" height="90" rx="24" fill="#2b5f99"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff"> </text></g><g transform="translate(116 2) scale(0.88)"><defs><radialGradient id="bo" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#4f8fc4"/><stop offset=".45" stop-color="#22558f"/><stop offset="1" stop-color="#0a1f44"/></radialGradient><radialGradient id="bl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9a56e"/><stop offset="1" stop-color="#9c5f35"/></radialGradient><radialGradient id="bs" cx="32%" cy="28%" r="80%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" stop-color="#bfe3ff" stop-opacity="0"/><stop offset="1" stop-color="#d8f0ff" stop-opacity=".95"/></linearGradient><clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath><filter id="bb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="bn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .07" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -1.15"/></filter></defs><circle cx="50" cy="50" r="48" fill="url(#bo)"/><g clip-path="url(#bc)"><path d="M4 56c2-5 6-8 11-9l4-4c3-1 5 1 7-1l3-3c2 0 2 3 4 4 2 1 3-3 5-4 2 2 2 6 4 8 3 3 6 6 6 11 0 5-3 9-7 12-3 2-6 2-8 0-2-2-4-1-6-3-3-1-6 1-9 0-4-1-6-4-9-5-3-1-6-1-7-4z" fill="url(#bl)"/><path d="M30 79c2 0 3 2 2 3-2 1-3 0-3-2z" fill="#b97a48"/><rect width="100" height="100" filter="url(#bn)" opacity=".95"/><g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#bb)" opacity=".55"><path d="M22 22c10-7 24-8 32-3s6 13-2 14-11-5-6-8" stroke-width="2.4"/><path d="M66 42c7-2 13 1 14 7s-4 9-9 7" stroke-width="2"/></g><circle cx="50" cy="50" r="48" fill="url(#bs)"/></g><circle cx="50" cy="50" r="47.6" fill="none" stroke="url(#br)" stroke-width="1.6"/></g><g transform="translate(220 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#b98a12"/><rect width="100" height="90" rx="24" fill="#e6b021"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">R</text></g><g transform="translate(330 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">D</text></g></g></svg>
     <h2 id="helpH">How to play</h2>
     <p>Guess today's five-letter climate or nature word in six tries. After each guess, the tiles show how close you were.</p>
+    <div class="acts"><button class="btn" data-close>Let's play</button></div>
     <div class="ex"><div class="mini" id="ex1"></div><span><b>O</b> is in the word, in the right spot.</span></div>
     <div class="ex"><div class="mini" id="ex2"></div><span><b>R</b> is in the word, in another spot.</span></div>
     <div class="ex"><div class="mini" id="ex3"></div><span>None of these letters are in it.</span></div>
@@ -248,7 +268,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
       <li><span aria-hidden="true">🤝</span><span><b>Team quests.</b> Each day brings a fun quest to do with your family, friends, school or club. Tell us how many joined you and watch your ripples grow!</span></li>
     </ul>
-    <div class="acts"><button class="btn" data-close>Let's play</button></div>
   </div>
 </div>
 
@@ -282,6 +301,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <button class="opt" id="optWords" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">📖</span><span><b>Real words only</b><small>Each guess must be a real word. Turn this off to let young players try any five letters.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optHints" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">💡</span><span><b>Hints</b><small>A hint after each missed guess. Turn this off for an extra challenge.</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
+    <button class="opt" data-screen><span aria-hidden="true">⛶</span><span><b>Full screen</b><small>More room for your puzzle.</small></span></button>
     <p class="small">You can also play with a keyboard: type letters, press Enter to guess and Backspace to undo.</p>
     <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
   </div>
@@ -292,6 +312,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <button class="x" data-close aria-label="Close">×</button>
     <h2 id="endH">Brilliant!</h2>
     <div class="endw"><div class="mini" id="endWord"></div><a class="wiki" id="endWiki" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span class="t" aria-hidden="true">Wikipedia</span></a></div>
+    <div class="acts">
+      <button class="btn" id="copyBtn">Copy result</button>
+      <button class="btn alt" id="practiceBtn">Practice word</button>
+    </div>
     <div class="fact" id="endFact"><b>Did you know?</b><span></span></div>
     <section class="quest" id="quest" aria-labelledby="qH">
       <div class="qh"><b id="qH">🤝 Today's team quest</b><span class="lvl" id="qLvl"></span></div>
@@ -303,13 +327,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </section>
     <div class="stats" id="stats"></div>
     <div class="dist" id="dist"></div>
-    <div class="acts">
-      <button class="btn" id="copyBtn">Copy result</button>
-      <button class="btn alt" id="practiceBtn">Practice word</button>
-    </div>
   </div>
 </div>
 
+<div class="over" id="screenOver" role="dialog" aria-modal="true" aria-labelledby="screenH">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="screenH">More room to play</h2>
+    <p>This browser cannot switch Earthword to full screen here.</p>
+    <p><b>On iPhone or iPad:</b> open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b> (it may be under More or View More). Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</p>
+    <p>Open the Earthword icon on your Home Screen to play without Safari's address and tab bars.</p>
+    <p class="small">On a Mac, you can also press Control–Command–F to toggle your browser's full screen. For this local preview, keep the Mac awake and on the same Wi-Fi.</p>
+    <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
+  </div>
+</div>
 <script src="words.js"></script>
 <script>
 {
@@ -603,11 +634,15 @@ document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];
 setSub();fit()};
 
 /* Size the tiles to the space this screen really has: a small phone, a phone on its side, an iPad or a desktop window. */
-const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedStyle(m),cs=getComputedStyle(card),px=v=>parseFloat(v)||0;
+const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),cue=$('#boardCue'),ms=getComputedStyle(m),cs=getComputedStyle(card),px=v=>parseFloat(v)||0;cue.hidden=true;
  const gap=px(getComputedStyle(b).rowGap)||6,nav=$('#photoNav'),navH=nav.offsetHeight?nav.offsetHeight+px(ms.rowGap):0;
  const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
- b.style.setProperty('--t',Math.floor(Math.max(16,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(w-4*gap)/5,(h-5*gap)/6)))+'px')};
+ // Keep letters readable; scroll the board rather than shrinking it to postage-stamp size.
+ const wide=(w-4*gap)/5,t=Math.floor(Math.min(wide,Math.max(36,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(h-5*gap)/6))));
+ b.style.setProperty('--t',Math.max(1,t)+'px');$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(1,h)+'px':'';
+ cue.hidden=6*t+5*gap<=h;if(!cue.hidden)h-=cue.offsetHeight+6;b.style.maxHeight=Math.max(1,h)+'px';
+ const row=b.children[Math.min(g.guesses.length,5)];if(row){const top=row.offsetTop,bottom=top+row.offsetHeight;if(top<b.scrollTop)b.scrollTop=top;else if(bottom>b.scrollTop+b.clientHeight)b.scrollTop=bottom-b.clientHeight}};
 addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 let tt;const toast=(m,ms=1800)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
@@ -620,6 +655,9 @@ let opener=null;
 const open=id=>{if(!document.querySelector('.over.on'))opener=document.activeElement;closeAll(true);$(id).classList.add('on');['header','main'].forEach(s=>$(s).inert=true);$(id).querySelector('.x').focus()};
 const closeAll=keep=>{const was=!!document.querySelector('.over.on');document.querySelectorAll('.over').forEach(o=>o.classList.remove('on'));if(keep===true)return;['header','main'].forEach(s=>$(s).inert=false);
  if(was&&opener&&opener.isConnected&&opener!==document.body&&!opener.closest('.over'))opener.focus();opener=null};
+
+const dialogTab=(e,o)=>{if(e.key!=='Tab')return;const controls=[...o.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(c=>c.getClientRects().length),first=controls[0],last=controls[controls.length-1];
+ if(first&&((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last))){e.preventDefault();(e.shiftKey?last:first).focus()}};
 
 const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
@@ -649,8 +687,8 @@ if(k==='Enter')return submit();
 if(k==='Backspace'){g.cur=g.cur.slice(0,-1);paint();return}
 if(/^[A-Z]$/.test(k)&&g.cur.length<5){g.cur+=k;paint()}};
 
-$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);b.blur()}});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();if(document.querySelector('.over.on'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key,f=document.activeElement,onCtl=f&&f!==document.body&&f.matches('button,a,input')&&!f.closest('#keys');
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);if(e.detail)b.blur()}});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();const dialog=document.querySelector('.over.on');if(dialog)return dialogTab(e,dialog);if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key,f=document.activeElement,onCtl=f&&f!==document.body&&f.matches('button,a,input')&&!f.closest('#keys');
 if(k==='Enter'&&onCtl)return;
 if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();if(onCtl&&k!=='Enter')f.blur();press(k)}});
 document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
@@ -685,6 +723,17 @@ $('#qInvite').addEventListener('click',async()=>{const text=inviteText();
 if(navigator.share){try{await navigator.share({text,url:PLAY_URL});return}catch(e){if(e.name==='AbortError')return}}
 try{await navigator.clipboard.writeText(text+'\n\nPlay Earthword: '+PLAY_URL);toast('Invitation copied. Paste it to your crew!',2400)}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast(shots.length>1?'Practice round! Swipe to change the picture':'Practice round: new word!',2400)});
+
+/* ---------- screen space ---------- */
+const screenButtons=[...document.querySelectorAll('[data-screen]')];
+const updateScreen=()=>{const active=!!document.fullscreenElement,standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+ screenButtons.forEach(b=>{b.hidden=!!standalone&&!active;const label=active?'Exit full screen':'Full screen';b.setAttribute('aria-label',label);b.title=label;if(b.querySelector('b'))b.querySelector('b').textContent=label})};
+screenButtons.forEach(b=>b.addEventListener('click',async()=>{
+ if(!document.fullscreenElement&&(!document.fullscreenEnabled||!document.documentElement.requestFullscreen)){open('#screenOver');return}
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();closeAll();fit()}catch(e){open('#screenOver')}updateScreen()
+}));
+document.addEventListener('fullscreenchange',()=>{updateScreen();fit()});
+matchMedia('(display-mode:standalone)').addEventListener('change',updateScreen);updateScreen();
 
 /* ---------- settings: colour-blind tiles, bigger text, real words only and hints, remembered on this device ---------- */
 const root=document.documentElement,cb=()=>'cb' in root.dataset;

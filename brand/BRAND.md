@@ -25,7 +25,7 @@ The website uses copies of these at the repo root: `icon.svg` (tab icon), `apple
 | Sun gold | `#E6B021` | `#B98A12` | A right letter in another spot |
 | Sky blue | `#2B5F99` | `#1B406C` | The tile behind Earth |
 
-The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. Inside the game, tiles use the game's own slightly brighter green (`#3B9A4F`), which is fine.
+The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. In the approved 20 December 2026 release, game tiles and actions use forest green #28773B and absent-letter grey #626C65 for readable white text. Colour-blind fills use orange #AD4D0F and blue #236BA5. These game colours complement the unchanged logo palette; do not recolour the master logo assets. Forty solid text/background combinations are regression-checked across themes and colour-blind states, with full scene/device contrast review still pending.
 
 ## Type
 
@@ -39,6 +39,12 @@ Letters are Fredoka Bold, white, centred on each tile. In the SVG files the lett
 - **Light or dark both work.** The tiles carry their own colour, so the logo sits happily on white, on the game's scenes or on deep space blue. Avoid busy photos right behind it.
 - **Don't** stretch it, recolour the tiles, swap the order, put Earth in a different tile, add outlines or drop shadows, or set "Earthword" in another font beside it.
 - **Do** keep it joyful and hopeful, like the game.
+
+## Responsive use in local review
+
+The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. These layout changes are local review work, not a released brand redesign. DESIGN.md owns the broader interface direction.
+
+Tablet and desktop headers also use a compact 28 px Earth mark, with the same name typography and 44 px controls, to leave more space for play. Landscape game and dialog panels can widen while keeping scenery around them. Brand assets are unchanged.
 
 ## Rebuilding the files
 

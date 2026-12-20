@@ -1,2 +1,5 @@
 words.json
 __pycache__/
+*.pem
+*.key
+*.cer

@@ -2,7 +2,35 @@
 
 ![Earthword logo](brand/logo.png)
 
-As of 17 December 2026. Notion is the master copy of this file.
+As of 20 December 2026. Notion is the master copy of this file.
+
+## Current review: responsive design
+
+Scott selected A plus C: phone usability first, while preserving scenery around a centered card on larger screens. The implementation is on codex/responsive-design-audit; local checkpoint 20bc8eb contains the first iteration. Scott approved release through checkpoint ed6b1b4 on 20 December 2026 after local review and confirmation that Mac fullscreen placement looks better. DESIGN.md records the direction; docs/DESIGN-AUDIT.md records the audit and test evidence.
+
+- [x] Audit representative phone, tablet and laptop viewports.
+- [x] Implement the first iteration and verify its fitting logic and browser layout.
+- [ ] Scott tests iPhone 13 mini, iPad mini 6 and the 13-inch MacBook Air, including rotation, Bigger text, Safari bars, dark mode and home-screen mode.
+- [x] Review screenshot feedback and iterate on landscape controls, dialogs and Mac fullscreen placement.
+- [x] Scott authorizes final checks, synchronization and merge to main. Track deployment verification in the audit.
+
+The release adds the responsive and design-quality improvements to the core feature inventory below. Broader device and accessibility follow-up remains open.
+
+### Current screenshot feedback
+
+Scott requested wider, orientation-aware dialogs, less wasted tablet header space and fullscreen/Home Screen access. The review branch implements a wider landscape game panel, two-column wide results and native fullscreen with a Home Screen instruction fallback. Following Scott's Mac fullscreen feedback, the panel and photo credit now center vertically in the usable space below the header, with safe start alignment if space is tight. Browser checks and handler tests pass; refreshed physical-device review is pending. Historical measurements and the exact test sizes are in docs/DESIGN-AUDIT.md.
+
+## Design quality gate
+
+Earthword now follows the shared Notion-mastered DESIGN-STANDARD.md under All projects. DESIGN.md applies it to this game: keep play joyful, whimsical and lively while reviewing discoverability, interaction feedback, responsive space use and accessibility. The acceptance criteria are documented; remaining VoiceOver, contrast/zoom and actual-device checks are not yet complete.
+
+## Local HTTPS testing
+
+The Mac HTTPS preview is configured and verified. The setup and certificate lifecycle are in `docs/LOCAL-HTTPS.md`.
+
+- [x] Set up local HTTPS, trust the CA on the Mac and check the public-file boundary.
+- [x] Install and trust the public CA on Scott's iPhone and iPad; Scott confirmed HTTPS loads and sounds work on both over the local network on 20 December 2026.
+- [ ] Verify clipboard, sharing and home-screen behavior over HTTPS; layout acceptance remains pending.
 
 ## Vision and principles
 
@@ -17,6 +45,10 @@ The action half follows Scott's Four Levels of Action: 1, me; 2, friends and fam
 - **Simple to run.** One self-contained page on GitHub Pages, no build step, no server costs.
 - **Original.** Its own name, look and words, borrowing no other game's branding.
 - **Never spoil.** Hints, facts, photos and shared results never give the answer away.
+
+## Local quality pass awaiting review
+
+Iteration 3 on codex/responsive-design-audit applies the shared standard with more readable light/dark and colour-blind fills, a discoverable board-scroll cue, earlier Help play action and complete dialog keyboard boundaries. Browser flow checks and the 40-pair palette regression check pass. This supplements the wider layout and fullscreen work; Scott has approved these changes for release after local review. Scott's refreshed Safari/device review, VoiceOver, zoom and photography contrast checks remain documented follow-up checks accepted as unverified in this release. Evidence is in docs/DESIGN-AUDIT.md.
 
 ## Where the game is today
 

@@ -1,0 +1,170 @@
+Responsive design audit of Earthword, 20 December 2026. Baseline: commit aec2b57. Status: Scott selected A plus C, then requested wider landscape dialogs and more efficient tablet space use after screenshot review. Iterations 2 and 3 are implemented locally and await refreshed device review. The baseline observations below describe the original game.
+
+## Review goal
+
+Make Earthword comfortable on Scott's iPhone 13 mini, iPad mini 6 and 13-inch MacBook Air. Keep its playful tiles, photography, privacy and simple static hosting. Scott will work with one assistant at a time.
+
+## What was examined
+
+The unchanged local game was inspected in the in-app browser at these CSS viewport sizes. These are layout probes, not physical-device or Safari certification. Phone heights deliberately include reduced space for browser controls; safe-area insets were not emulated.
+
+| Target | Viewports checked | Finding |
+| --- | --- | --- |
+| iPhone 13 mini, portrait | 375 × 640 and 375 × 548 | Fits initially; hints substantially reduce board size |
+| iPhone 13 mini, landscape | 812 × 320 | Existing split layout fits, but board tiles fall to 28 px |
+| iPad mini 6, portrait | 744 × 1000 | Good larger board and keyboard; 80 px tiles and 62 px key height |
+| iPad mini 6, landscape | 1133 × 650 | Falls back to a 500 px-wide card with 48 px tiles and 46 px-high keys |
+| 13-inch MacBook Air, representative browser window | 1470 × 800 | Centered layout fits; hints reduce tile size from 64 px to 54 px |
+
+Mac model year and display scaling remain unconfirmed, so the laptop viewport is representative rather than an exact match.
+
+Interaction checks covered first-run help, entering six guesses, hints, Bigger text, Settings, the sound dialog without enabling audio, completed results and entering Practice. No sharing or invitations were sent.
+
+## Findings, in priority order
+
+1. **Phone readability gives way too quickly to fitting everything.** At 375 × 548, the fresh board uses 38 px tiles. With the first hint visible, standard text gives 25 px tiles; Bigger text gives 23 px tiles. That accessibility setting enlarges prose while making the puzzle harder to read. The fitting code permits tiles down to 16 px and the page prevents scrolling.
+2. **Phone keyboard width is constrained by the card.** At 375 × 640, first-row letter keys measured about 29 × 44 px. At the shorter viewport, key height becomes 40 px. A ten-key row cannot offer 44 px-wide letter keys on a 375 px screen; reduce avoidable padding and gaps and preserve useful height instead.
+3. **Small-screen header is crowded.** Four controls use 40 × 40 px buttons below 400 px width. Bigger text truncates the puzzle/date line. Preserve the title and puzzle number and give secondary scene/date information a less crowded position.
+4. **iPad landscape loses the tablet treatment.** The larger tablet rules require at least 900 px height, while the split layout only applies up to 560 px height. Between those thresholds, a wide iPad gets a narrow stacked card. This is an opportunity for better proportions, not an observed overflow failure.
+5. **Long dialogs hide navigation and primary actions below the fold.** At 375 × 548, the completed results sheet had about 974 px of scrollable content within a 516 px window; Copy result and Practice were near the bottom. Scrolling Help to the bottom moved its Close button above the viewport. Scrolling works, but it is not obvious that important actions are farther down.
+6. **Legibility over photography needs real-device review.** The glass treatment is appealing and reduced-transparency support already exists. Check letter contrast, dimmed keyboard letters and hint text against bright photos and both themes before increasing transparency.
+
+## Design options
+
+### A. Keep the look and improve the fit — recommended first
+
+- Retain the centered card, tiles, photos and existing controls.
+- Use phone width more efficiently for the keyboard and keep comfortable key height where possible.
+- Rebalance the compact header without hiding essential controls.
+- Prevent hints and Bigger text from shrinking tiles below an agreed readable size. First recover padding and spacing; if content still cannot fit, allow deliberate scrolling in the game area while keeping input reachable.
+- Keep dialog navigation available while the contents scroll; bring results actions earlier in the reading order.
+- Extend larger touch-friendly tablet sizing to landscape where space allows.
+
+This is the smallest coherent first iteration. It addresses the measured issues without introducing a new visual identity or settings.
+
+### B. Add a wider tablet and laptop composition
+
+Build on A. On sufficiently wide windows, put the board on the left and hints plus keyboard on the right, using the existing phone-landscape structure. Keep portrait stacked. Use available height and width together, rather than treating orientation alone as the deciding factor.
+
+Tradeoff: larger tiles and less vertical compression, with a wider card covering more of the photograph. Review this on iPad landscape and the Air before adopting it.
+
+### C. Put scenery first on larger screens
+
+Build on A but retain a narrow centered card on tablets and laptops. Improve control sizing and dialog navigation while keeping the photograph dominant.
+
+Tradeoff: the calm visual balance stays closest to today's game, but landscape tablets gain less from their extra width.
+
+## Proposed review loop
+
+1. Scott selected A plus C: phone usability first, with a centered game card and scenery visible on larger screens. Release approval is still pending.
+2. Implement the chosen iteration on codex/responsive-design-audit. Keep main unchanged.
+3. Check gameplay, hints, long content, Bigger text, both themes, dialogs, rotation and smaller window sizes. Add a small regression check for any new non-trivial fitting logic.
+4. Sync changed Markdown to Notion and make a local checkpoint commit with its Changelog entry.
+5. Scott tests that checkpoint on the actual phone, iPad and Air; record feedback here and repeat.
+6. Once Scott is satisfied, push the review branch and open a draft pull request for final review. Merge to main only when Scott authorizes release; main deploys through GitHub Pages.
+
+## Local preview
+
+The HTTPS preview is now configured. On the Mac use https://localhost:8443/. On the iPhone and iPad use https://Scotts-MacBook-Air-2.local:8443/ (or https://192.168.4.207:8443/) after installing and trusting the public CA on each device. Follow docs/LOCAL-HTTPS.md for the exact steps and how to restart the server.
+
+Mac certificate verification and public-file boundary checks passed. Scott confirmed mobile installation, full trust, local-network access and working sounds on both the iPhone and iPad mini on 20 December 2026. Clipboard, sharing, home-screen behavior and design acceptance remain pending. The earlier HTTP preview on port 8765 remains temporarily available for downloading the public CA certificate. Use HTTPS for acceptance testing. Saved progress is separate for each browser origin.
+
+## Physical-device checks for Scott
+
+- Open the preview in Safari on both mobile devices and confirm it loads.
+- Test portrait and landscape with browser bars visible and hidden.
+- Try a few Practice guesses, hints and Bigger text.
+- Check whether keyboard mistakes occur and whether the board remains readable.
+- Scroll Help, Settings and completed results; check how easy closing and returning to play feel.
+- On the Air, try a normal window and a smaller split-screen window.
+- Report the device, orientation, text setting and what felt awkward. Screenshots help when convenient.
+
+## Not yet verified
+
+Actual iOS/iPadOS safe areas, Safari browser-bar behavior, installed home-screen mode, screen-reader and zoom behavior, dark-theme contrast, all hint/fact lengths, native sharing and clipboard behavior, and remaining secure-context features. Scott has confirmed device-to-Mac HTTPS reachability and sounds on both devices. The audit does not claim these passed.
+
+## Iteration 1: A plus C
+
+Implemented locally on codex/responsive-design-audit, pending Scott's physical-device review.
+
+- Phone header controls are 44 px; portrait keyboard keys are 48 px tall and measured 31.5 px wide in the first row at 375 px viewport width (previously about 29 px). The phone subtitle shows the puzzle number, leaving date and scene detail out of the compact header.
+- Tiles keep a 36 px minimum where width permits. On short screens the board scrolls; fitting and typing keep the active row visible. The board is keyboard-focusable, has a focus indicator and a screen-reader scrolling description.
+- On short landscape screens the hint/keyboard column can also scroll when its content exceeds the available height. Hint headings sit inline to save vertical space.
+- Tablet landscape and laptop layouts retain a centered card (up to 560 px; 580 px on tall tablets), with more generous keys. No desktop side panel or new setting was added.
+- Close buttons stay within scrolling dialogs. Copy result and Practice word precede facts, quests and stats in results. Dialog padding accounts for device safe areas.
+
+### Verification
+
+- node tools/test-fit.cjs: passed. Checks the actual fitting function for stable repeated fits, readable minimum sizing, narrow-width constraints, active-row scrolling and landscape column bounds. No packages required.
+- Browser checks: 375 × 548 portrait with Bigger text and a hint showed 36 px tiles, 48 px-high keys and 44 px header controls, with no horizontal overflow and card plus photo controls inside the viewport.
+- Entered multiple Practice guesses and asserted that the active fourth row remained entirely within the scrolling board.
+- 812 × 320 landscape with Bigger text and a hint: card and photo controls remained below the header and within the viewport after compacting the hint.
+- 744 × 1000 tablet portrait retained 80 px tiles and 62 px-high keys in the checked state.
+- 1133 × 650 tablet landscape kept the centered 560 px card, with approximately 47 px-wide and 48 px-high keys.
+- 1470 × 800 laptop with Bigger text and a hint: 560 px card, 53 px tiles and 52 px-high keys; asserted no horizontal overflow or vertical overlap.
+- Scrolled Help and completed results: Close stayed visible. Practice remained functional from the reordered results actions.
+
+### Feedback requested
+
+Please refresh the Wi-Fi preview on the actual phone and iPad. Prioritize whether scrolling guesses feels natural, whether the active row is obvious, and whether landscape hints and keys are comfortable. Check browser bars expanded/collapsed, safe areas, dark mode and home-screen mode. These real-device behaviors remain unverified. No release or push has been authorized for this iteration.
+
+## Iteration 2: orientation-aware space and fullscreen
+
+Scott's Mac results screenshot showed a phone-width dialog on a wide screen. His iPad Safari screenshot showed a cramped board with a hint despite unused space above the card. This feedback refines the original scenery-first direction: use width and orientation while retaining scenery around a centered panel.
+
+### Implemented locally
+
+- Compact tablet/desktop header and top-aligned game area. Browser mode follows dynamic viewport height; the existing standalone/fullscreen height calibration is preserved.
+- Landscape windows at least 700 px wide use a panel up to 900 px wide, with board on the left and hints/keys on the right. Portrait remains stacked.
+- Dialogs widen with available space. At 800 px wide in landscape, results use two columns, and Help/Settings lists also use two columns. Phones and portrait use one column. Close remains sticky.
+- Full screen in the wide header and phone Settings enters/exits native fullscreen if supported. Unsupported or rejected requests show Safari Share > Add to Home Screen instructions, including Open as Web App if shown. The controls hide in standalone apps.
+
+### Verification
+
+- At 1133 × 650 with Bigger text and a hint: all six rows fit with 64 px tiles (board client/content height both 414 px), card starts about 64 px from the top, photo controls remain visible.
+- At 744 × 900 portrait with Bigger text and a hint: all six rows fit with 71 px tiles (456 px board height) and photo controls below 888 px.
+- At 1470 × 800: results use a 940 × 544 px dialog; quest and statistics occupy separate columns, with actions near the top.
+- Expanded quest/ripple content at 1133 × 450: the dialog scrolls and Close stays visible (top 40 px after scrolling).
+- At 375 × 548: results return to a single 343 px-wide column; gameplay keeps 36 px tiles and 48 px-high keys. No fifth header control crowds the phone; fullscreen is in Settings.
+- Native fullscreen entry and exit worked in the in-app test browser. This is not a Safari/iPad fullscreen certification.
+- node tools/test-screen.cjs passes: actual handler code tested for native entry/exit, unsupported and rejected requests, and standalone hiding. node tools/test-fit.cjs also passes. No browser errors were captured.
+
+### Next review
+
+Refresh the HTTPS preview on the Mac and iPad. Check portrait, landscape, hints, Bigger text, results including expanded ripples, and the Full screen button. If Safari cannot enter fullscreen, verify that the Home Screen instructions appear and that the added icon opens without browser bars. Physical-device fullscreen, dynamic Safari toolbar behavior, safe areas and final design acceptance remain pending. No push or release has been authorized.
+
+## Iteration 3: shared design standard applied
+
+Implemented locally on codex/responsive-design-audit; not pushed, merged or released.
+
+### Findings and changes
+
+- White text on the former green and grey measured approximately 3.55:1 and 3.41:1. The review palette uses forest green #28773B and grey #626C65 (approximately 5.54:1 and 5.45:1), with darker orange/blue alternatives. Dark keyboard states, glass, tile edges, focus indicators and photo-credit backdrops also gained contrast. Logo assets, expressive typography, scenery, animation, optional sound and hopeful quests remain intact.
+- Short-board scrolling lacked a visible explanation. A conditional cue now reserves its own space and hides when all six rows fit.
+- First-use Help put its play action after the lesson. Let's play now precedes the examples.
+- Dialog focus was initially placed/restored but Tab could leave the dialog; shared wrapping now covers both directions. Keyboard activation no longer blurs letter keys.
+
+### Checked evidence
+
+- At 375 × 548, Help's play button is visible at approximately y273–321 without scrolling. Tab and Shift-Tab wrap between its controls.
+- Keyboard Space on Q enters Q and retains focus. Short and invalid guesses show recovery messages without consuming an attempt.
+- At 375 × 548 with Bigger text, colour-blind mode and a hint: tiles remain 36 px, keys 48 px high, the scrolling cue ends around y257 before the hint begins around y265, and the photo credit ends around y538. The 143 px board window scrolls through 241 px of rows.
+- At 1133 × 650 and 744 × 900 with Bigger text and a hint, all rows fit (414 px and 456 px); the cue is hidden. Settings wraps Tab in both directions, and Escape restores focus to Settings.
+- At 1470 × 800, dark-theme completion uses the wide two-column results layout with visible actions. Dark testing used an isolated temporary copy with the existing dark theme selected; the Mac's appearance and player progress were not changed.
+- node tools/test-fit.cjs, node tools/test-dialog.cjs, node tools/test-screen.cjs and python3 tools/test-contrast.py pass. The contrast script checks 40 solid palette pairs across light/dark and colour-blind states at 4.5:1 or better. This is not an audit of every composited scene or WCAG conformance.
+
+### Review and remaining checks
+
+Refresh the trusted HTTPS preview on all three devices. Review the deeper green, board scrolling with a hint, both tablet orientations, Help and completion dialogs, Bigger text, and whether play still feels joyful. Verify VoiceOver, browser zoom/larger system text, muted and reduced-motion feedback, Safari browser bars/safe areas, fullscreen/Home Screen, sharing and clipboard before release. Real touch accuracy remains essential for the compact keyboard-width exception. Prior device HTTPS/sound confirmation remains valid; refreshed design acceptance is pending.
+
+## Iteration 4: balanced vertical placement
+
+Scott's Mac fullscreen screenshot showed excess scenery below the game because the wide-screen rule anchored it immediately under the header. The game panel and photo credit now center together within main's usable space below the header. CSS safe center falls back to start alignment if content exceeds that space; the existing fitting budget and phone rules remain unchanged.
+
+Browser viewport checks with Bigger text, colour-blind tiles and a hint: at 1470 × 918, the free space above and below the panel-plus-credit group measured 139.10 and 139.11 px after main padding. At 1133 × 650, all six rows still fit (414 px board), the card begins at y117.39 and credit ends at y586.89. At 812 × 320 the card stays below the header (y56.29 versus header bottom y54.29), and the credit ends at y310.04. At 375 × 548 the credit remains within the viewport (y537.89) and keys remain 48 px high. The rendered Mac layout was visually inspected. These are browser viewport checks; refreshed Mac fullscreen and Safari device acceptance remain pending. Local review only; no push or release.
+
+## Release approval and final checks
+
+Scott confirmed the revised Mac fullscreen placement looks much better and explicitly authorized final checks, documentation sync and merge to GitHub on 20 December 2026. This approval supersedes earlier local-only release holds; historical iteration observations remain unchanged. It does not convert unverified device/accessibility checks into passes.
+
+Final checks passed: fitting regression, dialog focus, fullscreen/fallback handler, 40 theme/colour-blind palette contrast pairs, HTTPS public-file boundary, inline JavaScript syntax and whitespace. Notion query and sync plan found all 16 project Markdown files aligned before release status updates. VoiceOver, zoom, full composited-photo contrast and remaining Safari sharing/Home Screen behavior are follow-up verification gaps. Deployment verification will be recorded after merge.

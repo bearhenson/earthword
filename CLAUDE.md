@@ -13,6 +13,39 @@ Notion is the master copy of every Markdown file in this project: README, `CLAUD
 - **Keep `CHANGELOG.md` and the decision records in `docs/adr/` current.** In the same commit as the work, add a line to the CHANGELOG (under today's date, or the next version) for every change people will notice, and add a decision record, listed in `docs/adr/README.md`, for every big choice, such as a new host, dependency, data source or rule. Both go to Notion first, like every other doc. The **Changelog** check fails a pull request that changes code without touching `CHANGELOG.md`; for a change nobody will notice (a refactor, a test), add the `no changelog` label instead.
 - On Scott's Mac, `~/Projects/.notion-sync/SYNC.md` has the steps and a helper that does them. In a cloud session, use the Notion connector.
 
+## Keep every document current
+
+Before completing any change, review every project Markdown file and update every affected document in the same checkpoint. This includes README.md, ROADMAP.md, ARCHITECTURE.md, DESIGN.md, CHANGELOG.md, brand/BRAND.md, CLAUDE.md, AGENTS.md, docs/DESIGN-AUDIT.md, other plans and decision records. Review unchanged documents for consistency; do not make cosmetic edits or rewrite historical records just to touch every file.
+
+| Document | Owns |
+| --- | --- |
+| README.md | Features and how to use the implemented product |
+| ROADMAP.md | Shipped work, current priorities, pending review and future work |
+| ARCHITECTURE.md | Implementation, components, dependencies and verification commands |
+| DESIGN.md | Approved design direction, device targets and acceptance criteria |
+| CHANGELOG.md | User-visible changes, with unreleased work clearly marked |
+| brand/BRAND.md | Brand assets, typography, colours and responsive brand use |
+| CLAUDE.md | Shared project instructions for both assistants |
+| AGENTS.md | Codex entry point pointing to these shared instructions |
+| docs/DESIGN-AUDIT.md | Dated measurements, iteration results and device feedback |
+| docs/adr/ | Significant decisions and their history |
+
+Notion is the master of all these documents. Write new pages there first, bring Scott's edits into the Markdown mirrors before working, and sync affected pages before committing. If there is a conflict, follow the existing sync procedure and report any overwritten local content. Never treat chat history, agent memory or a local file as overriding the master Notion page.
+
+Distinguish what is live on main from work implemented on a review branch, proposals and unverified claims. Do not mark a feature shipped or a test passed until that step has actually happened. At handoff, report the branch/checkpoint, affected docs and Notion sync status, remaining checks and next action. Scott works with one assistant at a time.
+
+## Shared design quality
+
+Scott's shared design and usability standard is mastered in Notion: Project Docs > All projects > DESIGN-STANDARD.md ([master page](https://app.notion.com/p/43cf3e505ea381c89983da87c3dcc117)); the Mac mirror is `~/Projects/DESIGN-STANDARD.md`.
+
+Apply the interaction judgment, visual craft and accessibility expectations informed by Apple's Human Interface Guidelines. Games must remain fun, whimsical and lively: evaluate enjoyment as well as task clarity. Inspect actual rendered flows, device adaptation and accessibility states, and record evidence and unresolved checks before declaring an interface ready.
+
+Earthword is a game at heart. Preserve joyful tiles, nature, hopeful facts, lively optional feedback and playful team quests while making the core flow intuitive and inclusive. Apply the concrete acceptance checks in DESIGN.md and keep unverified accessibility and device behavior pending. This standard applies to both assistants; AGENTS.md points here.
+
+## Local preview
+
+Use `python3 tools/serve.py` for the HTTPS preview, following `docs/LOCAL-HTTPS.md`. Certificates and private keys stay in `~/Library/Application Support/Earthword Preview/`, never in Git or Notion. Only the public CA certificate may be transferred to Scott's devices. Serve the selected public assets, never the repository or certificate directory itself. Ask Scott to complete device profile installation and trust locally; do not collect device passcodes. Keep device trust and acceptance checks marked pending until verified.
+
 ## Logo and brand
 
 The Earthword logo (EARTH over WORD on game tiles, with Earth as the O) and its rules are in `brand/BRAND.md`. Use the files in `brand/` rather than redrawing the logo, and change the design only in `brand/build.py`, then rebuild every file as BRAND.md explains.

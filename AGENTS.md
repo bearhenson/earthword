@@ -4,5 +4,5 @@ Notion is the master copy of every Markdown file, including this one, in Claude 
 
 - Before changing the project, sync its docs from Notion using `~/Projects/.notion-sync/SYNC.md`. Use the existing helper on Scott's Mac and the Notion connector for Notion reads and writes. In a cloud session, follow that guide's connector-only procedure.
 - Create a new Markdown file's Notion page before writing the local file. Update changed docs in Notion before committing. If Notion is unavailable, report it and leave doc changes uncommitted.
-- Use Git and the shared docs to hand work between assistants. Check `git status` before editing and preserve uncommitted work. Avoid editing the same checkout concurrently; use separate branches and worktrees for parallel work.
+- Use Git and the shared docs to hand work between assistants. Check `git status` before editing and preserve uncommitted work. Scott works with one assistant at a time. Follow the full documentation review and handoff rules in CLAUDE.md before completing a change.
 - Keep private integration code and credentials out of this public repository. Work on the shared sync system in the separate Notion Claude Projects repository.

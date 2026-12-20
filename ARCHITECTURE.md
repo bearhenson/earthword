@@ -1,6 +1,6 @@
 # Earthword architecture
 
-How the game is put together, as of 17 December 2026. The README describes every feature; this page is how the parts fit. Big choices and why we made them are in `docs/adr/`.
+How the game is put together, as of 20 December 2026. The README describes every feature; this page is how the parts fit. Big choices and why we made them are in `docs/adr/`.
 
 ## The big picture
 
@@ -26,6 +26,26 @@ Earthword is one static web page with no server, framework or build step. GitHub
 4. **Team quest.** The emoji at the start of the word's first hint picks the quest's world; any quest that would name the answer is skipped. Everyone gets the same quest that day.
 5. **Guesses.** A guess must be in `WORDS` unless Real words only is turned off.
 
+## Responsive layout in local review
+
+Scott approved the A plus C responsive and design-quality iteration through ed6b1b4 for release to main on 20 December 2026 after local review. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.
+
+The existing fit() function in index.html budgets space for the header, hint or completed-game fact, keyboard and photo controls. Tiles keep a 36 px minimum where width allows; the board gets a bounded scroll area when all six rows cannot fit, and fitting keeps the current row visible. In short landscape windows the hint/keyboard column is bounded and scrollable too. Portrait phone controls are 44 px in the header and 48 px tall on the keyboard. Landscape windows at least 700 px wide use a centered panel up to 900 px wide with board and controls side by side. Tablet and desktop headers are compact. At widths of at least 700 px, main uses safe center flex alignment to vertically center the game panel and photo credit together within the remaining space below the header, falling back to start alignment if the content overflows. The fitting budget is unchanged. Browser mode uses dynamic viewport height so Safari bars reduce the space budget; the existing standalone/fullscreen 100vh calibration remains in place.
+
+Dialogs retain their existing focus handling and use a sticky Close button inside the scrollable sheet, with safe-area-aware padding. Landscape windows at least 800 px wide get wider sheets and two-column Help and Settings lists. Results use a CSS grid up to 940 px wide, placing the fact and statistics alongside the quest; phone and portrait results remain stacked. Results actions remain near the top.
+
+The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
+
+## Design-quality checks in local review
+
+The guesses wrapper holds the existing board and a conditional scrolling cue. fit() reserves cue height only when all six rows cannot fit, then keeps the active row visible. The shared dialogTab() helper wraps Tab and Shift-Tab among visible dialog controls. Pointer letter clicks still blur the key; keyboard activation retains focus. Help's existing play action appears before the examples.
+
+node tools/test-dialog.cjs checks dialog focus boundaries, and tools/test-fit.cjs covers cue visibility and stable repeated fitting. python3 tools/test-contrast.py resolves the actual theme and colour-blind CSS palettes and checks 40 solid text/background pairs against 4.5:1. It does not measure translucent photography or certify accessibility. No dependency was added.
+
+## Fullscreen and Home Screen guidance
+
+The Full screen buttons in the wide header and Settings use document.fullscreenEnabled, requestFullscreen() and exitFullscreen(). Unsupported or rejected requests open an existing-style accessible dialog with Safari Home Screen instructions and the Mac browser shortcut. fullscreenchange updates labels and layout. Standalone apps hide the controls. node tools/test-screen.cjs checks entry, exit, unavailable/rejected requests and standalone behavior using the actual handler code. No dependency or build step was added.
+
 ## What it keeps on the device
 
 Everything is in `localStorage`, under keys starting `earthword`: the day's guesses, stats and streaks, ripples, the photos seen (for swiping back) and the Settings switches. Nothing is sent anywhere.
@@ -42,6 +62,12 @@ No analytics, accounts or trackers.
 ## Dependencies
 
 None when the game runs. Python 3 runs the tools in `tools/` and `brand/`.
+
+## Local HTTPS preview
+
+`tools/serve.py` uses Python's standard-library HTTPS server on port 8443 and a temporary directory containing links to explicitly selected public game assets and the public CA certificate. The repository, Markdown, Git metadata and private keys are not served. `python3 tools/test-serve.py` checks this file boundary and that edits reach the preview.
+
+mkcert is a development-only tool for issuing the server certificate. Certificates and keys are in `~/Library/Application Support/Earthword Preview/`, outside Git. The CA is trusted in Scott's Mac login keychain; each mobile device needs its own manual trust installation. See `docs/LOCAL-HTTPS.md` and decision 0004. Production remains static GitHub Pages.
 
 ## Hosting
 
