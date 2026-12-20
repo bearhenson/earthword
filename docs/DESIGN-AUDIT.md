@@ -1,4 +1,4 @@
-Responsive design audit of Earthword, 20 December 2026. Baseline: commit aec2b57. Status: Scott selected A plus C; the first local implementation is ready for device review. The baseline observations below describe the original game.
+Responsive design audit of Earthword, 20 December 2026. Baseline: commit aec2b57. Status: Scott selected A plus C, then requested wider landscape dialogs and more efficient tablet space use after screenshot review. Iteration 2 is implemented locally and awaits refreshed device review. The baseline observations below describe the original game.
 
 ## Review goal
 
@@ -107,3 +107,28 @@ Implemented locally on codex/responsive-design-audit, pending Scott's physical-d
 ### Feedback requested
 
 Please refresh the Wi-Fi preview on the actual phone and iPad. Prioritize whether scrolling guesses feels natural, whether the active row is obvious, and whether landscape hints and keys are comfortable. Check browser bars expanded/collapsed, safe areas, dark mode and home-screen mode. These real-device behaviors remain unverified. No release or push has been authorized for this iteration.
+
+## Iteration 2: orientation-aware space and fullscreen
+
+Scott's Mac results screenshot showed a phone-width dialog on a wide screen. His iPad Safari screenshot showed a cramped board with a hint despite unused space above the card. This feedback refines the original scenery-first direction: use width and orientation while retaining scenery around a centered panel.
+
+### Implemented locally
+
+- Compact tablet/desktop header and top-aligned game area. Browser mode follows dynamic viewport height; the existing standalone/fullscreen height calibration is preserved.
+- Landscape windows at least 700 px wide use a panel up to 900 px wide, with board on the left and hints/keys on the right. Portrait remains stacked.
+- Dialogs widen with available space. At 800 px wide in landscape, results use two columns, and Help/Settings lists also use two columns. Phones and portrait use one column. Close remains sticky.
+- Full screen in the wide header and phone Settings enters/exits native fullscreen if supported. Unsupported or rejected requests show Safari Share > Add to Home Screen instructions, including Open as Web App if shown. The controls hide in standalone apps.
+
+### Verification
+
+- At 1133 × 650 with Bigger text and a hint: all six rows fit with 64 px tiles (board client/content height both 414 px), card starts about 64 px from the top, photo controls remain visible.
+- At 744 × 900 portrait with Bigger text and a hint: all six rows fit with 71 px tiles (456 px board height) and photo controls below 888 px.
+- At 1470 × 800: results use a 940 × 544 px dialog; quest and statistics occupy separate columns, with actions near the top.
+- Expanded quest/ripple content at 1133 × 450: the dialog scrolls and Close stays visible (top 40 px after scrolling).
+- At 375 × 548: results return to a single 343 px-wide column; gameplay keeps 36 px tiles and 48 px-high keys. No fifth header control crowds the phone; fullscreen is in Settings.
+- Native fullscreen entry and exit worked in the in-app test browser. This is not a Safari/iPad fullscreen certification.
+- node tools/test-screen.cjs passes: actual handler code tested for native entry/exit, unsupported and rejected requests, and standalone hiding. node tools/test-fit.cjs also passes. No browser errors were captured.
+
+### Next review
+
+Refresh the HTTPS preview on the Mac and iPad. Check portrait, landscape, hints, Bigger text, results including expanded ripples, and the Full screen button. If Safari cannot enter fullscreen, verify that the Home Screen instructions appear and that the added icon opens without browser bars. Physical-device fullscreen, dynamic Safari toolbar behavior, safe areas and final design acceptance remain pending. No push or release has been authorized.

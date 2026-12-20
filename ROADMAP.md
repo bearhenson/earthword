@@ -16,6 +16,10 @@ Scott selected A plus C: phone usability first, while preserving scenery around 
 
 The shipped-feature inventory below describes the live baseline; local improvements remain under review until release.
 
+### Current screenshot feedback
+
+Scott requested wider, orientation-aware dialogs, less wasted tablet header space and fullscreen/Home Screen access. Iteration 2 implements a wider landscape game panel, top-aligned play area, two-column wide results and native fullscreen with a Home Screen instruction fallback. Browser checks and handler tests pass; refreshed physical-device review is pending. Historical measurements and the exact test sizes are in docs/DESIGN-AUDIT.md.
+
 ## Local HTTPS testing
 
 The Mac HTTPS preview is configured and verified. The setup and certificate lifecycle are in `docs/LOCAL-HTTPS.md`.

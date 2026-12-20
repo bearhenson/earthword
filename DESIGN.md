@@ -8,16 +8,18 @@ A joyful daily climate and nature word game for kids and families. Preserve the 
 
 The live site follows main. The A plus C responsive iteration is implemented locally on codex/responsive-design-audit and has not been pushed, merged or released. Physical-device acceptance is pending. Historical measurements and iteration checks live in docs/DESIGN-AUDIT.md; implementation details belong in ARCHITECTURE.md and delivery status belongs in ROADMAP.md.
 
-## Approved design direction: A plus C
+## Approved design direction: A plus C, refined after screenshot review
 
 - **Phones first.** Use screen width for the keyboard, preserve 44 px header controls and 48 px portrait key height, and simplify secondary header information.
 - **Readable guesses.** Keep tiles at least 36 px wide where the viewport width allows. When the screen is too short, scroll the guesses instead of shrinking the letters; typing keeps the active row visible. Review how discoverable this scrolling feels on real devices.
 - **Landscape phones.** Keep the existing board-left, controls-right arrangement. Compact hints and allow the controls column to scroll when necessary.
-- **Scenery on larger screens.** Retain a centered game card with generous scenery around it. Tablet landscape gets larger keys. Do not add the wider two-column desktop composition from option B.
-- **Reachable dialog actions.** Close stays visible while content scrolls. Copy result and Practice word come before facts, quests and stats in results.
+- **Scenery on larger screens.** Keep scenery visible around the game, while adapting the centered panel to available width and orientation. Scott's screenshot review approved a wider board-left, controls-right arrangement in landscape windows at least 700 px wide. Compact the tablet and desktop header and top-align the game to recover vertical space. Portrait remains stacked.
+- **Reachable dialog actions.** Close stays visible while content scrolls. Copy result and Practice word stay near the top. Landscape dialogs at least 800 px wide use a broader layout; results put facts and statistics alongside the quest. Phones and portrait keep one column.
 - **Accessible choices.** Preserve Bigger text, colour-blind tiles, keyboard play, focus management, motion preferences and device safe areas.
 
-The implemented sizes are an initial review checkpoint, not proof of physical-device usability. Refine them through Scott's feedback.
+Offer a Full screen button in the wide header and phone Settings. Use native page fullscreen only when supported; otherwise explain Safari Share > Add to Home Screen, with Open as Web App if shown. Hide the control inside a standalone Home Screen app. This capability still needs Safari device testing.
+
+The implemented sizes are review checkpoints, not proof of physical-device usability. Refine them through Scott's feedback.
 
 ## Review devices and acceptance
 

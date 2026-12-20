@@ -30,11 +30,15 @@ Earthword is one static web page with no server, framework or build step. GitHub
 
 The A plus C iteration on codex/responsive-design-audit is implemented locally and awaits Scott's physical-device review; it is not live on main. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.
 
-The existing fit() function in index.html budgets space for the header, hint or completed-game fact, keyboard and photo controls. Tiles keep a 36 px minimum where width allows; the board gets a bounded scroll area when all six rows cannot fit, and fitting keeps the current row visible. In short landscape windows the hint/keyboard column is bounded and scrollable too. Portrait phone controls are 44 px in the header and 48 px tall on the keyboard. Larger screens retain a centered card, with tablet-landscape keyboard sizing.
+The existing fit() function in index.html budgets space for the header, hint or completed-game fact, keyboard and photo controls. Tiles keep a 36 px minimum where width allows; the board gets a bounded scroll area when all six rows cannot fit, and fitting keeps the current row visible. In short landscape windows the hint/keyboard column is bounded and scrollable too. Portrait phone controls are 44 px in the header and 48 px tall on the keyboard. Landscape windows at least 700 px wide use a centered panel up to 900 px wide with board and controls side by side. Tablet and desktop headers are compact, and the main panel is top-aligned. Browser mode uses dynamic viewport height so Safari bars reduce the space budget; the existing standalone/fullscreen 100vh calibration remains in place.
 
-Dialogs retain their existing focus handling and use a sticky Close button inside the scrollable sheet, with safe-area-aware padding. Results actions precede facts, quests and stats.
+Dialogs retain their existing focus handling and use a sticky Close button inside the scrollable sheet, with safe-area-aware padding. Landscape windows at least 800 px wide get wider sheets and two-column Help and Settings lists. Results use a CSS grid up to 940 px wide, placing the fact and statistics alongside the quest; phone and portrait results remain stacked. Results actions remain near the top.
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
+
+## Fullscreen and Home Screen guidance
+
+The Full screen buttons in the wide header and Settings use document.fullscreenEnabled, requestFullscreen() and exitFullscreen(). Unsupported or rejected requests open an existing-style accessible dialog with Safari Home Screen instructions and the Mac browser shortcut. fullscreenchange updates labels and layout. Standalone apps hide the controls. node tools/test-screen.cjs checks entry, exit, unavailable/rejected requests and standalone behavior using the actual handler code. No dependency or build step was added.
 
 ## What it keeps on the device
 

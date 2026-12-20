@@ -29,7 +29,7 @@
 :root[data-cb]{--ok:#d4661c;--near:#2f7fc1;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
 /* Home-screen app: pin the page to the screen so iOS can never scroll it up under the clock. */
 /* iOS home-screen app: it starts one status bar short (a blank band at the bottom) unless the root is 100vh, which makes iOS grow it to the full screen.
    See github.com/LivingSparks10/ios-pwa-status-bar-gap */
@@ -110,6 +110,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 .x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
 .sheet h2{padding-right:44px}
 #endOver .acts{margin-bottom:16px}
+[data-screen][hidden]{display:none}
+@media (max-width:699px){header [data-screen]{display:none}}
+@media (min-width:700px){header{padding-top:max(6px,env(safe-area-inset-top))}.chip{padding:4px 12px 4px 6px;gap:7px}.globe{width:28px;height:28px}h1{font-size:22px}#sub{font-size:12px}main{justify-content:flex-start;padding-top:4px;gap:6px}.card{padding:12px;gap:12px}.sheet{width:min(100%,640px)}}
+/* Wide screens use their width for dialog content instead of a phone-shaped column. */
+@media (min-width:800px) and (orientation:landscape){.sheet{width:min(100%,760px)}.opts,.perks{grid-template-columns:repeat(2,minmax(0,1fr))}#endOver .sheet{width:min(100%,940px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'close close' 'title title' 'word actions' 'fact quest' 'stats quest' 'dist quest';gap:12px 24px;align-items:start}#endOver .x{grid-area:close;justify-self:end}#endH{grid-area:title}#endOver .endw{grid-area:word}#endOver .acts{grid-area:actions;margin:0}#endFact{grid-area:fact;margin:0}#quest{grid-area:quest;margin:0}#stats{grid-area:stats;margin:0}#dist{grid-area:dist;margin:0}}
 .mini{display:flex;gap:5px;margin:8px 0 14px}
 .mini .tile{width:44px;height:44px;font-size:24px}
 .endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
@@ -183,6 +188,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 @media (min-width:700px) and (min-height:600px){.card{width:min(100%,560px)}.k{max-width:54px;height:clamp(48px,6.5vh,62px)}.k.wide{max-width:86px}}
 /* Tall tablets have room for a bigger board. */
 @media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:26px}.k.wide{max-width:86px;font-size:18px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
+@media (min-width:700px) and (orientation:landscape){.card{flex-direction:row;width:min(100%,900px);padding:12px;gap:16px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px;overflow-y:auto;overscroll-behavior:contain}.side>*{flex:none}#hint{padding:8px 12px}#hint b{display:inline;margin-right:6px}}
 /* Settings */
 .opts{display:grid;gap:10px;margin:14px 0 18px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
@@ -216,6 +222,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
     <div><h1>Earthword</h1><p id="sub">Daily climate word</p></div>
   </div>
   <div class="btns">
+    <button class="icon" data-screen aria-label="Full screen" title="Full screen">⛶</button>
     <button class="icon" id="soundBtn" aria-label="Calm sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.7z" fill="currentColor"/></svg></button>
     <button class="icon" id="helpBtn" aria-label="How to play">?</button>
     <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.09 4.98L9.32 4.89L9.43 2.34L14.57 2.34L14.68 4.89L14.91 4.98L15.14 5.08L17.02 3.35L20.65 6.98L18.92 8.86L19.02 9.09L19.11 9.32L21.66 9.43L21.66 14.57L19.11 14.68L19.02 14.91L18.92 15.14L20.65 17.02L17.02 20.65L15.14 18.92L14.91 19.02L14.68 19.11L14.57 21.66L9.43 21.66L9.32 19.11L9.09 19.02L8.86 18.92L6.98 20.65L3.35 17.02L5.08 15.14L4.98 14.91L4.89 14.68L2.34 14.57L2.34 9.43L4.89 9.32L4.98 9.09L5.08 8.86L3.35 6.98L6.98 3.35L8.86 5.08ZM12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7Z"/></svg></button>
@@ -288,6 +295,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
       <button class="opt" id="optWords" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">📖</span><span><b>Real words only</b><small>Each guess must be a real word. Turn this off to let young players try any five letters.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optHints" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">💡</span><span><b>Hints</b><small>A hint after each missed guess. Turn this off for an extra challenge.</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
+    <button class="opt" data-screen><span aria-hidden="true">⛶</span><span><b>Full screen</b><small>More room for your puzzle.</small></span></button>
     <p class="small">You can also play with a keyboard: type letters, press Enter to guess and Backspace to undo.</p>
     <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
   </div>
@@ -316,6 +324,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
   </div>
 </div>
 
+<div class="over" id="screenOver" role="dialog" aria-modal="true" aria-labelledby="screenH">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="screenH">More room to play</h2>
+    <p>This browser cannot switch Earthword to full screen here.</p>
+    <p><b>On iPhone or iPad:</b> open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b> (it may be under More or View More). Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</p>
+    <p>Open the Earthword icon on your Home Screen to play without Safari's address and tab bars.</p>
+    <p class="small">On a Mac, you can also press Control–Command–F to toggle your browser's full screen. For this local preview, keep the Mac awake and on the same Wi-Fi.</p>
+    <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
+  </div>
+</div>
 <script src="words.js"></script>
 <script>
 {
@@ -694,6 +713,17 @@ $('#qInvite').addEventListener('click',async()=>{const text=inviteText();
 if(navigator.share){try{await navigator.share({text,url:PLAY_URL});return}catch(e){if(e.name==='AbortError')return}}
 try{await navigator.clipboard.writeText(text+'\n\nPlay Earthword: '+PLAY_URL);toast('Invitation copied. Paste it to your crew!',2400)}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast(shots.length>1?'Practice round! Swipe to change the picture':'Practice round: new word!',2400)});
+
+/* ---------- screen space ---------- */
+const screenButtons=[...document.querySelectorAll('[data-screen]')];
+const updateScreen=()=>{const active=!!document.fullscreenElement,standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+ screenButtons.forEach(b=>{b.hidden=!!standalone&&!active;const label=active?'Exit full screen':'Full screen';b.setAttribute('aria-label',label);b.title=label;if(b.querySelector('b'))b.querySelector('b').textContent=label})};
+screenButtons.forEach(b=>b.addEventListener('click',async()=>{
+ if(!document.fullscreenElement&&(!document.fullscreenEnabled||!document.documentElement.requestFullscreen)){open('#screenOver');return}
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();closeAll();fit()}catch(e){open('#screenOver')}updateScreen()
+}));
+document.addEventListener('fullscreenchange',()=>{updateScreen();fit()});
+matchMedia('(display-mode:standalone)').addEventListener('change',updateScreen);updateScreen();
 
 /* ---------- settings: colour-blind tiles, bigger text, real words only and hints, remembered on this device ---------- */
 const root=document.documentElement,cb=()=>'cb' in root.dataset;

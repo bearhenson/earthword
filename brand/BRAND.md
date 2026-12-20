@@ -44,6 +44,8 @@ Letters are Fredoka Bold, white, centred on each tile. In the SVG files the lett
 
 The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. These layout changes are local review work, not a released brand redesign. DESIGN.md owns the broader interface direction.
 
+Tablet and desktop headers also use a compact 28 px Earth mark, with the same name typography and 44 px controls, to leave more space for play. Landscape game and dialog panels can widen while keeping scenery around them. Brand assets are unchanged.
+
 ## Rebuilding the files
 
 Every file comes from one script, so a change to the design happens in one place.
