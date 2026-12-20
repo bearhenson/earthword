@@ -6,7 +6,7 @@ As of 20 December 2026. Notion is the master copy of this file.
 
 ## Approved release: guide tabs and brand tagline
 
-codex/help-about-credits adds How to Play, Credits and About tabs, source attribution and Scott's approved tagline, “A little word. A bigger world.” Full logo and share artwork, Help, About, wide headers, page metadata and app descriptions are updated locally. The approved visual treatment is Fredoka Medium italic with no box, black on light surfaces and white on dark surfaces. The compact Earth icons stay unchanged. Keyboard/tab tests and representative browser checks pass. Scott approved the local experience and authorized merge through ea36619. Remaining VoiceOver, zoom and broader Safari verification stay open; deployment evidence is recorded in the audit.
+The release adds How to Play, Credits and About tabs, source attribution and Scott's approved tagline, “A little word. A bigger world.” Full logo and share artwork, Help, About, wide headers, page metadata and app descriptions are included in the release. The approved visual treatment is Fredoka Medium italic with no box, black on light surfaces and white on dark surfaces. The compact Earth icons stay unchanged. Keyboard/tab tests and representative browser checks pass. Scott approved the local experience and authorized merge through ea36619. Remaining VoiceOver, zoom and broader Safari verification stay open; deployment evidence is recorded in the audit.
 
 ## Responsive design release
 

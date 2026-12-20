@@ -16,9 +16,9 @@ The review branch now gives short boards an explicit scrolling cue, puts Let's p
 
 ## Guide tabs and tagline
 
-On codex/help-about-credits, the ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash and its photographers, repeats the loaded photo's attribution, and links to Pale Blue's Zen sound research. About connects daily play with Project Drawdown, Regeneration.org and Pachamama Alliance's introduction to four levels of action.
+The ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash and its photographers, repeats the loaded photo's attribution, and links to Pale Blue's Zen sound research. About connects daily play with Project Drawdown, Regeneration.org and Pachamama Alliance's introduction to four levels of action.
 
-Scott approved the tagline “A little word. A bigger world.” The approved visual treatment is medium italic lettering without a box: black on light backgrounds and white on dark backgrounds. It appears in the rebuilt full logo, share artwork, Help, About, wider game headers and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. Scott approved this iteration through ea36619 for release to main after local review. Deployment verification is recorded in the design audit.
+Scott approved the tagline “A little word. A bigger world.” The approved visual treatment is medium italic lettering without a box: black on light backgrounds and white on dark backgrounds. It appears in the rebuilt full logo, share artwork, Help, About, wider game headers and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. Released on main after Scott's local review and approval through ea36619. The live page and artwork were verified against the reviewed files; deployment evidence is recorded in the design audit.
 
 ## How to play
 
