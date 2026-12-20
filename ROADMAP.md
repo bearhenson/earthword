@@ -20,6 +20,10 @@ The shipped-feature inventory below describes the live baseline; local improveme
 
 Scott requested wider, orientation-aware dialogs, less wasted tablet header space and fullscreen/Home Screen access. Iteration 2 implements a wider landscape game panel, top-aligned play area, two-column wide results and native fullscreen with a Home Screen instruction fallback. Browser checks and handler tests pass; refreshed physical-device review is pending. Historical measurements and the exact test sizes are in docs/DESIGN-AUDIT.md.
 
+## Design quality gate
+
+Earthword now follows the shared Notion-mastered DESIGN-STANDARD.md under All projects. DESIGN.md applies it to this game: keep play joyful, whimsical and lively while reviewing discoverability, interaction feedback, responsive space use and accessibility. The acceptance criteria are documented; remaining VoiceOver, contrast/zoom and actual-device checks are not yet complete.
+
 ## Local HTTPS testing
 
 The Mac HTTPS preview is configured and verified. The setup and certificate lifecycle are in `docs/LOCAL-HTTPS.md`.

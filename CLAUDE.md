@@ -34,6 +34,14 @@ Notion is the master of all these documents. Write new pages there first, bring 
 
 Distinguish what is live on main from work implemented on a review branch, proposals and unverified claims. Do not mark a feature shipped or a test passed until that step has actually happened. At handoff, report the branch/checkpoint, affected docs and Notion sync status, remaining checks and next action. Scott works with one assistant at a time.
 
+## Shared design quality
+
+Scott's shared design and usability standard is mastered in Notion: Project Docs > All projects > DESIGN-STANDARD.md ([master page](https://app.notion.com/p/43cf3e505ea381c89983da87c3dcc117)); the Mac mirror is `~/Projects/DESIGN-STANDARD.md`.
+
+Apply the interaction judgment, visual craft and accessibility expectations informed by Apple's Human Interface Guidelines. Games must remain fun, whimsical and lively: evaluate enjoyment as well as task clarity. Inspect actual rendered flows, device adaptation and accessibility states, and record evidence and unresolved checks before declaring an interface ready.
+
+Earthword is a game at heart. Preserve joyful tiles, nature, hopeful facts, lively optional feedback and playful team quests while making the core flow intuitive and inclusive. Apply the concrete acceptance checks in DESIGN.md and keep unverified accessibility and device behavior pending. This standard applies to both assistants; AGENTS.md points here.
+
 ## Local preview
 
 Use `python3 tools/serve.py` for the HTTPS preview, following `docs/LOCAL-HTTPS.md`. Certificates and private keys stay in `~/Library/Application Support/Earthword Preview/`, never in Git or Notion. Only the public CA certificate may be transferred to Scott's devices. Serve the selected public assets, never the repository or certificate directory itself. Ask Scott to complete device profile installation and trust locally; do not collect device passcodes. Keep device trust and acceptance checks marked pending until verified.

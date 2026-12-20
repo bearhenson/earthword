@@ -1,5 +1,7 @@
 Earthword design. Notion is the master copy; this file is its repository mirror.
 
+Scott's shared design and usability standard is mastered in Notion: Project Docs > All projects > DESIGN-STANDARD.md ([master page](https://app.notion.com/p/43cf3e505ea381c89983da87c3dcc117)); the Mac mirror is `~/Projects/DESIGN-STANDARD.md`.
+
 ## Product direction
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
@@ -20,6 +22,18 @@ The live site follows main. The A plus C responsive iteration is implemented loc
 Offer a Full screen button in the wide header and phone Settings. Use native page fullscreen only when supported; otherwise explain Safari Share > Add to Home Screen, with Open as Web App if shown. Hide the control inside a standalone Home Screen app. This capability still needs Safari device testing.
 
 The implemented sizes are review checkpoints, not proof of physical-device usability. Refine them through Scott's feedback.
+
+## Design quality acceptance (pending)
+
+Apply the shared standard with Earthword's game personality intact. Before release, review these observable outcomes and record evidence in docs/DESIGN-AUDIT.md:
+
+- A first-time player can find help, enter a guess, understand tile feedback, discover hints and continue playing without needing hidden gestures.
+- Finishing a game feels satisfying and hopeful; optional facts, quests, sound and motion enrich play while respecting player choices and reduced-motion preferences.
+- Layout and dialogs make good use of phone, tablet and Mac space, preserving readable content and reachable actions through rotation, browser bars and larger text.
+- Keyboard and screen-reader flows, labels, focus and dialog dismissal work. Check actual text/UI contrast over photos and in both themes, zoom/text enlargement, touch accuracy and muted/reduced-feedback states.
+- Code and viewport checks are supplemented by Scott's actual-device review. Document any compact-keyboard exception and unresolved accessibility defect; do not claim WCAG conformance or final design acceptance prematurely.
+
+These are acceptance criteria, not a claim that all checks have passed. Current code and viewport evidence remains in the audit; VoiceOver, full contrast/zoom review and refreshed Safari acceptance still need checking.
 
 ## Review devices and acceptance
 

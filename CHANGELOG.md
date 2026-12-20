@@ -5,6 +5,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ## Unreleased
 
 ### Added
+- Shared design and accessibility standards, with explicit game delight and documented acceptance criteria for Codex and Claude.
 - A Full screen control, with Safari Home Screen instructions when page fullscreen is unavailable; hidden when running as a Home Screen app.
 - A local HTTPS preview server and certificate setup guide for secure iPhone, iPad and Mac testing.
 - Shared documentation review and handoff rules for Codex and Claude, with a design document and explicit local-versus-live status.
