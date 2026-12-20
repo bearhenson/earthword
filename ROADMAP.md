@@ -6,15 +6,15 @@ As of 20 December 2026. Notion is the master copy of this file.
 
 ## Current review: responsive design
 
-Scott selected A plus C: phone usability first, while preserving scenery around a centered card on larger screens. The implementation is on codex/responsive-design-audit; local checkpoint 20bc8eb contains the first iteration. It has not been pushed, merged or released. DESIGN.md records the direction; docs/DESIGN-AUDIT.md records the audit and test evidence.
+Scott selected A plus C: phone usability first, while preserving scenery around a centered card on larger screens. The implementation is on codex/responsive-design-audit; local checkpoint 20bc8eb contains the first iteration. Scott approved release through checkpoint ed6b1b4 on 20 December 2026 after local review and confirmation that Mac fullscreen placement looks better. DESIGN.md records the direction; docs/DESIGN-AUDIT.md records the audit and test evidence.
 
 - [x] Audit representative phone, tablet and laptop viewports.
 - [x] Implement the first iteration and verify its fitting logic and browser layout.
 - [ ] Scott tests iPhone 13 mini, iPad mini 6 and the 13-inch MacBook Air, including rotation, Bigger text, Safari bars, dark mode and home-screen mode.
-- [ ] Review scrolling guesses and landscape controls; iterate on Scott's feedback.
-- [ ] After approval, push the review branch, review the pull request and authorize merge to main.
+- [x] Review screenshot feedback and iterate on landscape controls, dialogs and Mac fullscreen placement.
+- [x] Scott authorizes final checks, synchronization and merge to main. Track deployment verification in the audit.
 
-The shipped-feature inventory below describes the live baseline; local improvements remain under review until release.
+The release adds the responsive and design-quality improvements to the core feature inventory below. Broader device and accessibility follow-up remains open.
 
 ### Current screenshot feedback
 
@@ -48,7 +48,7 @@ The action half follows Scott's Four Levels of Action: 1, me; 2, friends and fam
 
 ## Local quality pass awaiting review
 
-Iteration 3 on codex/responsive-design-audit applies the shared standard with more readable light/dark and colour-blind fills, a discoverable board-scroll cue, earlier Help play action and complete dialog keyboard boundaries. Browser flow checks and the 40-pair palette regression check pass. This supplements the wider layout and fullscreen work; none of these review-branch changes is released. Scott's refreshed Safari/device review, VoiceOver, zoom and photography contrast checks remain release decisions. Evidence is in docs/DESIGN-AUDIT.md.
+Iteration 3 on codex/responsive-design-audit applies the shared standard with more readable light/dark and colour-blind fills, a discoverable board-scroll cue, earlier Help play action and complete dialog keyboard boundaries. Browser flow checks and the 40-pair palette regression check pass. This supplements the wider layout and fullscreen work; Scott has approved these changes for release after local review. Scott's refreshed Safari/device review, VoiceOver, zoom and photography contrast checks remain documented follow-up checks accepted as unverified in this release. Evidence is in docs/DESIGN-AUDIT.md.
 
 ## Where the game is today
 

@@ -28,7 +28,7 @@ Earthword is one static web page with no server, framework or build step. GitHub
 
 ## Responsive layout in local review
 
-The A plus C iteration on codex/responsive-design-audit is implemented locally and awaits Scott's physical-device review; it is not live on main. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.
+Scott approved the A plus C responsive and design-quality iteration through ed6b1b4 for release to main on 20 December 2026 after local review. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.
 
 The existing fit() function in index.html budgets space for the header, hint or completed-game fact, keyboard and photo controls. Tiles keep a 36 px minimum where width allows; the board gets a bounded scroll area when all six rows cannot fit, and fitting keeps the current row visible. In short landscape windows the hint/keyboard column is bounded and scrollable too. Portrait phone controls are 44 px in the header and 48 px tall on the keyboard. Landscape windows at least 700 px wide use a centered panel up to 900 px wide with board and controls side by side. Tablet and desktop headers are compact. At widths of at least 700 px, main uses safe center flex alignment to vertically center the game panel and photo credit together within the remaining space below the header, falling back to start alignment if the content overflows. The fitting budget is unchanged. Browser mode uses dynamic viewport height so Safari bars reduce the space budget; the existing standalone/fullscreen 100vh calibration remains in place.
 

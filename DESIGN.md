@@ -8,7 +8,7 @@ A joyful daily climate and nature word game for kids and families. Preserve the 
 
 ## Current release state
 
-The live site follows main. The A plus C responsive iteration is implemented locally on codex/responsive-design-audit and has not been pushed, merged or released. Physical-device acceptance is pending. Historical measurements and iteration checks live in docs/DESIGN-AUDIT.md; implementation details belong in ARCHITECTURE.md and delivery status belongs in ROADMAP.md.
+The live site follows main. Scott approved the A plus C responsive and design-quality work for release on 20 December 2026 after local review and confirmation of the balanced Mac fullscreen layout. The release includes the changes through checkpoint ed6b1b4. Remaining device/accessibility verification is documented below and in the audit; approval does not imply WCAG conformance. Historical measurements and iteration checks live in docs/DESIGN-AUDIT.md; implementation details belong in ARCHITECTURE.md and delivery status belongs in ROADMAP.md.
 
 ## Approved design direction: A plus C, refined after screenshot review
 

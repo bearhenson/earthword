@@ -6,11 +6,11 @@ A daily five-letter climate and nature word game for kids and families, made to 
 
 **Play it here:** https://bearhenson.github.io/earthword/
 
-The responsive improvements described here are implemented on codex/responsive-design-audit and await device review; the live site still follows main. See DESIGN.md for the approved direction and docs/DESIGN-AUDIT.md for review status.
+Scott approved the responsive and design-quality improvements for release on 20 December 2026 after local review; the live site follows main. See DESIGN.md for the approved direction and docs/DESIGN-AUDIT.md for review status.
 
 ## Local design-quality review
 
-The review branch now gives short boards an explicit scrolling cue, puts Let's play near the top of Help, keeps keyboard focus inside dialogs and on keyboard-activated letter keys, and improves text contrast in both themes and colour-blind mode. The playful tiles, nature scenes, facts and optional quests remain central. These changes are local; see docs/DESIGN-AUDIT.md for evidence and pending device/accessibility checks.
+The review branch now gives short boards an explicit scrolling cue, puts Let's play near the top of Help, keeps keyboard focus inside dialogs and on keyboard-activated letter keys, and improves text contrast in both themes and colour-blind mode. The playful tiles, nature scenes, facts and optional quests remain central. These changes are included in the approved release; see docs/DESIGN-AUDIT.md for evidence and pending device/accessibility checks.
 
 ## How to play
 
