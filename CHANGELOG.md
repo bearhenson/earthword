@@ -2,7 +2,7 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
-## Unreleased
+## 2026-12-20
 
 ### Added
 
@@ -13,8 +13,6 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 - Widened the phone guide and reduced nested padding so Credits headings use the available screen space.
 - Adopted “A little word. A bigger world.” as Earthword's tagline in the full logo, share artwork, Help, About, wider header and page/app descriptions. The approved treatment uses medium italic lettering without a box, black on light backgrounds and white on dark backgrounds. Compact icons retain the Earth mark.
-
-## 2026-12-20
 
 ### Design-quality review
 

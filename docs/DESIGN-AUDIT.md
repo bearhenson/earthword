@@ -204,3 +204,9 @@ Scott approved the unboxed medium italic preview after rejecting the green ribbo
 Rebuilt logo/banner SVG and PNG plus og.png, refreshed the inline Help logo, and verified export dimensions, tagline transforms, absence of a tagline rectangle, exact banner/og equality and inline/master SVG consistency. The builder now takes Bold and Medium font files. Existing tile outlines and Earth artwork are unchanged.
 
 Browser checks: at 375 × 548 with Bigger text, Help's unboxed logo and Let's play remain visible, and About has no horizontal content overflow. Computed About and wide-header text report weight 500 and oblique 12deg; the light logo/text are black. An isolated dark-theme preview shows white unboxed lettering, visually inspected in Help. No Mac appearance setting was changed. Existing Help-tab checks and whitespace validation pass. Scott's final device review remains pending; this checkpoint stays local and unmerged.
+
+### Help and tagline release approval
+
+Scott approved the completed local experience and explicitly authorized final checks, Notion/Markdown synchronization and merge to main. This approval through ea36619 supersedes the local-only holds above; historical observations remain intact. Unverified accessibility and Safari checks remain follow-up gaps, not passes.
+
+Final checks passed: Help tabs, dialog focus, fitting, fullscreen/fallback, 40 palette contrast pairs, HTTPS public-file boundary, JavaScript/manifest syntax, tagline export dimensions and transform, absence of tagline rectangles, inline/master logo equality, banner/og equality and whitespace. The fresh Notion query and sync plan found all 16 Markdown mirrors aligned before release-status edits. Deployment verification will be appended after merge.

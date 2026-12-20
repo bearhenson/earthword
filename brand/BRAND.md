@@ -35,7 +35,7 @@ The local branch codex/help-about-credits adds the tagline below the unchanged E
 
 Use the full lockup in Help, the README and share artwork. About uses the tagline as its opening line; wide game headers also show it as live text. Browser and app descriptions use the same wording. Compact phone headers, favicon, Earth mark and home-screen icons omit the tagline so they remain clear; never squeeze the sentence into an icon. In-game logo and text lettering adapt between black on light surfaces and white on dark surfaces. Use the self-contained dark banner for documentation images so the tagline remains readable in either document appearance. Existing tile colours and Earth artwork are unchanged.
 
-These assets and placements are implemented locally for Scott's review, not yet released. The About and Credits voice stays warm, hopeful and playful, with clear source attribution. See DESIGN.md and docs/DESIGN-AUDIT.md for interaction decisions and verification.
+Scott approved these assets and placements through ea36619 for release to main after local review. The About and Credits voice stays warm, hopeful and playful, with clear source attribution. See DESIGN.md and docs/DESIGN-AUDIT.md for interaction decisions and verification.
 
 ## Type
 
@@ -50,9 +50,9 @@ Letters are Fredoka Bold, white, centred on each tile. In the SVG files the lett
 - **Don't** stretch it, recolour the tiles, swap the order, put Earth in a different tile, add outlines or drop shadows, or set "Earthword" in another font beside it.
 - **Do** keep it joyful and hopeful, like the game.
 
-## Responsive use in local review
+## Responsive use
 
-The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. Those responsive layout changes shipped in the 20 December 2026 release. The new tagline lockup is a separate local review iteration. DESIGN.md owns the broader interface direction.
+The A plus C responsive iteration retains the existing logo assets, colours and type. Larger screens keep scenery visible around a centered game card. On phones the header uses the Earth mark beside the name; at widths of 360 px or less, the decorative Earth mark is omitted so the name and four 44 px controls fit. The full logo remains in Help and the existing share and app assets. Those responsive layout changes shipped in the 20 December 2026 release. Scott also approved the medium italic tagline lockup for release after local review. DESIGN.md owns the broader interface direction.
 
 Tablet and desktop headers also use a compact 28 px Earth mark, with the same name typography and 44 px controls, to leave more space for play. Landscape game and dialog panels can widen while keeping scenery around them. Brand assets are unchanged.
 

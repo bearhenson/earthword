@@ -36,7 +36,7 @@ Dialogs retain their existing focus handling and use a sticky Close button insid
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
 
-## Local review: tabbed guide and tagline assets
+## Tabbed guide and tagline assets
 
 The existing Help overlay contains a fixed title/Close row and tab list, with one scrollable content region. A max-width:430px rule widens the phone guide using 8 px safe-area-aware side margins, 12 px sheet padding and 14 px card padding; larger layouts retain their existing dimensions. selectHelpTab() updates aria-selected, roving tabindex and hidden panels, resets content scroll and supports Left/Right/Home/End navigation. Reopening from ? selects How to Play. The shared dialog focus trap now excludes controls with negative tabindex. node tools/test-help.cjs checks selection and keyboard behavior; tools/test-dialog.cjs covers the roving-tab boundary.
 

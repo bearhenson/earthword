@@ -48,7 +48,7 @@ Use `python3 tools/serve.py` for the HTTPS preview, following `docs/LOCAL-HTTPS.
 
 ## Earthword tagline
 
-Scott approved “A little word. A bigger world.” as the Earthword tagline. Use the approved medium italic treatment without a box: Fredoka weight 500, 12-degree oblique, black on light backgrounds and white on dark backgrounds. Use the exact wording and punctuation and follow brand/BRAND.md for full-logo, share-image and compact-mark placements. Current Help-tab and tagline work is on codex/help-about-credits for local review; do not release it without Scott's approval.
+Scott approved “A little word. A bigger world.” as the Earthword tagline. Use the approved medium italic treatment without a box: Fredoka weight 500, 12-degree oblique, black on light backgrounds and white on dark backgrounds. Use the exact wording and punctuation and follow brand/BRAND.md for full-logo, share-image and compact-mark placements. Scott approved the Help tabs and tagline through ea36619 for release to main after local review. Follow the same local-review and explicit release-approval workflow for future changes.
 
 ## Logo and brand
 
