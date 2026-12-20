@@ -25,7 +25,7 @@ The website uses copies of these at the repo root: `icon.svg` (tab icon), `apple
 | Sun gold | `#E6B021` | `#B98A12` | A right letter in another spot |
 | Sky blue | `#2B5F99` | `#1B406C` | The tile behind Earth |
 
-The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. Inside the game, tiles use the game's own slightly brighter green (`#3B9A4F`), which is fine.
+The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. In the local review branch, game tiles and actions use forest green #28773B and absent-letter grey #626C65 for readable white text. Colour-blind fills use orange #AD4D0F and blue #236BA5. These game colours complement the unchanged logo palette; do not recolour the master logo assets. Forty solid text/background combinations are regression-checked across themes and colour-blind states, with full scene/device contrast review still pending.
 
 ## Type
 

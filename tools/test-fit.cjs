@@ -18,9 +18,10 @@ function layout({width = 351, height = 430, other = 250, row = 0, landscape = fa
       get offsetHeight() {return tile;}
     }))
   };
-  const card = {clientWidth: width, get offsetHeight() {return board.offsetHeight + other;}};
+  const cue = {hidden: true, offsetHeight: 24};
+  const card = {clientWidth: width, get offsetHeight() {return board.offsetHeight + other + (cue.hidden ? 0 : 30);}};
   const side = {style: {}};
-  const elements = {'main': {clientHeight: height}, '.card': card, '#board': board, '#photoNav': {offsetHeight: 0}, '.side': side};
+  const elements = {'main': {clientHeight: height}, '.card': card, '#board': board, '#boardCue': cue, '#photoNav': {offsetHeight: 0}, '.side': side};
   const fit = vm.runInNewContext(source, {
     $: selector => elements[selector], g: {guesses: Array(row)}, innerWidth: 375, innerHeight: 548,
     getComputedStyle: element => element === board ? {rowGap: '5px'} : {flexDirection: landscape ? 'row' : 'column'}
@@ -31,11 +32,13 @@ function layout({width = 351, height = 430, other = 250, row = 0, landscape = fa
   assert.equal(tile, first, 'repeated fitting must be stable');
   assert.ok(tile * 5 + 20 <= width, 'tiles must fit the available width');
   assert.ok(board.clientHeight <= height, 'board must fit its height budget');
-  return {tile, board, side};
+  return {tile, board, side, cue};
 }
 
 assert.equal(layout().tile, 36, 'a compact viewport preserves readable tiles');
 assert.equal(layout({other: 300}).tile, 36, 'larger hints do not shrink letters');
+assert.equal(layout().cue.hidden, false, 'a scrolling board explains how to see the other guesses');
+assert.equal(layout({height: 800}).cue.hidden, true, 'a fully visible board needs no scrolling cue');
 assert.equal(layout({width: 150}).tile, 26, 'an exceptionally narrow window still fits horizontally');
 const last = layout({row: 5});
 assert.ok(last.board.scrollTop > 0, 'the active last row must scroll into view');

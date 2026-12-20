@@ -46,6 +46,10 @@ The action half follows Scott's Four Levels of Action: 1, me; 2, friends and fam
 - **Original.** Its own name, look and words, borrowing no other game's branding.
 - **Never spoil.** Hints, facts, photos and shared results never give the answer away.
 
+## Local quality pass awaiting review
+
+Iteration 3 on codex/responsive-design-audit applies the shared standard with more readable light/dark and colour-blind fills, a discoverable board-scroll cue, earlier Help play action and complete dialog keyboard boundaries. Browser flow checks and the 40-pair palette regression check pass. This supplements the wider layout and fullscreen work; none of these review-branch changes is released. Scott's refreshed Safari/device review, VoiceOver, zoom and photography contrast checks remain release decisions. Evidence is in docs/DESIGN-AUDIT.md.
+
 ## Where the game is today
 
 Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.io/earthword/) with two years of words and most of the core game done.

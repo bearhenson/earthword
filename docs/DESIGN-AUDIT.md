@@ -1,4 +1,4 @@
-Responsive design audit of Earthword, 20 December 2026. Baseline: commit aec2b57. Status: Scott selected A plus C, then requested wider landscape dialogs and more efficient tablet space use after screenshot review. Iteration 2 is implemented locally and awaits refreshed device review. The baseline observations below describe the original game.
+Responsive design audit of Earthword, 20 December 2026. Baseline: commit aec2b57. Status: Scott selected A plus C, then requested wider landscape dialogs and more efficient tablet space use after screenshot review. Iterations 2 and 3 are implemented locally and await refreshed device review. The baseline observations below describe the original game.
 
 ## Review goal
 
@@ -132,3 +132,27 @@ Scott's Mac results screenshot showed a phone-width dialog on a wide screen. His
 ### Next review
 
 Refresh the HTTPS preview on the Mac and iPad. Check portrait, landscape, hints, Bigger text, results including expanded ripples, and the Full screen button. If Safari cannot enter fullscreen, verify that the Home Screen instructions appear and that the added icon opens without browser bars. Physical-device fullscreen, dynamic Safari toolbar behavior, safe areas and final design acceptance remain pending. No push or release has been authorized.
+
+## Iteration 3: shared design standard applied
+
+Implemented locally on codex/responsive-design-audit; not pushed, merged or released.
+
+### Findings and changes
+
+- White text on the former green and grey measured approximately 3.55:1 and 3.41:1. The review palette uses forest green #28773B and grey #626C65 (approximately 5.54:1 and 5.45:1), with darker orange/blue alternatives. Dark keyboard states, glass, tile edges, focus indicators and photo-credit backdrops also gained contrast. Logo assets, expressive typography, scenery, animation, optional sound and hopeful quests remain intact.
+- Short-board scrolling lacked a visible explanation. A conditional cue now reserves its own space and hides when all six rows fit.
+- First-use Help put its play action after the lesson. Let's play now precedes the examples.
+- Dialog focus was initially placed/restored but Tab could leave the dialog; shared wrapping now covers both directions. Keyboard activation no longer blurs letter keys.
+
+### Checked evidence
+
+- At 375 × 548, Help's play button is visible at approximately y273–321 without scrolling. Tab and Shift-Tab wrap between its controls.
+- Keyboard Space on Q enters Q and retains focus. Short and invalid guesses show recovery messages without consuming an attempt.
+- At 375 × 548 with Bigger text, colour-blind mode and a hint: tiles remain 36 px, keys 48 px high, the scrolling cue ends around y257 before the hint begins around y265, and the photo credit ends around y538. The 143 px board window scrolls through 241 px of rows.
+- At 1133 × 650 and 744 × 900 with Bigger text and a hint, all rows fit (414 px and 456 px); the cue is hidden. Settings wraps Tab in both directions, and Escape restores focus to Settings.
+- At 1470 × 800, dark-theme completion uses the wide two-column results layout with visible actions. Dark testing used an isolated temporary copy with the existing dark theme selected; the Mac's appearance and player progress were not changed.
+- node tools/test-fit.cjs, node tools/test-dialog.cjs, node tools/test-screen.cjs and python3 tools/test-contrast.py pass. The contrast script checks 40 solid palette pairs across light/dark and colour-blind states at 4.5:1 or better. This is not an audit of every composited scene or WCAG conformance.
+
+### Review and remaining checks
+
+Refresh the trusted HTTPS preview on all three devices. Review the deeper green, board scrolling with a hint, both tablet orientations, Help and completion dialogs, Bigger text, and whether play still feels joyful. Verify VoiceOver, browser zoom/larger system text, muted and reduced-motion feedback, Safari browser bars/safe areas, fullscreen/Home Screen, sharing and clipboard before release. Real touch accuracy remains essential for the compact keyboard-width exception. Prior device HTTPS/sound confirmation remains valid; refreshed design acceptance is pending.

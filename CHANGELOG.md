@@ -4,6 +4,13 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ## Unreleased
 
+### Design-quality review
+
+- Added a visible cue when guesses need scrolling on short screens.
+- Improved green, grey and colour-blind text contrast, dark glass legibility, tile boundaries and focus indicators.
+- Moved Let's play near the beginning of Help.
+- Fixed dialog Tab/Shift-Tab boundaries and preserved focus when activating letter keys from the keyboard.
+
 ### Added
 - Shared design and accessibility standards, with explicit game delight and documented acceptance criteria for Codex and Claude.
 - A Full screen control, with Safari Home Screen instructions when page fullscreen is unavailable; hidden when running as a Home Screen app.

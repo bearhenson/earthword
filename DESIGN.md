@@ -35,6 +35,12 @@ Apply the shared standard with Earthword's game personality intact. Before relea
 
 These are acceptance criteria, not a claim that all checks have passed. Current code and viewport evidence remains in the audit; VoiceOver, full contrast/zoom review and refreshed Safari acceptance still need checking.
 
+## Local quality pass: iteration 3
+
+Help now exposes Let's play before the examples. A visible cue explains scrolling when the six guesses cannot fit; it disappears when they all fit. Dialog Tab navigation wraps, Escape restores focus, and keyboard-activated letter keys retain focus. Stronger green, grey and colour-blind fills improve letter/button contrast while preserving the nature palette and playful assets. Dark glass and photo-credit backdrops better protect legibility over scenery.
+
+Browser checks covered first use, invalid guesses, hints, Bigger text, colour-blind mode, dialog keyboard navigation and dark-theme completion. Forty solid palette text/background combinations meet 4.5:1 in the regression check. This is partial evidence, not WCAG conformance: composited photography, VoiceOver, zoom, motion preferences and refreshed actual-device acceptance remain pending. See the audit for measurements.
+
 ## Review devices and acceptance
 
 The primary devices are iPhone 13 mini, iPad mini 6 and a 13-inch MacBook Air. Check portrait and landscape, browser bars expanded and collapsed, Bigger text, long hints and results, light and dark themes, and home-screen mode. On the Mac, include a smaller window.

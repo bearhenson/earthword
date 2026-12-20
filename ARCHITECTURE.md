@@ -36,6 +36,12 @@ Dialogs retain their existing focus handling and use a sticky Close button insid
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
 
+## Design-quality checks in local review
+
+The guesses wrapper holds the existing board and a conditional scrolling cue. fit() reserves cue height only when all six rows cannot fit, then keeps the active row visible. The shared dialogTab() helper wraps Tab and Shift-Tab among visible dialog controls. Pointer letter clicks still blur the key; keyboard activation retains focus. Help's existing play action appears before the examples.
+
+node tools/test-dialog.cjs checks dialog focus boundaries, and tools/test-fit.cjs covers cue visibility and stable repeated fitting. python3 tools/test-contrast.py resolves the actual theme and colour-blind CSS palettes and checks 40 solid text/background pairs against 4.5:1. It does not measure translucent photography or certify accessibility. No dependency was added.
+
 ## Fullscreen and Home Screen guidance
 
 The Full screen buttons in the wide header and Settings use document.fullscreenEnabled, requestFullscreen() and exitFullscreen(). Unsupported or rejected requests open an existing-style accessible dialog with Safari Home Screen instructions and the Mac browser shortcut. fullscreenchange updates labels and layout. Standalone apps hide the controls. node tools/test-screen.cjs checks entry, exit, unavailable/rejected requests and standalone behavior using the actual handler code. No dependency or build step was added.

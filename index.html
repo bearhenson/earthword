@@ -24,9 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--brand:#3b9a4f;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.58));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#8b8b90);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#858d87,#2a2d2c);--kbNoInk:light-dark(#fff,#8d948f);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
+:root{color-scheme:light dark;--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.72));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
 /* Colour-blind tiles: orange for the right spot, blue for another spot. */
-:root[data-cb]{--ok:#d4661c;--near:#2f7fc1;--nearInk:#fff}
+:root[data-cb]{--ok:#ad4d0f;--near:#236ba5;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -40,14 +40,14 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 #photo{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
 #photo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
-#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:999px;text-align:center}
+#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.65);padding:3px 12px;border-radius:999px;text-align:center}
 #credit[hidden]{display:none}
 #credit a{color:#fff;text-decoration:underline}
 #photoNav{display:flex;align-items:center;gap:8px;max-width:100%}
 .pnav{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
 .pnav[hidden]{display:none}
 .pnav:disabled{opacity:.35;cursor:default}
-#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:999px;flex:none}
+#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.65);padding:3px 9px;border-radius:999px;flex:none}
 #photoCount[hidden]{display:none}
 .icon.on{background:var(--brand);color:#fff}
 .sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
@@ -56,7 +56,7 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 .vol{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
 .vol input{flex:1;accent-color:var(--brand)}
 .vol.off{opacity:.4}
-#soundNote{color:#b4442c;font-weight:700}
+#soundNote{color:light-dark(#a73520,#ffad96);font-weight:700}
 #soundNote[hidden]{display:none}
 header,main{position:relative;z-index:1}
 header{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
@@ -74,6 +74,9 @@ main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap
 /* The card is see-through glass so the day's photo shows behind the board; a light blur keeps letters, hints and keys easy to read. */
 .card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex:none;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
 .side{display:contents}
+.guesses{display:flex;flex:none;flex-direction:column;align-items:center;gap:6px;min-height:0}
+#boardCue{margin:0;font-size:13px;line-height:1.25;text-align:center;color:var(--ink);background:var(--panel);padding:4px 10px;border-radius:99px}
+#boardCue[hidden]{display:none}
 /* The tile size (--t) is worked out in fit() from the space the screen really has; this is only the starting guess. */
 #board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;grid-auto-rows:max-content;gap:6px;flex:none;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .row{display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:6px}
@@ -97,7 +100,7 @@ main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap
 .k.ok{background:var(--ok);color:#fff;font-weight:500}.k.near{background:var(--near);color:var(--nearInk);font-weight:500}.k.no{background:var(--kbNo);color:var(--kbNoInk)}
 .kr.mid{padding:0 5%}
 @media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
-button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--solid)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
@@ -231,7 +234,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 </header>
 <main>
   <div class="card">
+    <div class="guesses">
     <div id="board" role="group" aria-label="Guesses" tabindex="0" aria-describedby="boardScroll"></div>
+    <p id="boardCue" hidden>↕ Scroll to see all six guesses</p>
+    </div>
     <span id="boardScroll" class="sr">On a small screen, scroll the guesses to see other rows. The current row stays in view as you type.</span>
     <div class="side">
     <div class="fact" id="hint" hidden><b></b><span></span></div>
@@ -251,6 +257,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
     <svg class="logo" viewBox="0 0 540 214" role="img" aria-label="Earthword"><g><g transform="translate(0 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#6c726b"/><rect width="100" height="90" rx="24" fill="#878d86"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">E</text></g><g transform="translate(110 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">A</text></g><g transform="translate(220 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">R</text></g><g transform="translate(330 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#6c726b"/><rect width="100" height="90" rx="24" fill="#878d86"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">T</text></g><g transform="translate(440 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">H</text></g></g><g transform="translate(55 114)"><g transform="translate(0 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">W</text></g><g transform="translate(110 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#1b406c"/><rect width="100" height="90" rx="24" fill="#2b5f99"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff"> </text></g><g transform="translate(116 2) scale(0.88)"><defs><radialGradient id="bo" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#4f8fc4"/><stop offset=".45" stop-color="#22558f"/><stop offset="1" stop-color="#0a1f44"/></radialGradient><radialGradient id="bl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9a56e"/><stop offset="1" stop-color="#9c5f35"/></radialGradient><radialGradient id="bs" cx="32%" cy="28%" r="80%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" stop-color="#bfe3ff" stop-opacity="0"/><stop offset="1" stop-color="#d8f0ff" stop-opacity=".95"/></linearGradient><clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath><filter id="bb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="bn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .07" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -1.15"/></filter></defs><circle cx="50" cy="50" r="48" fill="url(#bo)"/><g clip-path="url(#bc)"><path d="M4 56c2-5 6-8 11-9l4-4c3-1 5 1 7-1l3-3c2 0 2 3 4 4 2 1 3-3 5-4 2 2 2 6 4 8 3 3 6 6 6 11 0 5-3 9-7 12-3 2-6 2-8 0-2-2-4-1-6-3-3-1-6 1-9 0-4-1-6-4-9-5-3-1-6-1-7-4z" fill="url(#bl)"/><path d="M30 79c2 0 3 2 2 3-2 1-3 0-3-2z" fill="#b97a48"/><rect width="100" height="100" filter="url(#bn)" opacity=".95"/><g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#bb)" opacity=".55"><path d="M22 22c10-7 24-8 32-3s6 13-2 14-11-5-6-8" stroke-width="2.4"/><path d="M66 42c7-2 13 1 14 7s-4 9-9 7" stroke-width="2"/></g><circle cx="50" cy="50" r="48" fill="url(#bs)"/></g><circle cx="50" cy="50" r="47.6" fill="none" stroke="url(#br)" stroke-width="1.6"/></g><g transform="translate(220 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#b98a12"/><rect width="100" height="90" rx="24" fill="#e6b021"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">R</text></g><g transform="translate(330 0) scale(1.0)"><rect y="8" width="100" height="92" rx="24" fill="#3f7f45"/><rect width="100" height="90" rx="24" fill="#55a05a"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="#fff">D</text></g></g></svg>
     <h2 id="helpH">How to play</h2>
     <p>Guess today's five-letter climate or nature word in six tries. After each guess, the tiles show how close you were.</p>
+    <div class="acts"><button class="btn" data-close>Let's play</button></div>
     <div class="ex"><div class="mini" id="ex1"></div><span><b>O</b> is in the word, in the right spot.</span></div>
     <div class="ex"><div class="mini" id="ex2"></div><span><b>R</b> is in the word, in another spot.</span></div>
     <div class="ex"><div class="mini" id="ex3"></div><span>None of these letters are in it.</span></div>
@@ -261,7 +268,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
       <li><span aria-hidden="true">🤝</span><span><b>Team quests.</b> Each day brings a fun quest to do with your family, friends, school or club. Tell us how many joined you and watch your ripples grow!</span></li>
     </ul>
-    <div class="acts"><button class="btn" data-close>Let's play</button></div>
   </div>
 </div>
 
@@ -628,13 +634,14 @@ document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];
 setSub();fit()};
 
 /* Size the tiles to the space this screen really has: a small phone, a phone on its side, an iPad or a desktop window. */
-const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedStyle(m),cs=getComputedStyle(card),px=v=>parseFloat(v)||0;
+const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),cue=$('#boardCue'),ms=getComputedStyle(m),cs=getComputedStyle(card),px=v=>parseFloat(v)||0;cue.hidden=true;
  const gap=px(getComputedStyle(b).rowGap)||6,nav=$('#photoNav'),navH=nav.offsetHeight?nav.offsetHeight+px(ms.rowGap):0;
  const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
  // Keep letters readable; scroll the board rather than shrinking it to postage-stamp size.
  const wide=(w-4*gap)/5,t=Math.floor(Math.min(wide,Math.max(36,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(h-5*gap)/6))));
- b.style.setProperty('--t',Math.max(1,t)+'px');b.style.maxHeight=Math.max(1,h)+'px';$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(1,h)+'px':'';
+ b.style.setProperty('--t',Math.max(1,t)+'px');$('.side').style.maxHeight=cs.flexDirection==='row'?Math.max(1,h)+'px':'';
+ cue.hidden=6*t+5*gap<=h;if(!cue.hidden)h-=cue.offsetHeight+6;b.style.maxHeight=Math.max(1,h)+'px';
  const row=b.children[Math.min(g.guesses.length,5)];if(row){const top=row.offsetTop,bottom=top+row.offsetHeight;if(top<b.scrollTop)b.scrollTop=top;else if(bottom>b.scrollTop+b.clientHeight)b.scrollTop=bottom-b.clientHeight}};
 addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
@@ -648,6 +655,9 @@ let opener=null;
 const open=id=>{if(!document.querySelector('.over.on'))opener=document.activeElement;closeAll(true);$(id).classList.add('on');['header','main'].forEach(s=>$(s).inert=true);$(id).querySelector('.x').focus()};
 const closeAll=keep=>{const was=!!document.querySelector('.over.on');document.querySelectorAll('.over').forEach(o=>o.classList.remove('on'));if(keep===true)return;['header','main'].forEach(s=>$(s).inert=false);
  if(was&&opener&&opener.isConnected&&opener!==document.body&&!opener.closest('.over'))opener.focus();opener=null};
+
+const dialogTab=(e,o)=>{if(e.key!=='Tab')return;const controls=[...o.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(c=>c.getClientRects().length),first=controls[0],last=controls[controls.length-1];
+ if(first&&((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last))){e.preventDefault();(e.shiftKey?last:first).focus()}};
 
 const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
@@ -677,8 +687,8 @@ if(k==='Enter')return submit();
 if(k==='Backspace'){g.cur=g.cur.slice(0,-1);paint();return}
 if(/^[A-Z]$/.test(k)&&g.cur.length<5){g.cur+=k;paint()}};
 
-$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);b.blur()}});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();if(document.querySelector('.over.on'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key,f=document.activeElement,onCtl=f&&f!==document.body&&f.matches('button,a,input')&&!f.closest('#keys');
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);if(e.detail)b.blur()}});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();const dialog=document.querySelector('.over.on');if(dialog)return dialogTab(e,dialog);if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key,f=document.activeElement,onCtl=f&&f!==document.body&&f.matches('button,a,input')&&!f.closest('#keys');
 if(k==='Enter'&&onCtl)return;
 if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();if(onCtl&&k!=='Enter')f.blur();press(k)}});
 document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
