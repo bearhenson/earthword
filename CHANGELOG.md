@@ -4,6 +4,16 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ## 2026-12-20
 
+### Added
+
+- How to Play, Credits and About tabs in the ? dialog, with keyboard navigation and persistent Close/tab controls.
+- Credits for Unsplash and the current photographer, Pale Blue's Zen sound research, Project Drawdown, Regeneration.org and Pachamama Alliance.
+
+### Changed
+
+- Widened the phone guide and reduced nested padding so Credits headings use the available screen space.
+- Adopted “A little word. A bigger world.” as Earthword's tagline in the full logo, share artwork, Help, About, wider header and page/app descriptions. The approved treatment uses medium italic lettering without a box, black on light backgrounds and white on dark backgrounds. Compact icons retain the Earth mark.
+
 ### Design-quality review
 
 - Added a visible cue when guesses need scrolling on short screens.

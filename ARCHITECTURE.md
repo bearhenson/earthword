@@ -36,6 +36,14 @@ Dialogs retain their existing focus handling and use a sticky Close button insid
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
 
+## Tabbed guide and tagline assets
+
+The existing Help overlay contains a fixed title/Close row and tab list, with one scrollable content region. A max-width:430px rule widens the phone guide using 8 px safe-area-aware side margins, 12 px sheet padding and 14 px card padding; larger layouts retain their existing dimensions. selectHelpTab() updates aria-selected, roving tabindex and hidden panels, resets content scroll and supports Left/Right/Home/End navigation. Reopening from ? selects How to Play. The shared dialog focus trap now excludes controls with negative tabindex. node tools/test-help.cjs checks selection and keyboard behavior; tools/test-dialog.cjs covers the roving-tab boundary.
+
+Credits copies the existing photo-credit markup after the current image loads and hides it while a new image loads; it uses the same photographer/profile and original-image links rather than a second photo database. The content adds source links only; gameplay and saved progress are unchanged.
+
+brand/build.py takes Bold and Medium font files, outlining the Medium tagline with Scott's approved 12-degree oblique transform and no ribbon. The primary logo is black; the dark banner uses white. Inline SVG and tagline-copy CSS adapt by theme, using weight 500 and oblique 12deg for live text. The original tile outlines and compact icons are preserved. The full SVG is 540 × 288; its PNG is 1080 × 576. The 1200 × 630 banner also supplies og.png. brand/render.sh uses the new height and copies the rendered banner to og.png. The Help inline SVG matches the full logo; wide header text, browser/OG descriptions and the manifest carry the same tagline. No runtime dependency was added. PNGs in this checkpoint were exported with a temporary resvg renderer; the existing Chrome render script remains available.
+
 ## Design-quality checks in local review
 
 The guesses wrapper holds the existing board and a conditional scrolling cue. fit() reserves cue height only when all six rows cannot fit, then keeps the active row visible. The shared dialogTab() helper wraps Tab and Shift-Tab among visible dialog controls. Pointer letter clicks still blur the key; keyboard activation retains focus. Help's existing play action appears before the examples.

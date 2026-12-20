@@ -168,3 +168,45 @@ Browser viewport checks with Bigger text, colour-blind tiles and a hint: at 1470
 Scott confirmed the revised Mac fullscreen placement looks much better and explicitly authorized final checks, documentation sync and merge to GitHub on 20 December 2026. This approval supersedes earlier local-only release holds; historical iteration observations remain unchanged. It does not convert unverified device/accessibility checks into passes.
 
 Final checks passed: fitting regression, dialog focus, fullscreen/fallback handler, 40 theme/colour-blind palette contrast pairs, HTTPS public-file boundary, inline JavaScript syntax and whitespace. Notion query and sync plan found all 16 project Markdown files aligned before release status updates. VoiceOver, zoom, full composited-photo contrast and remaining Safari sharing/Home Screen behavior are follow-up verification gaps. PR #5 merged as 05b893c1597d36e204fda2d79b201029d51661ae. GitHub Pages deployment run 50670615784 completed successfully. The public HTML at https://bearhenson.github.io/earthword/ exactly matched the released index.html; the live Help and game rendered successfully with no captured browser errors. Local main was fast-forwarded to the merge. This release is live.
+
+## Local iteration 5: guide tabs and tagline
+
+Branch codex/help-about-credits, based on released main at 64c62a3. Scott requested Credits and About alongside How to Play, then approved “A little word. A bigger world.” as the tagline and requested appropriate logo/brand placements. Implementation is local and unmerged; copy, artwork and device acceptance remain pending.
+
+### Content and identity
+
+- Credits thanks Unsplash and its photographers, repeats the currently loaded photo's credit, and links to https://github.com/bearhenson/pale-blue/blob/main/docs/zen-mode-research.md. That source was read through GitHub and the local Pale Blue mirror; copy describes inspiration and browser-generated sound without promising health outcomes.
+- About opens with the approved tagline and credits science-based solutions explored at https://drawdown.org/explorer and https://regeneration.org/nexus. It thanks Pachamama Alliance for introducing Scott to four levels of action and links to https://pachamama.org/courses/climate-action-now-online-course. All source pages were reviewed; four-level wording is Scott's personal attribution, not a claim about the current course syllabus.
+- Full logo and banner SVG/PNG, og.png, the inline Help logo, wider header, page title/description and manifest description carry the tagline. Compact Earth marks and icons remain unchanged. The full logo's white lettering sits on a contrasting forest-green ribbon. The generated logo and banner were visually inspected, with SVG labels, PNG dimensions, exact banner/og consistency and inline-logo consistency checked.
+
+### Interaction evidence
+
+- Checked 375 × 548, 744 × 1000, 1133 × 650, 1470 × 800 and short 812 × 320 browser viewports. Bigger text and colour-blind mode were enabled in the main preview checks. Credits/About cards use two columns in wide landscape and one in portrait.
+- At 375 × 548 with Bigger text, tabs measured 93 px wide and 57.59 px high before the final padding refinement. After adding the 270 px full tagline logo and refining padding, Let's play ends at y507.59 within the content boundary y512. The phone header omits the tagline; the wide header shows it and the playing panel stays vertically balanced.
+- Close and tabs remain visible when About content is scrolled (tested scrollTop 802). Tab enters the active panel; arrows wrap through tabs, Home/End select the boundaries, inactive tabs leave the Tab sequence, Escape restores focus to ?, and reopening selects How to Play. Shift-Tab at Close wraps to Let's play in the active panel.
+- Dark-theme About was visually checked using an isolated temporary copy without changing the Mac's appearance; no horizontal content overflow or browser errors were captured. The tagline ribbon and generated artwork were inspected separately after the brand update.
+- node tools/test-help.cjs, node tools/test-dialog.cjs, node tools/test-fit.cjs, node tools/test-screen.cjs, python3 tools/test-contrast.py and python3 tools/test-serve.py pass. Inline JavaScript syntax, brand export consistency and whitespace checks pass. Existing 40-pair palette checks remain partial evidence, not accessibility certification.
+
+### Next review
+
+Refresh the trusted HTTPS preview and open ?. Review all three tabs, the copy and source links, scrolling with Bigger text, both orientations, and the updated full logo/share artwork. Check real iPhone/iPad Safari and VoiceOver; those are unverified. Third-party social preview caches cannot show these local-only assets until an approved release. No push, merge or deployment was requested for this iteration.
+
+### Phone Credits width refinement
+
+Scott's iPhone screenshot showed “A world worth looking at” wrapping with its last word alone. At widths up to 430 px, the guide now uses 8 px safe-area-aware outer side margins, 12 px sheet padding and 14 px card padding. At 375 px, this increases heading space from 259 to 299 px and the dialog from 343 to 359 px; typography is unchanged.
+
+Browser verification with Bigger text: the heading occupies one 26.25 px line at 375 × 640 with no horizontal content overflow. At 375 × 548, Let's play ends at y499.59 within the content boundary y520. At 320 px wide, the heading wraps naturally and content still does not overflow. The 744 px tablet dialog remains 640 px wide. This is a local viewport check; Scott's refreshed iPhone Safari confirmation remains pending. No push or release.
+
+### Approved medium italic tagline refinement
+
+Scott approved the unboxed medium italic preview after rejecting the green ribbon and heavier lettering. The full logo now uses Fredoka Medium (500), outlined with a 12-degree oblique transform matching the approved preview. There is no box, ribbon or border. The primary transparent logo uses black; Help, About and wider header text adapt black/white to the theme, while the existing dark share banner uses white. README and brand-guide images use the banner for legibility in both document appearances. Compact marks and app icons are unchanged.
+
+Rebuilt logo/banner SVG and PNG plus og.png, refreshed the inline Help logo, and verified export dimensions, tagline transforms, absence of a tagline rectangle, exact banner/og equality and inline/master SVG consistency. The builder now takes Bold and Medium font files. Existing tile outlines and Earth artwork are unchanged.
+
+Browser checks: at 375 × 548 with Bigger text, Help's unboxed logo and Let's play remain visible, and About has no horizontal content overflow. Computed About and wide-header text report weight 500 and oblique 12deg; the light logo/text are black. An isolated dark-theme preview shows white unboxed lettering, visually inspected in Help. No Mac appearance setting was changed. Existing Help-tab checks and whitespace validation pass. Scott's final device review remains pending; this checkpoint stays local and unmerged.
+
+### Help and tagline release approval
+
+Scott approved the completed local experience and explicitly authorized final checks, Notion/Markdown synchronization and merge to main. This approval through ea36619 supersedes the local-only holds above; historical observations remain intact. Unverified accessibility and Safari checks remain follow-up gaps, not passes.
+
+Final checks passed: Help tabs, dialog focus, fitting, fullscreen/fallback, 40 palette contrast pairs, HTTPS public-file boundary, JavaScript/manifest syntax, tagline export dimensions and transform, absence of tagline rectangles, inline/master logo equality, banner/og equality and whitespace. The fresh Notion query and sync plan found all 16 Markdown mirrors aligned before release-status edits. Deployment verification will be appended after merge.

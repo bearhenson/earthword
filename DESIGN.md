@@ -6,6 +6,14 @@ Scott's shared design and usability standard is mastered in Notion: Project Docs
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
 
+## Approved guide and tagline
+
+Branch codex/help-about-credits adds three visible tabs to the ? dialog: How to Play, Credits and About. Use a familiar segmented appearance with labelled web tabs, one active panel, 44 px or taller targets, arrow/Home/End navigation and a single tab stop in the tab list. Close and tabs remain outside the scrolling content. At phone widths up to 430 px, the guide uses 8 px outer side margins (respecting safe areas), 12 px sheet padding and 14 px card padding to avoid excessive nesting. At 375 px wide, the Credits heading fits on one line without reducing its font size; narrower screens may still wrap naturally. Wider landscape panels use two columns for attribution cards; portrait stays stacked. Reopening Help returns to How to Play.
+
+Scott approved “A little word. A bigger world.” as Earthword's tagline. Preserve it exactly, including both periods. The full tile logo uses Scott's approved Fredoka Medium (500) tagline with a 12-degree italic/oblique slant and no box or ribbon. Primary lettering is black on light backgrounds, switching to white for dark surfaces; compact Earth marks and app icons stay legible without tiny text. Use the lockup in Help, README and share artwork, and text in About and wider headers. The phone header prioritizes space for play. Brand rules and exports live in brand/BRAND.md.
+
+Browser checks covered phone, tablet and Mac sizes, Bigger text, keyboard navigation, scrolling, dark appearance and the updated logo. These are local checks, not physical Safari or VoiceOver certification. Scott approved the copy, artwork and local experience through ea36619 and authorized release to main. Remaining physical-device and accessibility gaps stay documented as follow-up; approval does not certify them.
+
 ## Current release state
 
 The live site follows main. Scott approved the A plus C responsive and design-quality work for release on 20 December 2026 after local review and confirmation of the balanced Mac fullscreen layout. The release includes the changes through checkpoint ed6b1b4. Remaining device/accessibility verification is documented below and in the audit; approval does not imply WCAG conformance. Historical measurements and iteration checks live in docs/DESIGN-AUDIT.md; implementation details belong in ARCHITECTURE.md and delivery status belongs in ROADMAP.md.
