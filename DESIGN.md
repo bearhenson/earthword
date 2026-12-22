@@ -20,7 +20,7 @@ The live site follows main. Scott approved the A plus C responsive and design-qu
 
 ## Approved design direction: A plus C, refined after screenshot review
 
-- **Phones first.** Use screen width for the keyboard, preserve 44 px header controls and 48 px portrait key height, and simplify secondary header information.
+- **Phones first.** Use screen width for the keyboard, preserve 44 px header controls and 48 px portrait key height, and simplify secondary header information. The phone header keeps the puzzle number with a short numeric date, and the scene name below it (at 350 px or less, the date takes the scene's line).
 - **Readable guesses.** Keep tiles at least 36 px wide where the viewport width allows. When the screen is too short, scroll the guesses instead of shrinking the letters; typing keeps the active row visible. Review how discoverable this scrolling feels on real devices.
 - **Landscape phones.** Keep the existing board-left, controls-right arrangement. Compact hints and allow the controls column to scroll when necessary.
 - **Scenery on larger screens.** Keep scenery visible around the game, while adapting the centered panel to available width and orientation. Scott's screenshot review approved a wider board-left, controls-right arrangement in landscape windows at least 700 px wide. Compact the tablet and desktop header. Center the game panel and photo credit together vertically within the usable area below the header; when space is tight, preserve reachable content with safe top alignment. Portrait remains stacked.

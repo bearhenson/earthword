@@ -208,8 +208,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 @media (max-height:640px){.k{height:44px}#board{gap:5px}.row{gap:5px}}
 @media (max-height:580px){.kr{gap:4px}#keys{gap:6px}}
 /* Phones keep the keyboard wide and the header controls easy to tap. */
-@media (max-width:430px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:4px}.chip{padding:6px 10px 6px 6px;gap:6px}.globe{width:28px;height:28px}h1{font-size:21px}#sub{font-size:13px}.scn,.dl,.ds{display:none}main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.card{padding:10px 8px;gap:8px;border-radius:22px}.kr{gap:4px}.k{height:48px}#keys{gap:6px}#hint{padding:8px 10px}}
+@media (max-width:430px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:4px}.chip{padding:6px 10px 6px 6px;gap:6px}.globe{width:28px;height:28px}h1{font-size:21px}#sub{font-size:13px}.dl{display:none}.ds{display:inline}.scn{display:block;overflow:hidden;text-overflow:ellipsis}.scn>span{display:none}main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.card{padding:10px 8px;gap:8px;border-radius:22px}.kr{gap:4px}.k{height:48px}#keys{gap:6px}#hint{padding:8px 10px}}
 @media (max-width:360px){.chip{padding-left:8px}.globe{display:none}h1{font-size:19px}}
+/* The narrowest phones put the date on its own line in place of the scene name. */
+@media (max-width:350px){.ds{display:block;overflow:hidden;text-overflow:ellipsis}.ds>span,.scn{display:none}}
 /* Phones on their side: board on the left, hint and keyboard on the right. */
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
 @media (orientation:landscape) and (max-height:560px){.card{padding:8px 12px}.side{gap:6px;overflow-y:auto;overscroll-behavior:contain;align-self:center}.side>*{flex:none}#hint{padding:6px 10px}#hint b{display:inline;margin-right:6px}}
@@ -237,6 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
 :root[data-big] .sheet p,:root[data-big] .perks,:root[data-big] .ex span,:root[data-big] .fact{font-size:19px}
 :root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px}
 :root[data-big] #sub,:root[data-big] #tagline{font-size:16px}:root[data-big] #credit,:root[data-big] #photoCount{font-size:15px}
+@media (max-width:430px){:root[data-big] #sub{font-size:14px}:root[data-big] .chip{padding:6px 6px 6px 4px;gap:4px}}
 :root[data-big] .stats span,:root[data-big] .small,:root[data-big] .opt small{font-size:16px}
 :root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b{font-size:19px}
 :root[data-big] #toast{font-size:19px}
@@ -405,7 +408,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,#board:focus-visible{ou
     <p>This browser cannot switch Earthword to full screen here.</p>
     <p><b>On iPhone or iPad:</b> open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b> (it may be under More or View More). Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</p>
     <p>Open the Earthword icon on your Home Screen to play without Safari's address and tab bars.</p>
-    <p class="small">On a Mac, you can also press Control–Command–F to toggle your browser's full screen. For this local preview, keep the Mac awake and on the same Wi-Fi.</p>
+    <p class="small">On a Mac, you can also press Control–Command–F to toggle your browser's full screen.</p>
     <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
   </div>
 </div>
