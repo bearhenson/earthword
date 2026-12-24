@@ -82,7 +82,7 @@
   <p id="credit" hidden></p>
 </main>
 <template id="guide">
-  <p>Read the clue, then fill in its word. Every word has something to do with our planet.</p>
+  <p>Read the clue, then fill in its word. Every puzzle has words from our planet, and a fact to discover when you finish.</p>
   <div class="acts"><button class="btn" data-close>Let's play</button></div>
   <ul>
     <li><b>Watch words bloom.</b> When a word is right, its tiles hop and change colour.</li>
@@ -106,12 +106,11 @@
 <script src="crosswords.js"></script>
 <script>
 {
-const P=(()=>{const b=atob(CROSSWORDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
+const DATA=(()=>{const b=atob(CROSSWORDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
 
 /* ---------- today's puzzle ---------- */
-/* Puzzles take turns, one a day. shortcut: the set repeats once every puzzle has been used; add more in crosswords.js before release. */
-const KEY='earthword-crossword-v1',day=DAY.crossword;
-let idx,practice,sol,words,cells,tips,at,dir;
+const KEY='earthword-crossword-v1',day=DAY;
+let idx,pz,practice,sol,words,cells,tips,at,dir;
 const wordAt=(i,d)=>words.find(w=>w.d===d&&w.c.includes(i));
 const cur=()=>wordAt(at,dir);
 const right=w=>w.c.every(i=>cells[i]===sol[i]);
@@ -119,15 +118,18 @@ const locked=i=>tips.includes(i)||words.some(w=>w.c.includes(i)&&right(w));
 const won=()=>words.every(right);
 const save=()=>{if(!practice)try{localStorage.setItem(KEY,JSON.stringify({day,cells,tips,done:won()}))}catch(e){}};
 const NAME=['Across','Down'];
+/* A puzzle stores which of the word's clues it uses. */
+const clueFor=w=>DATA.clues[w][pz.clues[w]];
 
-const start=(n,again)=>{
- idx=n;practice=again;sol=P[idx].rows.join('');cells=Array(25).fill('');tips=[];words=[];
+/* n: 0 is today's puzzle; -1, -2 and so on are bonus puzzles from earlier days, so tomorrow's stays a surprise. */
+const start=n=>{
+ idx=n;practice=n<0;pz=practice?DATA.puzzles[mod(turn+n,DATA.puzzles.length)]:todays(DATA);sol=pz.rows.join('');cells=Array(25).fill('');tips=[];words=[];
  let num=0;
  for(let i=0;i<25;i++){if(sol[i]==='#')continue;let first=true;
   for(const d of [0,1]){const step=d?5:1,edge=k=>d?k>24:k%5===0;
    const before=d?i<5||sol[i-5]==='#':i%5===0||sol[i-1]==='#';if(!before)continue;
    const c=[i];for(let k=i+step;!edge(k)&&sol[k]!=='#';k+=step)c.push(k);
-   if(c.length<2)continue;if(first){num++;first=false}words.push({n:num,d,c,clue:P[idx].clues[c.map(k=>sol[k]).join('')]})}}
+   if(c.length<2)continue;if(first){num++;first=false}words.push({n:num,d,c,clue:clueFor(c.map(k=>sol[k]).join(''))})}}
  words.sort((a,b)=>a.d-b.d||a.n-b.n);
  if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&s.cells?.length===25&&Array.isArray(s.tips)){cells=s.cells;tips=s.tips}}catch(e){}
  dir=0;at=words[0].c[0];
@@ -184,7 +186,7 @@ const arrow=k=>{const d=k==='ArrowUp'||k==='ArrowDown'?1:0,by=(d?5:1)*(k==='Arro
 
 /* ---------- finishing ---------- */
 const showEnd=()=>{$('#endP').textContent=tips.length?`You solved the whole puzzle, with ${tips.length} ${tips.length===1?'hint':'hints'}.`:'You solved the whole puzzle without a single hint!';
- $('#fact').textContent=P[idx].fact;$('#copy').hidden=practice;open('#endOver')};
+ $('#fact').textContent=typeof pz.fact==='number'?W[pz.fact][1]:pz.fact;$('#copy').hidden=practice;open('#endOver')};
 const finish=()=>{leaves();document.querySelectorAll('.leafy').forEach(e=>e.classList.add('bloom'));toast('You solved it!');const n=idx;setTimeout(()=>{if(won()&&idx===n&&!$('.over.on'))showEnd()},1500)};
 
 /* ---------- buttons and keyboard ---------- */
@@ -204,12 +206,12 @@ addEventListener('keydown',e=>{
  else return;
  e.preventDefault()});
 $('#over').addEventListener('click',showEnd);
-$('#another').addEventListener('click',()=>{closeAll();start(mod(idx+1,P.length),true)});
+$('#another').addEventListener('click',()=>{closeAll();start(idx-1)});
 $('#copy').addEventListener('click',async()=>{
  const green=cb()?'🟧':'🟩',grid=[0,1,2,3,4].map(r=>[...sol.slice(r*5,r*5+5)].map((c,i)=>c==='#'?'🌸':tips.includes(r*5+i)?'💡':green).join('')).join('\n');
  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/crossword.html';
  try{await navigator.clipboard.writeText(`Earthword Little Crossword No. ${day+1}\n\n${grid}\n\n🌍 ${tips.length?`Solved with ${tips.length} ${tips.length===1?'hint':'hints'}`:'Solved with no hints'}\n${url}`);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
-start(mod(day,P.length),false);
+start(0);
 showPhoto(pickPhoto(daily));
 if(!sget(KEY+'-help')){sset(KEY+'-help','1');openGuide()}
 }

@@ -85,12 +85,12 @@
   <p id="credit" hidden></p>
 </main>
 <template id="guide">
-  <p>Make words from the seven letters and watch your flower grow from a seed to full bloom.</p>
+  <p>Make words from seven letters and watch your flower grow from a seed to full bloom.</p>
   <div class="acts"><button class="btn" data-close>Let's grow</button></div>
   <ul>
     <li><b>Use the seed.</b> Every word needs the gold letter in the middle and at least 3 letters. You can use a letter more than once.</li>
     <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
-    <li><b>Find the Earth word.</b> One word from nature uses all seven letters. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
+    <li><b>Find the Earth word.</b> One word from nature uses all seven letters, some of them more than once if it's long. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
     <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
     <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
   </ul>
@@ -110,11 +110,10 @@
 <script src="seedwords.js"></script>
 <script>
 {
-const P=(()=>{const b=atob(SEEDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
+const DATA=(()=>{const b=atob(SEEDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
 
 /* ---------- today's flower ---------- */
-/* Puzzles take turns, one a day. shortcut: the set repeats after a week; add more with tools/seeds.cjs before release. */
-const KEY='earthword-seeds-v1',day=DAY.seeds;
+const KEY='earthword-seeds-v1',day=DAY;
 /* Raindrops needed for each stage. */
 const STAGES=[[0,'🌰 Seed'],[6,'🌱 Sprout'],[18,'🌿 Leaves'],[34,'🌷 Bud'],[60,'🌸 Full bloom']],LAST=STAGES.length-1;
 let idx,practice,pz,petals,found,hints,typed='';
@@ -126,10 +125,13 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 
 $('#flower').innerHTML='<i class="stem"></i><i class="stem"></i>'+[0,1,2,3,4,5].map(i=>'<i class="back" style="--a:'+(i*60+30)+'deg"></i>').join('')+[0,1,2,3,4,5].map(i=>'<button class="petal" style="--a:'+i*60+'deg"><span></span></button>').join('')+'<button class="seed"></button><span class="pal" id="bee" aria-hidden="true">🐝</span><span class="pal" id="fly" aria-hidden="true">🦋</span>';
 
-const start=(n,again)=>{
- idx=n;practice=again;pz=P[idx];found=[];hints=0;typed='';
+/* All puzzles share two word lists; keep the words this flower can make. */
+const grows=(p,list)=>list.filter(w=>w.includes(p.seed)&&[...w].every(c=>p.earth.includes(c)));
+/* n: 0 is today's flower; -1, -2 and so on are bonus flowers from earlier days, so tomorrow's stays a surprise. */
+const start=n=>{
+ idx=n;practice=n<0;pz=practice?DATA.puzzles[mod(turn+n,DATA.puzzles.length)]:todays(DATA);pz={...pz,words:grows(pz,DATA.words),wild:grows(pz,DATA.wild)};found=[];hints=0;typed='';
  if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&Array.isArray(s.found)){found=s.found.filter(w=>pz.words.includes(w)||pz.wild.includes(w));hints=+s.hints||0}}catch(e){}
- petals=shuffle([...pz.earth].filter(c=>c!==pz.seed));
+ petals=shuffle([...new Set(pz.earth)].filter(c=>c!==pz.seed));
  $('#sub').textContent=practice?'Bonus flower':'No. '+(day+1)+' · '+shortDate;
  paint();
 };
@@ -147,8 +149,8 @@ const paint=()=>{
  const shown=[...pz.earth].map((c,i)=>i<hints-1?c.toUpperCase():'_').join(' ');
  $('#clue').innerHTML=got?'🌍 You found the Earth word, <b></b>':hints?'🌍 <span></span> <b></b>':'🌍 One Earth word uses all seven letters.';
  if(got)$('#clue b').textContent=pz.earth.toUpperCase();
- else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=shown;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):'7 letters')}
- $('#hint').hidden=got||hints>7;$('#over').hidden=!got&&s<LAST;
+ else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=shown;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):pz.earth.length+' letters')}
+ $('#hint').hidden=got||hints>pz.earth.length;$('#over').hidden=!got&&s<LAST;
  const every=found.filter(w=>pz.words.includes(w)).length,wild=found.length-every;
  $('#count').textContent='Your garden: '+every+' of '+pz.words.length+' words'+(wild?' and '+wild+' wild':'');
  $('#list').innerHTML=[...found].reverse().map(w=>'<li'+(w===pz.earth?' class="top"':'')+'>'+w+(w===pz.earth?' 🌍':pz.wild.includes(w)?' 🦋':'')+'</li>').join('');
@@ -169,7 +171,7 @@ const enter=()=>{
  if(!pz.words.includes(w)&&!pz.wild.includes(w))return nope('Not in our word list');
  const before=stage();found.push(w);typed='';save();paint();play($('#flower'),'hop');
  const s=stage(),bloom=s===LAST&&before<LAST,earth=w===pz.earth;
- toast(earth?'You found the Earth word! 💧 14':(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Wild word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
+ toast(earth?'You found the Earth word! 💧 '+rain(w):(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Wild word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
@@ -195,14 +197,13 @@ addEventListener('keydown',e=>{
  else if(e.key===' '&&!onButton)mix();
  else return;
  e.preventDefault()});
-/* Goes back through earlier days' flowers, so tomorrow's stays a surprise. */
-$('#another').addEventListener('click',()=>{closeAll();start(mod(idx-1,P.length),true)});
-$('#today').addEventListener('click',()=>{closeAll();start(mod(day,P.length),false)});
+$('#another').addEventListener('click',()=>{closeAll();start(idx-1)});
+$('#today').addEventListener('click',()=>{closeAll();start(0)});
 $('#copy').addEventListener('click',async()=>{
  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/seeds.html';
  const text='Earthword Seed Letters No. '+(day+1)+'\n\n'+STAGES.slice(0,stage()+1).map(s=>s[1].slice(0,2)).join('')+'\n'+STAGES[stage()][1].slice(3)+' with '+plural(found.length,'word')+'\n🌍 '+(gotEarth()?'Found the Earth word '+(hints?'with '+plural(hints,'hint'):'with no hints'):'Earth word still hiding')+'\n'+url;
  try{await navigator.clipboard.writeText(text);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
-start(mod(day,P.length),false);
+start(0);
 showPhoto(pickPhoto(daily));
 if(!sget(KEY+'-help')){sset(KEY+'-help','1');openGuide()}
 }

@@ -2,9 +2,9 @@
    A page gives its name in <body data-title>, its How to play text in <template id="guide"> and any settings of its own in <template id="moreOpts">. */
 const $=s=>document.querySelector(s),mod=(a,b)=>((a%b)+b)%b,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-/* Each game counts its days from its first puzzle. The launcher uses the same counts to see what has been played today. */
+/* Every game shares one day count, from 1 January 2026, so they all show the same puzzle number. */
 const now=new Date(),dayFrom=(y,m,d)=>Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m,d))/864e5);
-const DAY={word:dayFrom(2026,0,1),crossword:dayFrom(2026,11,23),seeds:dayFrom(2026,11,23)};
+const DAY=dayFrom(2026,0,1);
 const shortDate=now.toLocaleDateString(undefined,{day:'numeric',month:'short'});
 /* Boards that measure the screen do it again on resize. */
 const refit=()=>dispatchEvent(new Event('resize'));

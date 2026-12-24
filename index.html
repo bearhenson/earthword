@@ -99,9 +99,9 @@ $('#sub').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'nume
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
 const count=(n,w)=>n+' '+w+(n===1?'':'s');
 const STATUS={
- goWord:()=>{const s=read('earthword-v1'),n=s.day===DAY.word?s.guesses?.length||0:0;return s.last===DAY.word?['✓ Done today',true]:n?['Keep going · '+(n===1?'1 guess':n+' guesses')]:['Play']},
- goCross:()=>{const s=read('earthword-crossword-v1');if(s.day!==DAY.crossword)return ['Play'];return s.done?['✓ Done today',true]:s.cells?.some(Boolean)?['Keep going']:['Play']},
- goSeed:()=>{const s=read('earthword-seeds-v1'),n=s.day===DAY.seeds?s.found?.length||0:0;return n?['Keep growing · '+count(n,'word')]:['Play']}};
+ goWord:()=>{const s=read('earthword-v1'),n=s.day===DAY?s.guesses?.length||0:0;return s.last===DAY?['✓ Done today',true]:n?['Keep going · '+(n===1?'1 guess':n+' guesses')]:['Play']},
+ goCross:()=>{const s=read('earthword-crossword-v1');if(s.day!==DAY)return ['Play'];return s.done?['✓ Done today',true]:s.cells?.some(Boolean)?['Keep going']:['Play']},
+ goSeed:()=>{const s=read('earthword-seeds-v1'),n=s.day===DAY?s.found?.length||0:0;return n?['Keep growing · '+count(n,'word')]:['Play']}};
 const paint=()=>Object.entries(STATUS).forEach(([id,f])=>{const [t,done]=f();$('#'+id).textContent=t;$('#'+id).classList.toggle('done',!!done)});
 paint();
 /* Coming Back in the browser can show a saved copy of this page; load it again so progress and settings are current. */

@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const read = name => fs.readFileSync(require('node:path').join(__dirname, '..', name), 'utf8');
 
 const source = read('index.html').match(/const read=[\s\S]*?(?=const paint=)/)[0] + ';STATUS';
-const DAY = {word: 356, crossword: 0, seeds: 0};
+const DAY = 356;
 function status(id, saved) {
   return vm.runInNewContext(source, {DAY, localStorage: {getItem: () => typeof saved === 'string' ? saved : JSON.stringify(saved ?? null)}})[id]()[0];
 }
@@ -14,12 +14,12 @@ assert.equal(status('goWord', 'not json'), 'Play');
 assert.equal(status('goWord', {day: 356, guesses: ['OCEAN']}), 'Keep going · 1 guess');
 assert.equal(status('goWord', {day: 355, last: 355, guesses: ['OCEAN']}), 'Play', "yesterday's game does not count");
 assert.equal(status('goWord', {day: 356, last: 356, guesses: ['OCEAN', 'CORAL']}), '✓ Done today');
-assert.equal(status('goCross', {day: 0, cells: Array(25).fill('')}), 'Play');
-assert.equal(status('goCross', {day: 0, cells: ['A']}), 'Keep going');
-assert.equal(status('goCross', {day: 0, cells: ['A'], done: true}), '✓ Done today');
-assert.equal(status('goCross', {day: -1, cells: ['A'], done: true}), 'Play');
-assert.equal(status('goSeed', {day: 0, found: []}), 'Play');
-assert.equal(status('goSeed', {day: 0, found: ['a', 'b']}), 'Keep growing · 2 words');
+assert.equal(status('goCross', {day: 356, cells: Array(25).fill('')}), 'Play');
+assert.equal(status('goCross', {day: 356, cells: ['A']}), 'Keep going');
+assert.equal(status('goCross', {day: 356, cells: ['A'], done: true}), '✓ Done today');
+assert.equal(status('goCross', {day: 355, cells: ['A'], done: true}), 'Play');
+assert.equal(status('goSeed', {day: 356, found: []}), 'Play');
+assert.equal(status('goSeed', {day: 356, found: ['a', 'b']}), 'Keep growing · 2 words');
 
 const preview = read('tools/serve.py');
 for (const page of ['index.html', 'word.html', 'crossword.html', 'seeds.html']) {
