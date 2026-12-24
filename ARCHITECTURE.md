@@ -6,13 +6,14 @@ How the game is put together, as of 20 December 2026. The README describes every
 
 Earthword is one static web page with no server, framework or build step. GitHub Pages publishes `main` at https://bearhenson.github.io/earthword/. Everything happens in the player's browser, and everything the game remembers stays in that browser.
 
-## Launcher and shared pages in local review
+## Launcher and shared pages
 
 | Part | What it does |
 | --- | --- |
 | `index.html` | The launcher: three game cards, each with today's progress read from that game's saved data |
 | `word.html`, `crossword.html`, `seeds.html` | The games. Each holds its own board, rules and styles. `word.html` is the former `index.html`, so older mentions of `index.html` on this page mean `word.html` |
 | `shell.css`, `shell.js` | Everything the pages share: colours, header buttons, the guide tabs, Settings, calm sounds, full screen, pop-ups, focus handling and the drawn scenes |
+| `scenery.js` | The daily background for all three games: unscrambles `words.js`, works out the daily word, picks a scene and photo that do not hint at it, and shows the photo with its credit |
 | `crosswords.js`, `seedwords.js` | The crossword and Seed Letters puzzles, scrambled like `words.js`. Edit them with `tools/crosswords.py` and `tools/seeds.cjs` |
 
 A page sets its name in `<body data-title>`, its How to play text in `<template id="guide">` and any settings of its own in `<template id="moreOpts">`, then loads `shell.js` before its game script. The shared script also holds each game's day count (`DAY`), so the launcher and the games agree on what today is. The launcher always draws the forest, because a scene that changed with the day could hint at the word. Storage keys are unchanged. `node tools/test-launcher.cjs` checks the progress labels, the shared parts of each page and that the phone preview serves every file. See decision 0005.

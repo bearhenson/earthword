@@ -19,7 +19,7 @@ import base64, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS, PLAIN = ROOT / 'words.js', ROOT / 'words.json'
-SEED = 20261217  # index.html's unscramble() uses the same seed and steps
+SEED = 20261217  # scenery.js uses the same seed and steps
 HEAD = ('/* Earthword\'s words, facts and hints, scrambled so a look at the source doesn\'t '
         'spoil the puzzle. Made by tools/words.py: edit with "open" and "save" there, not here. */\n')
 

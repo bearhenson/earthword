@@ -260,3 +260,9 @@ Local work on claude/project-thread-ncmbp1, not released. Browser viewport check
 Light and dark appearance, colour-blind tiles, first-visit guides, dialog Tab wrapping, Escape, calm sound start, crossword completion, Home and progress labels were exercised in the browser. A saved game in the current live format kept its guess, streak, ripples and Hints setting. The fitting, dialog, Help, fullscreen and launcher checks pass, and solid text pairs, including text on grey buttons, were at least 4.5:1 apart from green on grey, which was then changed to the main text colour.
 
 Not checked: real iPhone, iPad and Safari, VoiceOver, and real full screen entry. `tools/test-contrast.py` and `tools/test-serve.py` were updated but not run, because this Mac's Python is waiting for the Xcode license; the contrast pairs were checked with an equivalent script.
+
+### Shared background and release approval
+
+Scott asked for the Daily Word background in all three games, kept the names and approved the release to main on 23 December 2026. The three pages load the same scene and photo and show its credit. Repeating the nine viewport sizes, with and without Bigger text, found no sideways scrolling. At 375 × 629 all three games fit without scrolling. At 375 × 548 Little Crossword's whole keyboard is on screen, while Seed Letters and the photo credit need a short scroll. Little Crossword also scrolls at some sizes with Bigger text. Practice rounds still change and step through photos.
+
+Python works again on Scott's Mac, so the 40-pair contrast check, the preview file check and the crossword puzzle check were run and pass, along with the fitting, dialog, Help, fullscreen, launcher and Seed Letters checks. All clues and facts were read through, and the whale, peat and ant facts were checked against published sources. Real iPhone and iPad checks and VoiceOver remain open after release.

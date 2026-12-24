@@ -24,7 +24,7 @@
 .card{padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,560px)}
 .side{display:flex;flex-direction:column;gap:10px;width:100%}
 /* Tiles take what the header, clue and keys leave; when that is too little the page scrolls instead of shrinking them further. */
-#grid{--t:clamp(44px,min((100vw - 48px)/5,(100dvh - 366px)/5),84px);display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:5px;flex:none}
+#grid{--t:clamp(44px,min((100vw - 48px)/5,(100dvh - 398px)/5),84px);display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:5px;flex:none}
 .tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:light-dark(#fff,#1d2925);padding:0;cursor:pointer}
 .tile small{position:absolute;top:9%;left:15%;font:600 max(11px,calc(var(--t)*.21))/1 Fredoka,sans-serif}
 .tile.lit{background:var(--lit)}
@@ -55,10 +55,12 @@
 #over{flex:none}
 @keyframes bloom{50%{transform:scale(1.35) rotate(12deg)}}
 /* Tablets upright: room for every clue under the keys. */
-@media (min-width:700px) and (min-height:900px){#grid{--t:clamp(60px,calc((100dvh - 715px)/5),100px)}#lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border-radius:16px;padding:10px}.card{padding:16px}}
+@media (min-width:700px) and (min-height:900px){#grid{--t:clamp(60px,calc((100dvh - 747px)/5),100px)}#lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border-radius:16px;padding:10px}.card{padding:16px}}
 /* Sideways: grid on the left, clue and keys on the right. */
-@media (min-width:600px) and (orientation:landscape){.card{flex-direction:row;justify-content:center;width:min(100%,960px);padding:10px 14px;gap:18px}#grid{--t:clamp(40px,min((100dvh - 110px)/5,(50vw - 40px)/5),84px)}.side{flex:1 1 0;max-width:480px}}
+@media (min-width:600px) and (orientation:landscape){.card{flex-direction:row;justify-content:center;width:min(100%,960px);padding:10px 14px;gap:18px}#grid{--t:clamp(40px,min((100dvh - 142px)/5,(50vw - 40px)/5),84px)}.side{flex:1 1 0;max-width:480px}}
 @media (min-width:600px) and (orientation:landscape) and (min-height:620px){#lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border-radius:16px;padding:10px}}
+/* Small phones with browser bars showing: tighten up so the whole keyboard stays on screen. */
+@media (max-height:600px) and (orientation:portrait){#grid{--t:clamp(40px,calc((100dvh - 398px)/5),44px)}.card{padding:8px;gap:6px}.side{gap:6px}.clue button{min-height:52px}}
 @media (max-height:400px){.clue button{min-height:48px}.side{gap:6px}#keys{gap:5px}main{padding-top:2px}}
 :root[data-big] #clue{font-size:20px}:root[data-big] #clue b{font-size:16px}
 :root[data-big] #lists button{font-size:19px}:root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px;letter-spacing:-.3px}
@@ -66,6 +68,7 @@
 </head>
 <body data-title="Little Crossword">
 <div id="scene" aria-hidden="true"></div>
+<div id="photo" aria-hidden="true"></div>
 <main>
   <div class="card">
     <div id="grid" role="group" aria-label="Crossword, 5 by 5. Use the arrow keys to move."></div>
@@ -76,6 +79,7 @@
       <div id="lists"><section><h2>Across</h2><div></div></section><section><h2>Down</h2><div></div></section></div>
     </div>
   </div>
+  <p id="credit" hidden></p>
 </main>
 <template id="guide">
   <p>Read the clue, then fill in its word. Every word has something to do with our planet.</p>
@@ -97,6 +101,8 @@
   </div>
 </div>
 <script src="shell.js"></script>
+<script src="words.js"></script>
+<script src="scenery.js"></script>
 <script src="crosswords.js"></script>
 <script>
 {
@@ -125,7 +131,6 @@ const start=(n,again)=>{
  words.sort((a,b)=>a.d-b.d||a.n-b.n);
  if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&s.cells?.length===25&&Array.isArray(s.tips)){cells=s.cells;tips=s.tips}}catch(e){}
  dir=0;at=words[0].c[0];
- drawSvg(SC[mod(practice?idx:day,SC.length)]);
  $('#sub').textContent=practice?'Bonus puzzle':`No. ${day+1} · ${shortDate}`;
  $('#grid').innerHTML=[...sol].map((c,i)=>c==='#'?'<span class="leafy" aria-hidden="true"></span>':`<button class="tile" data-i="${i}"></button>`).join('');
  document.querySelectorAll('#lists section div').forEach((el,d)=>el.innerHTML=words.map((w,n)=>w.d===d?`<button data-w="${n}"></button>`:'').join(''));
@@ -205,6 +210,7 @@ $('#copy').addEventListener('click',async()=>{
  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/crossword.html';
  try{await navigator.clipboard.writeText(`Earthword Little Crossword No. ${day+1}\n\n${grid}\n\n🌍 ${tips.length?`Solved with ${tips.length} ${tips.length===1?'hint':'hints'}`:'Solved with no hints'}\n${url}`);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
 start(mod(day,P.length),false);
+showPhoto(pickPhoto(daily));
 if(!sget(KEY+'-help')){sset(KEY+'-help','1');openGuide()}
 }
 </script>

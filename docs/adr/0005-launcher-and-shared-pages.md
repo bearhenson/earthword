@@ -1,6 +1,6 @@
 # 0005. A launcher and separate game pages with shared files
 
-Date: 2026-12-23 · Status: Proposed, awaiting Scott's review
+Date: 2026-12-23 · Status: Accepted
 
 ## Context
 
@@ -8,7 +8,7 @@ Earthword is growing from one daily game to three. Scott asked for a launcher as
 
 ## Decision
 
-`index.html` becomes the launcher and the word game moves to `word.html`, beside `crossword.html` and `seeds.html`. What they have in common lives once, in `shell.css` and `shell.js`. There is still no framework or build step. This replaces the one-file part of decision 0001.
+`index.html` becomes the launcher and the word game moves to `word.html`, beside `crossword.html` and `seeds.html`. What they have in common lives once, in `shell.css`, `shell.js` and `scenery.js` (the daily background). There is still no framework or build step. This replaces the one-file part of decision 0001.
 
 ## Consequences
 

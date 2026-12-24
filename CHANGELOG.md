@@ -2,13 +2,14 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
-## Unreleased
+## 2026-12-23
 
 ### Added
 
 - A launcher as the opening screen, with cards for Daily Word, Little Crossword and Seed Letters that show today's progress.
 - Little Crossword, a small daily Earth-themed crossword, and Seed Letters, where words from seven letters grow a flower.
 - The same Home, How to play, Settings and Full screen buttons in every game, and More games in every result.
+- The same daily background, with its photo credit, behind all three games.
 
 ### Changed
 

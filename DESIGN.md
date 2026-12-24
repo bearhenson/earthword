@@ -6,14 +6,15 @@ Scott's shared design and usability standard is mastered in Notion: Project Docs
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
 
-## Launcher and shared controls (local review)
+## Launcher and shared controls
 
-Scott asked for a launcher as the main screen and one common set of buttons in every game. Implemented locally, awaiting his review:
+Scott asked for a launcher as the main screen and one common set of buttons in every game. Scott approved the release and kept the names on 23 December 2026:
 
 - **Launcher.** The full logo, then three large cards with playful tile and flower art, a one-line description and today's progress. Cards stack on phones and upright tablets and sit side by side on wide or sideways screens. Sideways phones leave out the logo so all three games fit.
 - **Same buttons, same places.** Home at the left edge, then the game's name, then How to play, Settings and Full screen. Targets are 44 px. Names show beside the icons from 900 px wide; narrower screens keep accessible names and tooltips.
 - **One guide and one Settings.** Every game uses the How to Play, Credits and About tabs. Colour-blind tiles, Bigger text and Calm sounds apply everywhere; a game's own switches sit under their own heading.
 - **Moved to make room.** Calm sounds moved from the header into Settings. The stats button is gone because See results appears when a game ends. The tagline moved from the wide game header to the launcher logo.
+- **One background.** All three games show the same daily scene and photo, with its credit. The launcher keeps the drawn forest.
 - **Always a way on.** Every result offers More games.
 
 ## Local accessibility verification

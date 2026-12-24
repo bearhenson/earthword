@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the WORDS list in index.html: every five-letter word a guess may be.
+"""Rebuild the WORDS list in word.html: every five-letter word a guess may be.
 
 Sources (fetch them first in an empty folder with
   npm pack word-list@4.1.0 wordlist-english@1.2.1 naughty-words@1.2.0
@@ -29,7 +29,7 @@ pikey skank shite pakis gyppo gippo spazz spazs twank labia penis vulva skeet'''
 BLOCK |= {w.lower() for w in json.loads((src / 'naughty-words-1.2.0/package/en.json').read_text())}
 BLOCK -= {'sucks', 'fecal'}  # harmless words on the naughty-words list
 
-page = pathlib.Path(__file__).resolve().parent.parent / 'index.html'
+page = pathlib.Path(__file__).resolve().parent.parent / 'word.html'
 html = page.read_text()
 sys.path.insert(0, str(page.parent / 'tools'))
 from words import load  # tools/words.py unscrambles words.js
