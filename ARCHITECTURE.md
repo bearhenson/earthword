@@ -6,6 +6,18 @@ How the game is put together, as of 20 December 2026. The README describes every
 
 Earthword is one static web page with no server, framework or build step. GitHub Pages publishes `main` at https://bearhenson.github.io/earthword/. Everything happens in the player's browser, and everything the game remembers stays in that browser.
 
+## Launcher and shared pages
+
+| Part | What it does |
+| --- | --- |
+| `index.html` | The launcher: three game cards, each with today's progress read from that game's saved data |
+| `word.html`, `crossword.html`, `seeds.html` | The games. Each holds its own board, rules and styles. `word.html` is the former `index.html`, so older mentions of `index.html` on this page mean `word.html` |
+| `shell.css`, `shell.js` | Everything the pages share: colours, header buttons, the guide tabs, Settings, calm sounds, full screen, pop-ups, focus handling and the drawn scenes |
+| `scenery.js` | The daily background for all three games: unscrambles `words.js`, works out the daily word, picks a scene and photo that do not hint at it, and shows the photo with its credit |
+| `crosswords.js`, `seedwords.js` | The crossword and Seed Letters puzzles, scrambled like `words.js`. Edit them with `tools/crosswords.py` and `tools/seeds.cjs` |
+
+A page sets its name in `<body data-title>`, its How to play text in `<template id="guide">` and any settings of its own in `<template id="moreOpts">`, then loads `shell.js` before its game script. The shared script also holds each game's day count (`DAY`), so the launcher and the games agree on what today is. The launcher always draws the forest, because a scene that changed with the day could hint at the word. Storage keys are unchanged. `node tools/test-launcher.cjs` checks the progress labels, the shared parts of each page and that the phone preview serves every file. See decision 0005.
+
 ## The parts
 
 | Part | What it does |
@@ -35,6 +47,12 @@ The existing fit() function in index.html budgets space for the header, hint or 
 Dialogs retain their existing focus handling and use a sticky Close button inside the scrollable sheet, with safe-area-aware padding. Landscape windows at least 800 px wide get wider sheets and two-column Help and Settings lists. Results use a CSS grid up to 940 px wide, placing the fact and statistics alongside the quest; phone and portrait results remain stacked. Results actions remain near the top.
 
 The regression check is node tools/test-fit.cjs (Node.js, built-in modules only). It executes the actual fitting function against small layout fixtures; it does not replace real browser or Safari device checks. Node is only needed to run this development check, not to serve or play Earthword. The Wi-Fi preview procedure is in docs/DESIGN-AUDIT.md.
+
+## Local accessibility and zoom recovery
+
+main uses safe centering with vertical overflow scrolling so high zoom does not strand input below the viewport. fit() gives the guesses wrapper the exact fitted tile width, preventing the cue from widening the flex column; it keeps a minimum of one tile row and a 96 px minimum landscape control window. Below 600 px width, the short-landscape split layout gives way to stacking. Help uses a compact Close/tab row below 361 px height so its scrollable body remains nonzero.
+
+node tools/test-fit.cjs now checks the one-row minimum and cue-wrapper width in addition to stable fitting and active-row scrolling. Browser viewport probes and actual Mac Safari zoom inspection supplement the fixtures. These are local changes on codex/accessibility-verification; mobile Safari and VoiceOver outcomes are tracked separately in the audit.
 
 ## Tabbed guide and tagline assets
 

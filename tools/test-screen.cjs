@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
-const source = html.split('/* ---------- screen space ---------- */')[1].split('/* ---------- settings:')[0];
+const js = fs.readFileSync(require('node:path').join(__dirname, '../shell.js'), 'utf8');
+const source = js.split('/* ---------- screen space ---------- */')[1].split('/* ---------- settings:')[0];
 
 function screen({enabled = true, reject = false, standalone = false} = {}) {
   const calls = {enter: 0, exit: 0, close: 0, fit: 0, guide: []};
@@ -25,7 +25,7 @@ function screen({enabled = true, reject = false, standalone = false} = {}) {
     async exitFullscreen() {calls.exit++; document.fullscreenElement = null;}
   };
   vm.runInNewContext(source, {document, navigator: {}, matchMedia: () => media,
-    open: id => calls.guide.push(id), closeAll: () => calls.close++, fit: () => calls.fit++});
+    open: id => calls.guide.push(id), closeAll: () => calls.close++, refit: () => calls.fit++});
   return {buttons, document, media, calls};
 }
 

@@ -4,6 +4,21 @@
 
 As of 20 December 2026. Notion is the master copy of this file.
 
+## Launcher and three games
+
+Scott asked for a launcher as the opening screen, with common Home, How to play, Settings and Full screen buttons in every game. Scott approved the release to main on 23 December 2026, together with the accessibility fixes below.
+
+- [x] Build the launcher, shared header, guide and Settings, and bring Little Crossword and Seed Letters into them.
+- [x] Scott reviewed the launcher and kept the names for now.
+- [x] Give all three games the same daily background.
+- [ ] Try all four pages on iPhone 13 mini and iPad mini 6, including the home-screen app and VoiceOver.
+- [ ] Add more puzzles: the crossword has 10 and Seed Letters has 7 before they repeat.
+- [x] Scott approved the release to main.
+
+## Accessibility verification
+
+Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; the screenshot identifies portrait guesses collapsing above the scrolling cue. Scott confirmed the refreshed fix restores guess scrolling and keyboard reachability at 200% in portrait. VoiceOver testing is next. VoiceOver and iPad mini 6 acceptance have not been completed. The fixes are included in the 23 December 2026 release Scott approved. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
+
 ## Approved release: guide tabs and brand tagline
 
 The release adds How to Play, Credits and About tabs, source attribution and Scott's approved tagline, “A little word. A bigger world.” Full logo and share artwork, Help, About, wide headers, page metadata and app descriptions are included in the release. The approved visual treatment is Fredoka Medium italic with no box, black on light surfaces and white on dark surfaces. The compact Earth icons stay unchanged. Keyboard/tab tests and representative browser checks pass. Scott approved the local experience and authorized merge through ea36619. Remaining VoiceOver, zoom and broader Safari verification stay open; deployment evidence is recorded in the audit.
@@ -46,7 +61,7 @@ The action half follows Scott's Four Levels of Action: 1, me; 2, friends and fam
 - **Invite, don't instruct.** Actions are games, dares and parties to do together, always optional, with no guilt, doom or carbon scores.
 - **Hopeful facts.** Facts celebrate what nature does and what people are doing right.
 - **Kid-safe and private.** No accounts, ads, trackers or data leaving the device.
-- **Simple to run.** One self-contained page on GitHub Pages, no build step, no server costs.
+- **Simple to run.** Plain web pages on GitHub Pages, no build step, no server costs.
 - **Original.** Its own name, look and words, borrowing no other game's branding.
 - **Never spoil.** Hints, facts, photos and shared results never give the answer away.
 

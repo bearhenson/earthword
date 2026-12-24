@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Crossword — Earthword</title>
+<meta name="description" content="A little Earth-themed crossword every day, from Earthword.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3b9a4f">
+<meta name="apple-mobile-web-app-title" content="Earthword">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- The colour-blind and bigger-text choices are the word game's own settings, shared on this device. -->
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<style>
+:root{--lit:light-dark(#cde6f5,#23506b)}
+.card{padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,560px)}
+.side{display:flex;flex-direction:column;gap:10px;width:100%}
+/* Tiles take what the header, clue and keys leave; when that is too little the page scrolls instead of shrinking them further. */
+#grid{--t:clamp(44px,min((100vw - 48px)/5,(100dvh - 398px)/5),84px);display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:5px;flex:none}
+.tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:light-dark(#fff,#1d2925);padding:0;cursor:pointer}
+.tile small{position:absolute;top:9%;left:15%;font:600 max(11px,calc(var(--t)*.21))/1 Fredoka,sans-serif}
+.tile.lit{background:var(--lit)}
+.tile.cur{background:var(--near);color:var(--nearInk)}
+.tile.ok{border-color:transparent;background:var(--ok);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.tile.ok.lit{border-color:var(--lit)}
+.tile.cur{outline:3px solid var(--ink);outline-offset:1px}
+.tile.tip::after{content:'💡';position:absolute;right:6%;bottom:6%;font-size:calc(var(--t)*.2)}
+.leafy{display:grid;place-items:center;font-size:calc(var(--t)*.5);opacity:.85}
+.bloom{animation:bloom .6s ease}
+.clue{display:flex;align-items:stretch;background:var(--panel);border-radius:16px;overflow:hidden}
+.clue button{border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.clue .step{flex:none;width:44px;font:700 26px Fredoka,sans-serif}
+#clue{flex:1;text-align:left;font-size:17px;line-height:1.25;padding:6px 2px}
+#clue b{display:block;font:600 14px Fredoka,sans-serif;color:var(--brandInk)}
+#keys{display:flex;flex-direction:column;gap:7px;user-select:none;-webkit-user-select:none}
+.kr{display:flex;gap:5px;justify-content:center}
+.kr.mid{padding:0 5%}
+.k{flex:1 1 0;max-width:54px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:var(--kb);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;padding:0;box-shadow:0 1px 0 rgba(0,0,0,.32);display:grid;place-items:center}
+.k:active{background:var(--kbOn)}
+.k.wide{max-width:86px;flex:1.5 1 0;font-size:16px;background:var(--kbFn)}
+.k svg{width:27px;height:20px;pointer-events:none}
+#lists{display:none}
+#lists h2{font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px 8px}
+#lists button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;line-height:1.25;padding:5px 8px;cursor:pointer}
+#lists button[aria-current=true]{background:var(--lit)}
+#lists .done{color:var(--soft)}
+#over{flex:none}
+@keyframes bloom{50%{transform:scale(1.35) rotate(12deg)}}
+/* Tablets upright: room for every clue under the keys. */
+@media (min-width:700px) and (min-height:900px){#grid{--t:clamp(60px,calc((100dvh - 747px)/5),100px)}#lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border-radius:16px;padding:10px}.card{padding:16px}}
+/* Sideways: grid on the left, clue and keys on the right. */
+@media (min-width:600px) and (orientation:landscape){.card{flex-direction:row;justify-content:center;width:min(100%,960px);padding:10px 14px;gap:18px}#grid{--t:clamp(40px,min((100dvh - 142px)/5,(50vw - 40px)/5),84px)}.side{flex:1 1 0;max-width:480px}}
+@media (min-width:600px) and (orientation:landscape) and (min-height:620px){#lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--panel);border-radius:16px;padding:10px}}
+/* Small phones with browser bars showing: tighten up so the whole keyboard stays on screen. */
+@media (max-height:600px) and (orientation:portrait){#grid{--t:clamp(40px,calc((100dvh - 398px)/5),44px)}.card{padding:8px;gap:6px}.side{gap:6px}.clue button{min-height:52px}}
+@media (max-height:400px){.clue button{min-height:48px}.side{gap:6px}#keys{gap:5px}main{padding-top:2px}}
+:root[data-big] #clue{font-size:20px}:root[data-big] #clue b{font-size:16px}
+:root[data-big] #lists button{font-size:19px}:root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px;letter-spacing:-.3px}
+</style>
+</head>
+<body data-title="Little Crossword">
+<div id="scene" aria-hidden="true"></div>
+<div id="photo" aria-hidden="true"></div>
+<main>
+  <div class="card">
+    <div id="grid" role="group" aria-label="Crossword, 5 by 5. Use the arrow keys to move."></div>
+    <div class="side">
+      <div class="clue"><button class="step" id="prev" aria-label="Previous clue">‹</button><button id="clue"></button><button class="step" id="next" aria-label="Next clue">›</button></div>
+      <div id="keys" role="group" aria-label="Keyboard"></div>
+      <button class="btn" id="over" hidden>See your result</button>
+      <div id="lists"><section><h2>Across</h2><div></div></section><section><h2>Down</h2><div></div></section></div>
+    </div>
+  </div>
+  <p id="credit" hidden></p>
+</main>
+<template id="guide">
+  <p>Read the clue, then fill in its word. Every word has something to do with our planet.</p>
+  <div class="acts"><button class="btn" data-close>Let's play</button></div>
+  <ul>
+    <li><b>Watch words bloom.</b> When a word is right, its tiles hop and change colour.</li>
+    <li><b>Across or down?</b> Tap a tile again, or tap the clue, to switch direction.</li>
+    <li><b>Stuck?</b> Hint fills in one letter. Use as many as you like.</li>
+    <li><b>On a keyboard,</b> type letters, move with the arrow keys, press Space to switch direction and Enter for the next clue.</li>
+  </ul>
+</template>
+<div class="over" id="endOver" role="dialog" aria-modal="true" aria-labelledby="endH">
+  <div class="sheet">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="endH">In full bloom! 🌸</h2>
+  <p id="endP"></p>
+  <div class="fact"><b>Did you know?</b><span id="fact"></span></div>
+  <div class="acts"><button class="btn" id="copy">Copy result</button><button class="btn alt" id="another">Play another</button><a class="btn alt" href="index.html">More games</a></div>
+  </div>
+</div>
+<script src="shell.js"></script>
+<script src="words.js"></script>
+<script src="scenery.js"></script>
+<script src="crosswords.js"></script>
+<script>
+{
+const P=(()=>{const b=atob(CROSSWORDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
+
+/* ---------- today's puzzle ---------- */
+/* Puzzles take turns, one a day. shortcut: the set repeats once every puzzle has been used; add more in crosswords.js before release. */
+const KEY='earthword-crossword-v1',day=DAY.crossword;
+let idx,practice,sol,words,cells,tips,at,dir;
+const wordAt=(i,d)=>words.find(w=>w.d===d&&w.c.includes(i));
+const cur=()=>wordAt(at,dir);
+const right=w=>w.c.every(i=>cells[i]===sol[i]);
+const locked=i=>tips.includes(i)||words.some(w=>w.c.includes(i)&&right(w));
+const won=()=>words.every(right);
+const save=()=>{if(!practice)try{localStorage.setItem(KEY,JSON.stringify({day,cells,tips,done:won()}))}catch(e){}};
+const NAME=['Across','Down'];
+
+const start=(n,again)=>{
+ idx=n;practice=again;sol=P[idx].rows.join('');cells=Array(25).fill('');tips=[];words=[];
+ let num=0;
+ for(let i=0;i<25;i++){if(sol[i]==='#')continue;let first=true;
+  for(const d of [0,1]){const step=d?5:1,edge=k=>d?k>24:k%5===0;
+   const before=d?i<5||sol[i-5]==='#':i%5===0||sol[i-1]==='#';if(!before)continue;
+   const c=[i];for(let k=i+step;!edge(k)&&sol[k]!=='#';k+=step)c.push(k);
+   if(c.length<2)continue;if(first){num++;first=false}words.push({n:num,d,c,clue:P[idx].clues[c.map(k=>sol[k]).join('')]})}}
+ words.sort((a,b)=>a.d-b.d||a.n-b.n);
+ if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&s.cells?.length===25&&Array.isArray(s.tips)){cells=s.cells;tips=s.tips}}catch(e){}
+ dir=0;at=words[0].c[0];
+ $('#sub').textContent=practice?'Bonus puzzle':`No. ${day+1} · ${shortDate}`;
+ $('#grid').innerHTML=[...sol].map((c,i)=>c==='#'?'<span class="leafy" aria-hidden="true"></span>':`<button class="tile" data-i="${i}"></button>`).join('');
+ document.querySelectorAll('#lists section div').forEach((el,d)=>el.innerHTML=words.map((w,n)=>w.d===d?`<button data-w="${n}"></button>`:'').join(''));
+ paint();
+};
+
+const tile=i=>$('#grid').children[i];
+const paint=()=>{
+ const w=cur(),done=won();
+ [...sol].forEach((c,i)=>{const t=tile(i);if(c==='#'){t.textContent=done?'🌸':'🌿';return}
+  const n=words.find(x=>x.c[0]===i)?.n,ok=words.some(x=>x.c.includes(i)&&right(x)),tip=tips.includes(i);
+  t.classList.toggle('ok',ok);t.classList.toggle('tip',tip);t.classList.toggle('lit',!done&&w.c.includes(i));t.classList.toggle('cur',!done&&i===at);
+  t.innerHTML=(n?`<small>${n}</small>`:'')+cells[i];t.tabIndex=i===at?0:-1;
+  t.setAttribute('aria-label',`Row ${Math.floor(i/5)+1}, column ${i%5+1}, ${cells[i]||'empty'}${ok?', right':tip?', hint':''}. ${words.filter(x=>x.c.includes(i)).map(x=>x.n+' '+NAME[x.d]).join(', ')}`)});
+ const label=x=>`${x.n} ${NAME[x.d]} · ${x.c.length} letters`;
+ $('#clue').innerHTML='<b></b><span></span>';$('#clue b').textContent=label(w)+(right(w)?' ✓':'');$('#clue span').textContent=w.clue;
+ document.querySelectorAll('[data-w]').forEach(b=>{const x=words[b.dataset.w];b.textContent=`${x.n}. ${x.clue}${right(x)?' ✓':''}`;b.className=right(x)?'done':'';b.setAttribute('aria-current',!done&&x===w)});
+ $('#keys').hidden=$('.clue').hidden=done;$('#over').hidden=!done;
+};
+const sayClue=()=>{const w=cur();say(`${w.n} ${NAME[w.d]}, ${w.c.length} letters. ${w.clue}`)};
+const play=(w,cls)=>w.forEach((i,n)=>{const t=tile(i);t.classList.remove('hop','shake');void t.offsetWidth;t.style.animationDelay=cls==='hop'?n*.07+'s':'';t.classList.add(cls)});
+
+/* ---------- moving and typing ---------- */
+const go=(i,d=dir)=>{const inGrid=$('#grid').contains(document.activeElement);at=i;dir=d;if(!cur())dir=1-dir;paint();if(inGrid)tile(at).focus()};
+const goWord=w=>{go(w.c.find(i=>!cells[i])??w.c.find(i=>!locked(i))??w.c[0],w.d);sayClue()};
+const stepWord=by=>goWord(words[mod(words.indexOf(cur())+by,words.length)]);
+const nextOpen=()=>{const n=words.indexOf(cur());for(let k=1;k<=words.length;k++){const w=words[mod(n+k,words.length)];if(!right(w))return goWord(w)}};
+const flip=()=>{if(wordAt(at,1-dir))go(at,1-dir);sayClue()};
+const PRAISE=['Lovely!','You got it!','Blooming good!','Nice one!','Wild!'];
+/* Put a letter in the current tile, then celebrate any word it finishes. */
+const put=c=>{
+ const before=words.filter(right),w=cur();cells[at]=c;save();
+ const fresh=words.filter(x=>right(x)&&!before.includes(x));paint();fresh.forEach(x=>play(x.c,'hop'));
+ if(won())return finish();
+ if(fresh.length){const m=PRAISE[words.filter(right).length%PRAISE.length];toast(m)}
+ if(right(w))nextOpen();
+ else{const p=w.c.indexOf(at),gap=[...w.c.slice(p+1),...w.c.slice(0,p)].find(i=>!cells[i]);
+  if(gap!==undefined)go(gap);else{const k=w.c.slice(p+1).find(i=>!locked(i));if(k===undefined){play(w.c,'shake');toast('Not quite. Try another letter')}go(k??w.c.find(i=>!locked(i))??at)}}
+};
+const hint=()=>{const w=cur(),i=cells[at]!==sol[at]?at:w.c.find(i=>cells[i]!==sol[i]);if(i===undefined)return toast('This word is done. Pick another!');
+ at=i;tips.push(i);say(`Hint: ${sol[i]}`);put(sol[i])};
+const press=k=>{
+ if(won())return;
+ if(k==='Hint')return hint();
+ if(k==='Backspace'){if(!cells[at]||locked(at)){const c=cur().c,p=c.slice(0,c.indexOf(at)).reverse().find(i=>!locked(i));if(p===undefined)return;at=p}cells[at]='';save();return go(at)}
+ if(locked(at)){const c=cur().c,n=c.slice(c.indexOf(at)+1).find(i=>!locked(i));if(n===undefined)return right(cur())?nextOpen():undefined;at=n}
+ put(k)};
+const arrow=k=>{const d=k==='ArrowUp'||k==='ArrowDown'?1:0,by=(d?5:1)*(k==='ArrowUp'||k==='ArrowLeft'?-1:1);
+ if(d!==dir&&wordAt(at,d))return go(at,d),sayClue();
+ for(let i=at+by;i>=0&&i<25&&(d||Math.floor(i/5)===Math.floor(at/5));i+=by)if(sol[i]!=='#')return go(i,d)};
+
+/* ---------- finishing ---------- */
+const showEnd=()=>{$('#endP').textContent=tips.length?`You solved the whole puzzle, with ${tips.length} ${tips.length===1?'hint':'hints'}.`:'You solved the whole puzzle without a single hint!';
+ $('#fact').textContent=P[idx].fact;$('#copy').hidden=practice;open('#endOver')};
+const finish=()=>{leaves();document.querySelectorAll('.leafy').forEach(e=>e.classList.add('bloom'));toast('You solved it!');const n=idx;setTimeout(()=>{if(won()&&idx===n&&!$('.over.on'))showEnd()},1500)};
+
+/* ---------- buttons and keyboard ---------- */
+const DEL='<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.2 2.5H24a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H9.2L1.8 10Z"/><path d="M13.3 6.6l6.8 6.8M20.1 6.6l-6.8 6.8"/></svg>';
+$('#keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'].map((r,i)=>`<div class="kr${i===1?' mid':''}">${[...r].map(c=>c==='+'?'<button class="k wide" data-k="Hint">Hint</button>':c==='-'?`<button class="k wide" data-k="Backspace" aria-label="Delete">${DEL}</button>`:`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);if(e.detail)b.blur()}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||won())return;const i=+b.dataset.i;if(i===at)flip();else{go(i);sayClue()}});
+$('#lists').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&!won()){goWord(words[b.dataset.w]);if(e.detail)b.blur()}});
+$('#prev').addEventListener('click',()=>stepWord(-1));$('#next').addEventListener('click',()=>stepWord(1));$('#clue').addEventListener('click',flip);
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||$('.over.on')||won())return;
+ const f=document.activeElement,onButton=f.matches('button,a')&&!f.closest('#grid'),k=e.key.length===1?e.key.toUpperCase():e.key;
+ if(/^[A-Z]$/.test(k)||k==='Backspace')press(k);
+ else if(k.startsWith('Arrow'))arrow(k);
+ else if(!onButton&&k==='Enter')stepWord(e.shiftKey?-1:1);
+ else if(!onButton&&k===' ')flip();
+ else return;
+ e.preventDefault()});
+$('#over').addEventListener('click',showEnd);
+$('#another').addEventListener('click',()=>{closeAll();start(mod(idx+1,P.length),true)});
+$('#copy').addEventListener('click',async()=>{
+ const green=cb()?'🟧':'🟩',grid=[0,1,2,3,4].map(r=>[...sol.slice(r*5,r*5+5)].map((c,i)=>c==='#'?'🌸':tips.includes(r*5+i)?'💡':green).join('')).join('\n');
+ const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/crossword.html';
+ try{await navigator.clipboard.writeText(`Earthword Little Crossword No. ${day+1}\n\n${grid}\n\n🌍 ${tips.length?`Solved with ${tips.length} ${tips.length===1?'hint':'hints'}`:'Solved with no hints'}\n${url}`);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
+start(mod(day,P.length),false);
+showPhoto(pickPhoto(daily));
+if(!sget(KEY+'-help')){sset(KEY+'-help','1');openGuide()}
+}
+</script>
+</body>
+</html>

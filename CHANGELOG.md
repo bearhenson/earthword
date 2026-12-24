@@ -2,6 +2,28 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## 2026-12-23
+
+### Added
+
+- A launcher as the opening screen, with cards for Daily Word, Little Crossword and Seed Letters that show today's progress.
+- Little Crossword, a small daily Earth-themed crossword, and Seed Letters, where words from seven letters grow a flower.
+- The same Home, How to play, Settings and Full screen buttons in every game, and More games in every result.
+- The same daily background, with its photo credit, behind all three games.
+
+### Changed
+
+- The original word game is now called Daily Word and has its own page. Streaks, settings and today's guesses carry over.
+- Calm sounds moved from the header into Settings and work in every game, as do colour-blind tiles and bigger text.
+- The header's stats button is gone; See results appears when a game is finished.
+
+### Fixed
+
+- High-zoom keyboard clipping: narrow landscape windows now stack, the scrolling cue stays within the board width, and short game areas can scroll vertically while preserving a complete guess row.
+- Very short Help windows keep a usable content area by compacting the title and tab controls.
+- The phone header shows the short date and the scene name again, beside and below the puzzle number.
+- Removed a leftover testing note from the full screen instructions.
+
 ## 2026-12-20
 
 ### Added

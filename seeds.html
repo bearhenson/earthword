@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seed Letters — Earthword</title>
+<meta name="description" content="Seven letters, one flower. Find words to help it bloom, from Earthword.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#8fcbe6">
+<meta name="apple-mobile-web-app-title" content="Earthword">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<style>
+.card{--f:clamp(176px,min(100vw - 60px,100dvh - 453px),400px);padding:10px;display:grid;gap:8px;width:min(100%,520px);grid-template:"grow" "entry" "flower" "acts" "earth" "found"/minmax(0,1fr)}
+#grow{grid-area:grow;background:var(--panel);border-radius:16px;padding:6px 12px 9px}
+#grow p{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft)}
+#grow b{font:600 16px Fredoka,sans-serif;color:var(--brandInk)}
+#bar{height:10px;border-radius:9px;background:var(--key);overflow:hidden}
+#bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--brand);transition:width .5s}
+#entry{grid-area:entry;height:42px;display:flex;justify-content:center;align-items:center;gap:4px}
+#entry span{flex:0 1 36px;height:40px;border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 23px/1 Fredoka,sans-serif;color:#fff;background:var(--ok);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+#entry .s{background:var(--near);color:var(--nearInk)}
+#entry em{font-style:normal;font-weight:700;background:var(--panel);border-radius:99px;padding:5px 14px}
+/* The flower: six petals round a seed. data-stage (0 to 4) opens the back petals and warms the colours. */
+#flower{grid-area:flower;justify-self:center;position:relative;width:var(--f);height:var(--f);--petal:#d3e8bd;--back:#8fbf78}
+#flower[data-stage="1"]{--petal:#e6efb4;--back:#a9c765}
+#flower[data-stage="2"]{--petal:#fbeab0;--back:#efb94e}
+#flower[data-stage="3"]{--petal:#fdd3c0;--back:#ee8f74}
+#flower[data-stage="4"]{--petal:#fcc4da;--back:#e46f9f}
+#flower button,.back,.stem{position:absolute;left:50%;top:50%;border:0;padding:0}
+.petal,.back{--w:calc(var(--f)*.29);--h:calc(var(--f)*.36);width:var(--w);height:var(--h);margin:calc(var(--h)/-2) calc(var(--w)/-2);border-radius:50% 50% 46% 46%/58% 58% 42% 42%;transform:rotate(var(--a)) translateY(calc(var(--f)*-.31));transition:background .8s,scale .8s cubic-bezier(.3,1.6,.6,1)}
+.back{background:var(--back);scale:.55}
+[data-stage="1"] .back{scale:.7}[data-stage="2"] .back{scale:.82}[data-stage="3"] .back{scale:.93}[data-stage="4"] .back{scale:1.08}
+.petal,.seed{font:700 calc(var(--f)*.115)/1 Fredoka,sans-serif;color:#1c2a22;cursor:pointer;user-select:none;-webkit-user-select:none}
+.petal{background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.65),transparent 65%),var(--petal);box-shadow:0 0 0 2px var(--back),0 4px 9px rgba(0,0,0,.16)}
+.petal span{display:block;transform:rotate(calc(var(--a)*-1))}
+.seed{width:calc(var(--f)*.27);height:calc(var(--f)*.27);margin:calc(var(--f)*-.135);border-radius:50%;color:#2a2104;background:radial-gradient(circle at 40% 32%,#ffe08a,#e6b021 70%);box-shadow:inset 0 0 0 4px #b98a12,0 4px 12px rgba(0,0,0,.28);transition:scale .15s}
+.petal:active,.seed:active{scale:.92;transition-duration:.08s}
+.stem{width:calc(var(--f)*.2);height:calc(var(--f)*.2);left:0;top:auto;bottom:0;border-radius:0 100%;background:linear-gradient(45deg,#6cc15a,#28773b);transform:scale(0);transform-origin:100% 0;transition:transform .8s cubic-bezier(.3,1.6,.6,1)}
+.stem+.stem{left:auto;right:0;border-radius:100% 0;transform-origin:0 0}
+#flower:not([data-stage="0"]) .stem:first-child,[data-stage="2"] .stem,[data-stage="3"] .stem,[data-stage="4"] .stem{transform:none}
+.pal{position:absolute;top:0;font-size:calc(var(--f)*.12);line-height:1;pointer-events:none;opacity:0;transition:opacity .6s}
+.pal.on{opacity:1;animation:flutter 3s ease-in-out infinite alternate}
+#bee{left:0}#fly{right:0}
+#acts{grid-area:acts;flex-wrap:nowrap}
+#acts .btn{flex:1 1 0}#acts .go{flex-grow:1.4}
+#earth{grid-area:earth;display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:16px;padding:6px 6px 6px 12px;min-height:56px}
+#clue{flex:1;margin:0;font-size:15px;line-height:1.25}
+#clue b{font:600 17px Fredoka,sans-serif;letter-spacing:.12em;color:var(--brandInk);white-space:nowrap}
+#earth .btn{flex:none;min-height:44px}
+#found{grid-area:found;background:var(--panel);border-radius:16px;padding:8px 12px}
+#found h2{font:600 15px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px}
+#list{height:52px;overflow-y:auto;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-content:flex-start}
+#list li{background:var(--key);border-radius:9px;padding:1px 9px;font-weight:700}
+#list li.top{background:var(--brand);color:#fff}
+@keyframes flutter{to{transform:translate(8px,10px) rotate(14deg)}}
+@media (min-height:900px) and (orientation:portrait){.card{gap:14px;padding:16px;--f:clamp(220px,min(100vw - 72px,100dvh - 532px),440px)}#list{height:110px}}
+/* Sideways: flower on the left, everything else on the right. */
+@media (min-width:600px) and (orientation:landscape){.card{--f:clamp(220px,min(100dvh - 132px,44vw),480px);width:min(100%,960px);padding:12px 16px;column-gap:24px;grid-template:"flower grow" auto "flower entry" auto "flower acts" auto "flower earth" auto "flower found" 1fr/auto minmax(0,1fr)}#flower{align-self:center}#found{display:flex;flex-direction:column}#list{flex:1 1 58px;height:auto;max-height:max(58px,100dvh - 422px)}}
+@media (max-height:480px) and (orientation:landscape){#flower{align-self:start}}
+:root[data-big] #clue,:root[data-big] #grow p{font-size:17px}
+:root[data-big] #list{font-size:19px}
+</style>
+</head>
+<body data-title="Seed Letters">
+<div id="scene" aria-hidden="true"></div>
+<div id="photo" aria-hidden="true"></div>
+<main>
+  <div class="card">
+    <div id="grow"><p><b id="stage"></b><span id="next"></span></p><div id="bar" aria-hidden="true"><i></i></div></div>
+    <div id="entry"></div>
+    <div id="flower" role="group" aria-label="Letters"></div>
+    <div class="acts" id="acts"><button class="btn alt" id="del">Delete</button><button class="btn alt" id="mix">Mix</button><button class="btn go" id="enter">Enter</button></div>
+    <div id="earth"><p id="clue"></p><button class="btn alt" id="hint">Hint</button><button class="btn" id="over">See result</button></div>
+    <section id="found"><h2 id="count"></h2><ul id="list" tabindex="0" aria-labelledby="count"></ul></section>
+  </div>
+  <p id="credit" hidden></p>
+</main>
+<template id="guide">
+  <p>Make words from the seven letters and watch your flower grow from a seed to full bloom.</p>
+  <div class="acts"><button class="btn" data-close>Let's grow</button></div>
+  <ul>
+    <li><b>Use the seed.</b> Every word needs the gold letter in the middle and at least 3 letters. You can use a letter more than once.</li>
+    <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
+    <li><b>Find the Earth word.</b> One word from nature uses all seven letters. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
+    <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
+    <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
+  </ul>
+</template>
+<div class="over" id="endOver" role="dialog" aria-modal="true" aria-labelledby="endH">
+  <div class="sheet">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="endH"></h2>
+  <p id="endP"></p>
+  <div class="fact" id="factBox"><b>Did you know?</b><span id="fact"></span></div>
+  <div class="acts"><button class="btn" data-close>Keep growing</button><button class="btn alt" id="copy">Copy result</button><button class="btn alt" id="another">Another flower</button><button class="btn alt" id="today">Today's flower</button><a class="btn alt" href="index.html">More games</a></div>
+  </div>
+</div>
+<script src="shell.js"></script>
+<script src="words.js"></script>
+<script src="scenery.js"></script>
+<script src="seedwords.js"></script>
+<script>
+{
+const P=(()=>{const b=atob(SEEDS),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
+
+/* ---------- today's flower ---------- */
+/* Puzzles take turns, one a day. shortcut: the set repeats after a week; add more with tools/seeds.cjs before release. */
+const KEY='earthword-seeds-v1',day=DAY.seeds;
+/* Raindrops needed for each stage. */
+const STAGES=[[0,'🌰 Seed'],[6,'🌱 Sprout'],[18,'🌿 Leaves'],[34,'🌷 Bud'],[60,'🌸 Full bloom']],LAST=STAGES.length-1;
+let idx,practice,pz,petals,found,hints,typed='';
+const drops=()=>found.reduce((n,w)=>n+rain(w),0),rain=w=>w.length+(w===pz.earth?7:0);
+const stage=()=>STAGES.filter(s=>drops()>=s[0]).length-1;
+const gotEarth=()=>found.includes(pz.earth);
+const save=()=>{if(!practice)try{localStorage.setItem(KEY,JSON.stringify({day,found,hints}))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+$('#flower').innerHTML='<i class="stem"></i><i class="stem"></i>'+[0,1,2,3,4,5].map(i=>'<i class="back" style="--a:'+(i*60+30)+'deg"></i>').join('')+[0,1,2,3,4,5].map(i=>'<button class="petal" style="--a:'+i*60+'deg"><span></span></button>').join('')+'<button class="seed"></button><span class="pal" id="bee" aria-hidden="true">🐝</span><span class="pal" id="fly" aria-hidden="true">🦋</span>';
+
+const start=(n,again)=>{
+ idx=n;practice=again;pz=P[idx];found=[];hints=0;typed='';
+ if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&Array.isArray(s.found)){found=s.found.filter(w=>pz.words.includes(w)||pz.wild.includes(w));hints=+s.hints||0}}catch(e){}
+ petals=shuffle([...pz.earth].filter(c=>c!==pz.seed));
+ $('#sub').textContent=practice?'Bonus flower':'No. '+(day+1)+' · '+shortDate;
+ paint();
+};
+const letters=()=>{
+ document.querySelectorAll('.petal').forEach((b,i)=>{b.dataset.c=petals[i];b.firstChild.textContent=petals[i].toUpperCase()});
+ const s=$('.seed');s.dataset.c=pz.seed;s.textContent=pz.seed.toUpperCase();s.setAttribute('aria-label',pz.seed.toUpperCase()+', the seed letter');
+};
+const paintEntry=()=>{$('#entry').innerHTML=typed?[...typed].map(c=>'<span'+(c===pz.seed?' class="s"':'')+'>'+c.toUpperCase()+'</span>').join(''):'<em>Tap letters to make a word</em>'};
+const paint=()=>{
+ const d=drops(),s=stage(),got=gotEarth(),nx=STAGES[s+1];
+ letters();paintEntry();
+ $('#flower').dataset.stage=s;$('#fly').classList.toggle('on',s===LAST);$('#bee').classList.toggle('on',got);
+ $('#stage').textContent=STAGES[s][1];$('#next').textContent=nx?'💧 '+(nx[0]-d)+' to '+nx[1].slice(3):'💧 '+d+' raindrops';
+ $('#bar i').style.width=Math.min(100,d/STAGES[LAST][0]*100)+'%';
+ const shown=[...pz.earth].map((c,i)=>i<hints-1?c.toUpperCase():'_').join(' ');
+ $('#clue').innerHTML=got?'🌍 You found the Earth word, <b></b>':hints?'🌍 <span></span> <b></b>':'🌍 One Earth word uses all seven letters.';
+ if(got)$('#clue b').textContent=pz.earth.toUpperCase();
+ else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=shown;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):'7 letters')}
+ $('#hint').hidden=got||hints>7;$('#over').hidden=!got&&s<LAST;
+ const every=found.filter(w=>pz.words.includes(w)).length,wild=found.length-every;
+ $('#count').textContent='Your garden: '+every+' of '+pz.words.length+' words'+(wild?' and '+wild+' wild':'');
+ $('#list').innerHTML=[...found].reverse().map(w=>'<li'+(w===pz.earth?' class="top"':'')+'>'+w+(w===pz.earth?' 🌍':pz.wild.includes(w)?' 🦋':'')+'</li>').join('');
+};
+const play=(el,cls)=>{el.classList.remove('shake','hop');void el.offsetWidth;el.classList.add(cls)};
+
+/* ---------- making words ---------- */
+const PRAISE=['Lovely!','Nice one!','Blooming good!','Splash!','You got it!'];
+const add=c=>{if(!c)return;if(!pz.earth.includes(c))return toast(c.toUpperCase()+" isn't on this flower");if(typed.length<12){typed+=c;paintEntry();say([...typed.toUpperCase()].join(' '))}};
+const del=()=>{typed=typed.slice(0,-1);paintEntry();say(typed?[...typed.toUpperCase()].join(' '):'Empty')};
+const mix=()=>{const was=petals.join('');do shuffle(petals);while(petals.join('')===was);letters();say('Petals mixed')};
+const nope=m=>{toast(m);play($('#entry'),'shake');setTimeout(paintEntry,400);typed=''};
+const enter=()=>{
+ const w=typed;if(!w)return toast('Tap letters to make a word');
+ if(w.length<3)return nope('Words need 3 letters or more');
+ if(!w.includes(pz.seed))return nope('Use the seed letter, '+pz.seed.toUpperCase());
+ if(found.includes(w))return nope('You already grew that one');
+ if(!pz.words.includes(w)&&!pz.wild.includes(w))return nope('Not in our word list');
+ const before=stage();found.push(w);typed='';save();paint();play($('#flower'),'hop');
+ const s=stage(),bloom=s===LAST&&before<LAST,earth=w===pz.earth;
+ toast(earth?'You found the Earth word! 💧 14':(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Wild word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
+ if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
+};
+const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
+
+/* ---------- results ---------- */
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const showEnd=()=>{const got=gotEarth(),full=stage()===LAST;
+ $('#endH').textContent=full?'In full bloom! 🌸':'Earth word found!';
+ $('#endP').textContent='You grew '+plural(found.length,'word')+(got?' and found the Earth word, '+pz.earth.toUpperCase()+'.':'. The Earth word is still hiding. Can you find it?')+(full?'':' Keep going to reach full bloom.');
+ $('#factBox').hidden=!got;$('#fact').textContent=pz.fact;$('#copy').hidden=practice;$('#today').hidden=!practice;open('#endOver')};
+
+/* ---------- buttons and keyboard ---------- */
+const click=(id,f)=>$(id).addEventListener('click',e=>{f(e);if(e.detail)document.activeElement.blur()});
+click('#flower',e=>add(e.target.closest('button')?.dataset.c));
+click('#del',del);click('#mix',mix);click('#enter',enter);click('#hint',hint);
+$('#over').addEventListener('click',showEnd);
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||$('.over.on'))return;
+ const onButton=document.activeElement.matches('button,a');
+ if(/^[a-z]$/i.test(e.key))add(e.key.toLowerCase());
+ else if(e.key==='Backspace')del();
+ else if(e.key==='Enter'&&!onButton){if(!e.repeat)enter()}
+ else if(e.key===' '&&!onButton)mix();
+ else return;
+ e.preventDefault()});
+/* Goes back through earlier days' flowers, so tomorrow's stays a surprise. */
+$('#another').addEventListener('click',()=>{closeAll();start(mod(idx-1,P.length),true)});
+$('#today').addEventListener('click',()=>{closeAll();start(mod(day,P.length),false)});
+$('#copy').addEventListener('click',async()=>{
+ const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/seeds.html';
+ const text='Earthword Seed Letters No. '+(day+1)+'\n\n'+STAGES.slice(0,stage()+1).map(s=>s[1].slice(0,2)).join('')+'\n'+STAGES[stage()][1].slice(3)+' with '+plural(found.length,'word')+'\n🌍 '+(gotEarth()?'Found the Earth word '+(hints?'with '+plural(hints,'hint'):'with no hints'):'Earth word still hiding')+'\n'+url;
+ try{await navigator.clipboard.writeText(text);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
+start(mod(day,P.length),false);
+showPhoto(pickPhoto(daily));
+if(!sget(KEY+'-help')){sset(KEY+'-help','1');openGuide()}
+}
+</script>
+</body>
+</html>

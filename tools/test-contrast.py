@@ -2,9 +2,9 @@
 from pathlib import Path
 import re
 
-html = (Path(__file__).resolve().parents[1] / 'index.html').read_text()
-base = dict(re.findall(r'--([\w]+):([^;}]+)', re.search(r':root\{([^}]+)\}', html)[1]))
-colour_blind = dict(re.findall(r'--([\w]+):([^;}]+)', re.search(r':root\[data-cb\]\{([^}]+)\}', html)[1]))
+css = (Path(__file__).resolve().parents[1] / 'shell.css').read_text()
+base = dict(re.findall(r'--([\w]+):([^;}]+)', re.search(r':root\{([^}]+)\}', css)[1]))
+colour_blind = dict(re.findall(r'--([\w]+):([^;}]+)', re.search(r':root\[data-cb\]\{([^}]+)\}', css)[1]))
 
 
 def luminance(value):

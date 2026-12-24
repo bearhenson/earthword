@@ -4,10 +4,11 @@ Short notes on the big choices in Earthword: what we decided, why, and what it c
 
 | No. | Decision | Status |
 | --- | --- | --- |
-| 0001 | `0001-one-self-contained-page.md`: one self-contained page, no build step | Accepted |
+| 0001 | `0001-one-self-contained-page.md`: one self-contained page, no build step | Replaced by 0005 |
 | 0002 | `0002-scrambled-word-list.md`: keep the answers in a scrambled `words.js` | Accepted |
 | 0003 | `0003-two-year-word-schedule.md`: a two-year word cycle | Accepted |
 | 0004 | `0004-local-https.md`: trusted HTTPS for local device testing | Accepted for local testing |
+| 0005 | `0005-launcher-and-shared-pages.md`: a launcher and separate game pages with shared files | Accepted |
 
 ## Writing a new one
 

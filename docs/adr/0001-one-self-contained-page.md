@@ -1,6 +1,6 @@
 # 0001. One self-contained page, no build step
 
-Date: 2026-12-11 · Status: Accepted
+Date: 2026-12-11 · Status: Replaced by 0005
 
 ## Context
 Earthword is Scott's first Claude project and should stay easy to read, change and host for free. It's a small game for kids and families, with no accounts or shared data.
