@@ -6,6 +6,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ### Added
 
+- Two years of puzzles for Little Crossword and Seed Letters: 731 each, a new one every day, with a few surprises along the way.
 - A launcher as the opening screen, with cards for Daily Word, Little Crossword and Seed Letters that show today's progress.
 - Little Crossword, a small daily Earth-themed crossword, and Seed Letters, where words from seven letters grow a flower.
 - The same Home, How to play, Settings and Full screen buttons in every game, and More games in every result.
@@ -13,6 +14,9 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 ### Changed
 
+- Little Crossword and Seed Letters now use the same puzzle number as Daily Word. A puzzle already started that day begins again once.
+- "Play another" in Little Crossword goes back through earlier puzzles, so tomorrow's stays a surprise.
+- Earth words in Seed Letters can be longer than seven letters, still using just seven different ones.
 - The original word game is now called Daily Word and has its own page. Streaks, settings and today's guesses carry over.
 - Calm sounds moved from the header into Settings and work in every game, as do colour-blind tiles and bigger text.
 - The header's stats button is gone; See results appears when a game is finished.

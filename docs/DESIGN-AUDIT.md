@@ -266,3 +266,13 @@ Not checked: real iPhone, iPad and Safari, VoiceOver, and real full screen entry
 Scott asked for the Daily Word background in all three games, kept the names and approved the release to main on 23 December 2026. The three pages load the same scene and photo and show its credit. Repeating the nine viewport sizes, with and without Bigger text, found no sideways scrolling. At 375 × 629 all three games fit without scrolling. At 375 × 548 Little Crossword's whole keyboard is on screen, while Seed Letters and the photo credit need a short scroll. Little Crossword also scrolls at some sizes with Bigger text. Practice rounds still change and step through photos.
 
 Python works again on Scott's Mac, so the 40-pair contrast check, the preview file check and the crossword puzzle check were run and pass, along with the fitting, dialog, Help, fullscreen, launcher and Seed Letters checks. All clues and facts were read through, and the whale, peat and ant facts were checked against published sources. Real iPhone and iPad checks and VoiceOver remain open after release.
+
+## Two years of puzzles for the new games: 23 December 2026
+
+Little Crossword and Seed Letters each have 731 everyday puzzles, plus special ones for a few dates. Scott asked for them to be merged to main on 23 December 2026.
+
+The schedule check passes for 24 December 2026 to 31 December 2036: the numbers match Daily Word, everyday puzzles are at least 731 days apart, no date repeats an everyday puzzle from an earlier year, and no everyday puzzle contains that day's daily word. The crossword, Seed Letters, launcher, fitting, dialog, Help, fullscreen, contrast and preview file checks pass.
+
+Browser viewport checks used simulated dates: both games at 375 × 629, including the longest Earth word and longest crossword clue with Bigger text, the crossword at 744 × 1050 and Seed Letters and the launcher at 1440 × 780. Nothing scrolled sideways and there were no console errors. With Bigger text and the longest clues, the crossword scrolls inside the page. Finishing a crossword, finding an Earth word, bonus rounds and the launcher's progress labels were exercised.
+
+Not checked: real iPhone, iPad and Safari, VoiceOver, and the new Seed Letters clues and facts and the three and four letter crossword clues against published sources. Difficulty has not been tried with players.

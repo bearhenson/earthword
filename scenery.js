@@ -72,12 +72,18 @@ const slot=Math.round((Date.UTC(2024,now.getMonth(),now.getDate())-Date.UTC(2024
    the 51st. n counts the days since 1 January 2027, leaving out the fixed dates, so each year moves the same number of places along ROT; that step
    shares no factor with ROT's length, so a date only gets the same word again after hundreds of years.
    Change the list's length, or the fixed dates, and every day from 2027 changes. */
-const daily=(()=>{const y=now.getFullYear();if(y<2027)return mod(slot*17+5,366);
-const fix=Object.entries(FIX).map(([s,w])=>[+s,W.findIndex(e=>e[0]===w)]),today=fix.find(f=>f[0]===slot);if(today)return today[1];
-const old=[...Array(366).keys()].filter(i=>!fix.some(f=>f[1]===i)),ROT=[...Array(W.length-366).keys()].map(i=>i+366).concat(old.slice(50),old.slice(0,50));
-const leap=y=>y%4===0&&(y%100!==0||y%400===0);let n=Math.round((Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5);
+const fix=Object.entries(FIX).map(([s,w])=>[+s,W.findIndex(e=>e[0]===w)]);
+/* turn: n in the note above, the day's place in the rotation. Negative in 2026, which mod() wraps to the end. */
+const turn=(()=>{const y=now.getFullYear(),leap=y=>y%4===0&&(y%100!==0||y%400===0);let n=Math.round((Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5);
 for(let x=2027;x<=y;x++)for(const [s] of fix)if((s!==59||leap(x))&&(x<y||slot>s))n--;
-return ROT[mod(n,ROT.length)]})();
+return n})();
+const daily=(()=>{if(now.getFullYear()<2027)return mod(slot*17+5,366);
+const today=fix.find(f=>f[0]===slot);if(today)return today[1];
+const old=[...Array(366).keys()].filter(i=>!fix.some(f=>f[1]===i)),ROT=[...Array(W.length-366).keys()].map(i=>i+366).concat(old.slice(50),old.slice(0,50));
+return ROT[mod(turn,ROT.length)]})();
+/* Today's puzzle in the other games, from {puzzles, special}. puzzles is as long as ROT and turns with it, so it repeats no sooner than the daily word.
+   special has the puzzles for a few calendar dates, by slot, which take turns year by year. */
+const todays=({puzzles,special})=>{const s=special[slot];return s?s[mod(now.getFullYear(),s.length)]:puzzles[mod(turn,puzzles.length)]};
 
 /* ---------- scene and photo ---------- */
 /* The scene and photo must not hint at the word: skip any scene whose theme shows up in the word's fact or hints, then pick from the rest by date alone. */
@@ -87,7 +93,7 @@ let sc,curPhoto='';
 const UTM='utm_source=earthword&utm_medium=referral';
 const drawScene=x=>{sc=x;drawSvg(x)};
 /* Draws the scene for a word and returns its photo. Practice words get a fresh scene and photo too, still never one that matches the practice word. */
-const pickPhoto=(idx,practice)=>{const ok=SC.filter(x=>!THEME[x.k].test(wordText(idx))),pool=ok.length?ok:SC,day=DAY.word;
+const pickPhoto=(idx,practice)=>{const ok=SC.filter(x=>!THEME[x.k].test(wordText(idx))),pool=ok.length?ok:SC,day=DAY;
 if(practice){const fresh=pool.filter(x=>x!==sc),p=fresh.length?fresh:pool;drawScene(p[Math.floor(Math.random()*p.length)])}else drawScene(pool[mod(day*7+3,pool.length)]);
 const list=PHOTOS[sc.k];
 let k=practice?Math.floor(Math.random()*list.length):mod(day*5+Math.floor(day/list.length),list.length);if(practice&&list.length>1&&list[k][0]===curPhoto)k=mod(k+1,list.length);

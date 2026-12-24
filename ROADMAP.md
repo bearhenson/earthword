@@ -12,7 +12,8 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Scott reviewed the launcher and kept the names for now.
 - [x] Give all three games the same daily background.
 - [ ] Try all four pages on iPhone 13 mini and iPad mini 6, including the home-screen app and VoiceOver.
-- [ ] Add more puzzles: the crossword has 10 and Seed Letters has 7 before they repeat.
+- [x] Two years of puzzles for both new games: 731 each, numbered like Daily Word, scrambled, with special ones on a few dates. Scott asked for the release on 23 December 2026.
+- [ ] Play the new puzzles for a while and swap any clue or fact that feels too hard or wrong.
 - [x] Scott approved the release to main.
 
 ## Accessibility verification

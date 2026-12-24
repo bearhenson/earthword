@@ -9,6 +9,7 @@ Short notes on the big choices in Earthword: what we decided, why, and what it c
 | 0003 | `0003-two-year-word-schedule.md`: a two-year word cycle | Accepted |
 | 0004 | `0004-local-https.md`: trusted HTTPS for local device testing | Accepted for local testing |
 | 0005 | `0005-launcher-and-shared-pages.md`: a launcher and separate game pages with shared files | Accepted |
+| 0006 | `0006-one-schedule-for-all-games.md`: one number and one two-year schedule for all games | Accepted |
 
 ## Writing a new one
 

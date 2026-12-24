@@ -188,7 +188,7 @@ const WORDSET=new Set([...WORDS.match(/...../g),...W.map(e=>e[0])]);
 
 
 /* ---------- state ---------- */
-const KEY='earthword-v1',day=DAY.word;
+const KEY='earthword-v1',day=DAY;
 const num=day+1;
 /* The puzzle number counts up from 1 January 2026 and never repeats; the date beside it makes shared results easy to place. */
 const dateLabel=now.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),numLabel=`No. ${num} · ${dateLabel}`;
