@@ -1,0 +1,140 @@
+/* Shared by the launcher (index.html) and all three games: colours, header, buttons, pop-ups, Settings. Each game's own page styles its board. */
+:root{color-scheme:light dark;--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.72));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
+/* Colour-blind tiles: orange for the right spot, blue for another spot. */
+:root[data-cb]{--ok:#ad4d0f;--near:#236ba5;--nearInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
+/* Home-screen app: pin the page to the screen so iOS can never scroll it up under the clock. */
+/* iOS home-screen app: it starts one status bar short (a blank band at the bottom) unless the root is 100vh, which makes iOS grow it to the full screen.
+   See github.com/LivingSparks10/ios-pwa-status-bar-gap */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
+body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;z-index:0}
+#scene svg{width:100%;height:100%;display:block}
+
+/* ---------- header: Home on the left, then the same three buttons on the right of every page ---------- */
+header,main{position:relative;z-index:1}
+header{display:flex;flex:none;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
+.chip{background:var(--panel);border-radius:22px;min-height:44px;padding:4px 16px;display:flex;flex-direction:column;justify-content:center;margin-right:auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+h1{font:700 21px/1.05 Fredoka,Nunito,sans-serif;margin:0}
+#sub{font-size:13px;color:var(--soft);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{flex:none;min-width:44px;height:44px;border-radius:999px;border:0;padding:0 11px;background:var(--panel);color:var(--ink);font:600 16px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.icon:hover{background:var(--solid)}
+.icon svg{width:22px;height:22px;flex:none}
+/* Names show beside the icons when there is room; screen readers and tooltips always have them. */
+.lb{display:none}
+@media (min-width:900px){.lb{display:inline}.icon{padding:0 16px 0 12px}}
+@media (max-width:430px){header{gap:5px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.chip{padding:4px 11px}h1{font-size:18px;letter-spacing:-.2px}}
+@media (max-width:374px){header{gap:4px}.chip{padding:4px 8px}h1{font-size:15px}#sub{font-size:12px}}
+@media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}}
+
+main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;min-height:0;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+/* The card is see-through glass so the scenery shows behind the game; a light blur keeps letters, hints and keys easy to read. */
+.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.28);flex:none}
+.tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
+.tile.ok,.tile.near,.tile.no{border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.tile.ok{background:var(--ok)}.tile.near{background:var(--near);color:var(--nearInk)}.tile.no{background:var(--no)}
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--solid)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#toast{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1}
+
+/* ---------- pop-ups ---------- */
+.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.over.on{display:grid}
+.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.sheet h2{font:700 30px/1.05 Fredoka,sans-serif;margin:0 0 6px}
+.sheet{text-align:left}
+.sheet p{margin:0 0 12px}
+.x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.sheet h2{padding-right:44px}
+#helpOver .sheet{padding:20px;display:flex;flex-direction:column;overflow:hidden;height:min(700px,calc(100dvh - 32px))}
+.help-top{display:flex;align-items:center;gap:12px;flex:none}
+.help-top h2{flex:1;padding:0;margin:0;font-size:26px}
+.help-top .x{position:static;flex:none;margin:0}
+#helpTabs{display:flex;gap:4px;background:var(--key);border-radius:16px;padding:4px;margin:16px 0 12px;flex:none}
+#helpTabs button{flex:1;min-height:44px;border:0;border-radius:12px;padding:6px 4px;background:transparent;color:var(--ink);font:600 16px/1.2 Fredoka,sans-serif;cursor:pointer}
+#helpTabs [aria-selected=true]{background:var(--brand);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.help-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px 4px 8px}
+.help-body [role=tabpanel][hidden]{display:none}
+.help-body [role=tabpanel]:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#helpOver .logo{width:min(100%,270px);margin:0 auto 12px}
+.help-lead{font:600 24px/1.2 Fredoka,sans-serif;color:var(--brandInk)}
+.tagline-copy{font-family:Fredoka,sans-serif;font-weight:500;font-style:oblique 12deg;color:light-dark(#000,#fff)}
+.logo .tagline{fill:light-dark(#000,#fff)}
+.help-cards{display:grid;gap:14px}
+.help-card{background:var(--key);border-radius:20px;padding:18px;line-height:1.5}
+.help-card h3{font:600 21px/1.25 Fredoka,sans-serif;margin:0 0 10px}
+.help-card a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.help-link,#helpPhoto a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;font-weight:800}
+.help-link{margin-right:12px}
+:root[data-big] #helpTabs button{font-size:19px}
+@media (min-width:800px) and (orientation:landscape){.help-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:430px){#helpOver{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}#helpOver .sheet{padding:12px}.help-card{padding:14px}}
+@media (max-height:360px){#helpOver .sheet{padding:12px}.help-top{position:absolute;right:12px;top:12px}.help-top h2{display:none}#helpTabs{margin:0 54px 8px 0}}
+@media (min-width:700px){.sheet{width:min(100%,640px)}}
+/* Wide screens use their width for dialog content instead of a phone-shaped column. */
+@media (min-width:800px) and (orientation:landscape){.sheet{width:min(100%,760px)}.opts,.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logo{display:block;width:min(calc(100% - 110px),300px);height:auto;margin:4px auto 10px}
+.fact{background:light-dark(#e8f3e4,#1c2c24);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
+.fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin-bottom:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 150px;min-height:48px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--brand);color:#fff;display:grid;place-items:center;text-decoration:none;text-align:center;padding:6px 10px}
+.btn.alt{background:var(--key);color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+.perks{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px;font-size:15px;line-height:1.35}
+.perks li{display:flex;gap:16px;align-items:flex-start;text-align:left}
+.perks li>span:first-child{flex:none;width:26px;text-align:center;font-size:20px;line-height:1.1}
+
+/* ---------- Settings and calm sounds ---------- */
+.opts{display:grid;gap:10px;margin:14px 0 18px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.opt b{display:block;font:600 17px Fredoka,sans-serif}
+.opt small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.opt .sw{flex:none;margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--no);position:relative;transition:background .2s}
+.opt .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.opt[aria-checked=true]{border-color:var(--brand)}
+.opt[aria-checked=true] .sw{background:var(--brand)}
+.opt[aria-checked=true] .sw::after{transform:translateX(20px)}
+.cbdemo{display:flex;gap:4px;flex:none}
+.cbdemo .tile{width:26px;height:26px;font-size:14px;border-width:0}
+@media (max-width:400px){.opt>span:first-child{display:none}}
+.opt .val{flex:none;margin-left:auto;font:600 16px Fredoka,sans-serif;color:var(--ink)}
+.sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
+.snd{min-height:48px;border:2px solid transparent;border-radius:14px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;text-align:left;padding:8px 12px}
+.snd[aria-pressed=true]{border-color:var(--brand);background:light-dark(#dff0da,#1f3a2a)}
+.vol{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
+.vol input{flex:1;accent-color:var(--brand)}
+.vol.off{opacity:.4}
+#soundNote{color:light-dark(#a73520,#ffad96);font-weight:700}
+#soundNote[hidden]{display:none}
+
+/* ---------- moving things ---------- */
+#leaves{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.leaf{position:absolute;top:-40px;width:18px;height:18px;border-radius:0 100%;animation:fall linear forwards}
+.aur{animation:glow 7s ease-in-out infinite alternate}
+.aur:nth-of-type(2n){animation-duration:11s}
+@keyframes pop{50%{transform:scale(1.1)}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes hop{40%{transform:translateY(-14px)}70%{transform:translateY(3px)}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(620deg)}}
+@keyframes glow{from{opacity:.35}to{opacity:.85}}
+.shake{animation:shake .4s}.hop{animation:hop .45s ease both}
+
+/* Bigger text: everything you read gets larger; boards and keys keep fitting the screen. */
+:root[data-big] body{font-size:19px}
+:root[data-big] .sheet p,:root[data-big] .sheet li,:root[data-big] .perks,:root[data-big] .fact{font-size:19px}:root[data-big] .fact b{font-size:18px}
+:root[data-big] #sub{font-size:15px}
+:root[data-big] .small,:root[data-big] .opt small{font-size:16px}
+:root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b,:root[data-big] #toast{font-size:19px}
+@media (min-width:431px){:root[data-big] #sub{font-size:16px}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.card{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.opt-h{font:600 18px Fredoka,sans-serif;color:var(--brandInk);margin:0}
+.opt-h+.opts{margin-top:8px}
+.sheet ul:not(.perks){padding-left:20px;margin:0 0 6px}.sheet li{margin-bottom:12px}.perks li{margin:0}
+#playPanel .acts{margin-bottom:16px}

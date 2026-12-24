@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+const js = fs.readFileSync(require('node:path').join(__dirname, '../shell.js'), 'utf8');
 const panels = [{}, {}, {}], body = {scrollTop: 80};
 const tabs = panels.map((panel, i) => ({
   id: String(i), handlers: {}, tabIndex: i ? -1 : 0,
@@ -11,7 +11,7 @@ const tabs = panels.map((panel, i) => ({
   focus() {focused = this;}
 }));
 let focused;
-const source = html.match(/const helpTabs=[\s\S]*?(?=\$\('#helpBtn'\))/)[0];
+const source = js.match(/const helpTabs=[\s\S]*?(?=const openGuide)/)[0];
 vm.runInNewContext(source, {$: selector => selector === '#helpTabs' ? {querySelectorAll: () => tabs} : selector === '.help-body' ? body : panels[Number(selector.slice(1))]});
 tabs[1].handlers.click();
 assert.deepEqual(tabs.map(t => t.tabIndex), [-1, 0, -1]);

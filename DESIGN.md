@@ -6,6 +6,16 @@ Scott's shared design and usability standard is mastered in Notion: Project Docs
 
 A joyful daily climate and nature word game for kids and families. Preserve the playful tiles, calm nature photography, hopeful learning and optional team quests. Readability, accessibility and comfortable input take priority when space is limited. Brand assets, colours and typography are defined in brand/BRAND.md.
 
+## Launcher and shared controls (local review)
+
+Scott asked for a launcher as the main screen and one common set of buttons in every game. Implemented locally, awaiting his review:
+
+- **Launcher.** The full logo, then three large cards with playful tile and flower art, a one-line description and today's progress. Cards stack on phones and upright tablets and sit side by side on wide or sideways screens. Sideways phones leave out the logo so all three games fit.
+- **Same buttons, same places.** Home at the left edge, then the game's name, then How to play, Settings and Full screen. Targets are 44 px. Names show beside the icons from 900 px wide; narrower screens keep accessible names and tooltips.
+- **One guide and one Settings.** Every game uses the How to Play, Credits and About tabs. Colour-blind tiles, Bigger text and Calm sounds apply everywhere; a game's own switches sit under their own heading.
+- **Moved to make room.** Calm sounds moved from the header into Settings. The stats button is gone because See results appears when a game ends. The tagline moved from the wide game header to the launcher logo.
+- **Always a way on.** Every result offers More games.
+
 ## Local accessibility verification
 
 The high-zoom review on codex/accessibility-verification preserves at least one complete guess row, constrains the scrolling cue to the fitted board width, and lets the whole game region scroll vertically when needed. Side-by-side short landscape play requires at least 600 px of available width; narrower windows stack. Landscape controls keep at least a 96 px scroll window. At heights up to 360 px, Help places Close alongside the tabs and hides the visible title while retaining the dialog's accessible name, reserving actual space for scrollable content.
@@ -26,7 +36,7 @@ The live site follows main. Scott approved the A plus C responsive and design-qu
 
 ## Approved design direction: A plus C, refined after screenshot review
 
-- **Phones first.** Use screen width for the keyboard, preserve 44 px header controls and 48 px portrait key height, and simplify secondary header information.
+- **Phones first.** Use screen width for the keyboard, preserve 44 px header controls and 48 px portrait key height, and simplify secondary header information. The phone header keeps the puzzle number with a short numeric date, and the scene name below it (at 350 px or less, the date takes the scene's line).
 - **Readable guesses.** Keep tiles at least 36 px wide where the viewport width allows. When the screen is too short, scroll the guesses instead of shrinking the letters; typing keeps the active row visible. Review how discoverable this scrolling feels on real devices.
 - **Landscape phones.** Keep the existing board-left, controls-right arrangement. Compact hints and allow the controls column to scroll when necessary.
 - **Scenery on larger screens.** Keep scenery visible around the game, while adapting the centered panel to available width and orientation. Scott's screenshot review approved a wider board-left, controls-right arrangement in landscape windows at least 700 px wide. Compact the tablet and desktop header. Center the game panel and photo credit together vertically within the usable area below the header; when space is tight, preserve reachable content with safe top alignment. Portrait remains stacked.

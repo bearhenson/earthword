@@ -1,6 +1,6 @@
 # Earthword: notes for Claude
 
-A daily five-letter climate and nature word game for kids and families. The game is in one self-contained `index.html` (plain HTML, CSS and JavaScript, no frameworks or build step), with its logo and icon files beside it, published on GitHub Pages from `main`. The daily words, facts, hints and Wikipedia links are in `words.js`, scrambled so the page source doesn't spoil the puzzle: never put answers back in `index.html` or commit a readable copy. Edit them with `tools/words.py` (open, edit `words.json`, save). The README describes every feature; keep it current when a feature changes.
+Daily climate and nature word games for kids and families. `index.html` is the launcher; the games are `word.html`, `crossword.html` and `seeds.html`, and everything they share is in `shell.css` and `shell.js` (plain HTML, CSS and JavaScript, no frameworks or build step), with the logo and icon files beside them, published on GitHub Pages from `main`. The daily words, facts, hints and Wikipedia links are in `words.js`, scrambled so the page source doesn't spoil the puzzle: never put answers in a page or commit a readable copy. Edit them with `tools/words.py` (open, edit `words.json`, save). The README describes every feature; keep it current when a feature changes.
 
 ## Docs live in Notion
 

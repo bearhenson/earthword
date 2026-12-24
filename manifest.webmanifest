@@ -1,7 +1,7 @@
 {
   "name": "Earthword",
   "short_name": "Earthword",
-  "description": "A little word. A bigger world. A daily climate and nature word game for you and your friends.",
+  "description": "A little word. A bigger world. Daily climate and nature word games for you and your friends.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+const html = fs.readFileSync(require('node:path').join(__dirname, '../word.html'), 'utf8');
 const source = html.match(/const fit=\(\)=>\{[\s\S]*?\naddEventListener/)[0].replace(/\naddEventListener$/, '') + ';fit';
 
 function layout({width = 351, height = 430, other = 250, row = 0, landscape = false} = {}) {

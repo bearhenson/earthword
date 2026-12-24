@@ -4,6 +4,16 @@
 
 As of 20 December 2026. Notion is the master copy of this file.
 
+## Current local review: launcher and three games
+
+Scott asked for a launcher as the opening screen, with common Home, How to play, Settings and Full screen buttons in every game. It is built on claude/project-thread-ncmbp1, on top of the accessibility fixes, and is not live.
+
+- [x] Build the launcher, shared header, guide and Settings, and bring Little Crossword and Seed Letters into them.
+- [ ] Scott reviews the launcher, the names Daily Word and Little Crossword, and each game's difficulty.
+- [ ] Try all four pages on iPhone 13 mini and iPad mini 6, including the home-screen app and VoiceOver.
+- [ ] Fact-check the crossword clues and facts, and add more puzzles: the crossword has 10 and Seed Letters has 7 before they repeat.
+- [ ] Scott approves the release to main.
+
 ## Current local review: accessibility verification
 
 Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; the screenshot identifies portrait guesses collapsing above the scrolling cue. Scott confirmed the refreshed fix restores guess scrolling and keyboard reachability at 200% in portrait. VoiceOver testing is next. VoiceOver and iPad mini 6 acceptance have not been completed. Do not merge these changes until Scott reviews them. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
@@ -50,7 +60,7 @@ The action half follows Scott's Four Levels of Action: 1, me; 2, friends and fam
 - **Invite, don't instruct.** Actions are games, dares and parties to do together, always optional, with no guilt, doom or carbon scores.
 - **Hopeful facts.** Facts celebrate what nature does and what people are doing right.
 - **Kid-safe and private.** No accounts, ads, trackers or data leaving the device.
-- **Simple to run.** One self-contained page on GitHub Pages, no build step, no server costs.
+- **Simple to run.** Plain web pages on GitHub Pages, no build step, no server costs.
 - **Original.** Its own name, look and words, borrowing no other game's branding.
 - **Never spoil.** Hints, facts, photos and shared results never give the answer away.
 

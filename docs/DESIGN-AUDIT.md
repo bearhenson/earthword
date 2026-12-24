@@ -246,3 +246,17 @@ Use the trusted local URL https://Scotts-MacBook-Air-2.local:8443/ and refresh a
 5. Repeat on iPad mini 6, including both orientations. Combine VoiceOver and enlargement only after each works separately. For completion/results, clipboard and sharing, use an available completed round and avoid sending an invitation solely as a test.
 
 References: https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios, https://support.apple.com/guide/iphone/customize-your-safari-settings-iphb3100d149/26/ios/26, https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html and https://www.w3.org/WAI/WCAG22/Understanding/reflow.html. Safari menu labels vary by OS version.
+
+## Phone header date and scene restored: 22 December 2026
+
+Scott asked for the short date and scene name to return to the phone header, and for a leftover local-preview note to be removed from the full screen instructions. Both are implemented on a review branch from main at 3de46d6, not released.
+
+Browser viewport checks at 320, 351, 360, 375 and 390 px wide, with and without Bigger text, in US, UK and German date formats: the date and scene fit without truncation. The header grows about 15 px, so tiles at 375 × 640 with a hint go from 42 to 40 px (40 to 37 px with Bigger text), above the 36 px minimum. Fitting, dialog, Help, fullscreen and palette contrast checks pass. Actual iPhone Safari review is pending.
+
+## Launcher and shared controls: 23 December 2026
+
+Local work on claude/project-thread-ncmbp1, not released. Browser viewport checks covered the launcher and all three games at 320 × 568, 360 × 640, 375 × 548, 375 × 629, 390 × 844, 744 × 1026, 1133 × 650, 1280 × 700 and 812 × 320, with and without Bigger text: no sideways scrolling, and header buttons stay at least 44 px. With standard text the launcher fits without scrolling at every size. Daily Word tiles stay at 36 px or more. Seed Letters scrolls on the shortest screens. At 320 px wide, Little Crossword's name wraps onto two lines, and with Bigger text Daily Word's date line is cut short.
+
+Light and dark appearance, colour-blind tiles, first-visit guides, dialog Tab wrapping, Escape, calm sound start, crossword completion, Home and progress labels were exercised in the browser. A saved game in the current live format kept its guess, streak, ripples and Hints setting. The fitting, dialog, Help, fullscreen and launcher checks pass, and solid text pairs, including text on grey buttons, were at least 4.5:1 apart from green on grey, which was then changed to the main text colour.
+
+Not checked: real iPhone, iPad and Safari, VoiceOver, and real full screen entry. `tools/test-contrast.py` and `tools/test-serve.py` were updated but not run, because this Mac's Python is waiting for the Xcode license; the contrast pairs were checked with an equivalent script.

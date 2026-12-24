@@ -13,7 +13,8 @@ def preview_directory(root, public_certificate):
     with TemporaryDirectory(prefix='earthword-https-') as temporary:
         directory = Path(temporary)
         files = [root / name for name in (
-            'index.html', 'words.js', 'zen-sound.js', 'manifest.webmanifest',
+            'index.html', 'word.html', 'crossword.html', 'seeds.html', 'shell.css', 'shell.js',
+            'words.js', 'crosswords.js', 'seedwords.js', 'zen-sound.js', 'manifest.webmanifest',
             'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'og.png')]
         files += list((root / 'brand').glob('*.png')) + list((root / 'brand').glob('*.svg'))
         for source in files:
