@@ -40,6 +40,9 @@
 .clue .step{flex:none;width:44px;font:700 26px Fredoka,sans-serif}
 #clue{flex:1;text-align:left;font-size:17px;line-height:1.25;padding:6px 2px}
 #clue b{display:block;font:600 14px Fredoka,sans-serif;color:var(--brandInk)}
+.clue #allClues{align-self:center;flex:none;width:64px;min-height:44px;margin-right:4px;padding:4px 6px;border-radius:11px;background:var(--key);font:600 15px/1.05 Fredoka,sans-serif}
+.clue #allClues:focus-visible{outline-offset:-4px}
+:root[data-big] .clue #allClues{font-size:17px}
 #keys{display:flex;flex-direction:column;gap:7px;user-select:none;-webkit-user-select:none}
 .kr{display:flex;gap:5px;justify-content:center}
 .kr.mid{padding:0 5%}
@@ -48,10 +51,12 @@
 .k.wide{max-width:86px;flex:1.5 1 0;font-size:16px;background:var(--kbFn)}
 .k svg{width:27px;height:20px;pointer-events:none}
 #lists{display:none}
-#lists h2{font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px 8px}
-#lists button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;line-height:1.25;padding:5px 8px;cursor:pointer}
-#lists button[aria-current=true]{background:var(--lit)}
-#lists .done{color:var(--soft)}
+.clue-list h3{font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px 8px}
+.clue-list button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;line-height:1.25;padding:5px 8px;cursor:pointer}
+.clue-list button[aria-current=true]{background:var(--lit)}
+.clue-list .done{color:var(--soft)}
+#cluesOver .clue-list{display:grid;gap:12px;margin-top:14px}
+@media (min-width:600px) and (orientation:landscape){#cluesOver .sheet{width:min(100%,640px)}#cluesOver .clue-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #over{flex:none}
 @keyframes bloom{50%{transform:scale(1.35) rotate(12deg)}}
 /* Tablets upright: room for every clue under the keys. */
@@ -63,7 +68,7 @@
 @media (max-height:600px) and (orientation:portrait){#grid{--t:clamp(40px,calc((100dvh - 398px)/5),44px)}.card{padding:8px;gap:6px}.side{gap:6px}.clue button{min-height:52px}}
 @media (max-height:400px){.clue button{min-height:48px}.side{gap:6px}#keys{gap:5px}main{padding-top:2px}}
 :root[data-big] #clue{font-size:20px}:root[data-big] #clue b{font-size:16px}
-:root[data-big] #lists button{font-size:19px}:root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px;letter-spacing:-.3px}
+:root[data-big] .clue-list button{font-size:19px}:root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px;letter-spacing:-.3px}
 </style>
 </head>
 <body data-title="Little Crossword">
@@ -73,10 +78,10 @@
   <div class="card">
     <div id="grid" role="group" aria-label="Crossword, 5 by 5. Use the arrow keys to move."></div>
     <div class="side">
-      <div class="clue"><button class="step" id="prev" aria-label="Previous clue">‹</button><button id="clue"></button><button class="step" id="next" aria-label="Next clue">›</button></div>
+      <div class="clue"><button class="step" id="prev" aria-label="Previous clue">‹</button><button id="clue"></button><button class="step" id="next" aria-label="Next clue">›</button><button id="allClues" aria-haspopup="dialog" aria-controls="cluesOver">All clues</button></div>
       <div id="keys" role="group" aria-label="Keyboard"></div>
       <button class="btn" id="over" hidden>See your result</button>
-      <div id="lists"><section><h2>Across</h2><div></div></section><section><h2>Down</h2><div></div></section></div>
+      <div class="clue-list" id="lists"></div>
     </div>
   </div>
   <p id="credit" hidden></p>
@@ -86,11 +91,18 @@
   <div class="acts"><button class="btn" data-close>Let's play</button></div>
   <ul>
     <li><b>Watch words bloom.</b> When a word is right, its tiles hop and change colour.</li>
-    <li><b>Across or down?</b> Tap a tile again, or tap the clue, to switch direction.</li>
+    <li><b>Pick a clue.</b> All clues shows both Across and Down. Tap a tile again, or tap the clue, to switch direction.</li>
     <li><b>Stuck?</b> Hint fills in one letter. Use as many as you like.</li>
     <li><b>On a keyboard,</b> type letters, move with the arrow keys, press Space to switch direction and Enter for the next clue.</li>
   </ul>
 </template>
+<div class="over" id="cluesOver" role="dialog" aria-modal="true" aria-labelledby="cluesH">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="cluesH">All clues</h2>
+    <div class="clue-list" id="dialogClues"></div>
+  </div>
+</div>
 <div class="over" id="endOver" role="dialog" aria-modal="true" aria-labelledby="endH">
   <div class="sheet">
   <button class="x" data-close aria-label="Close">×</button>
@@ -135,7 +147,8 @@ const start=n=>{
  dir=0;at=words[0].c[0];
  $('#sub').textContent=practice?'Bonus puzzle':`No. ${day+1} · ${shortDate}`;
  $('#grid').innerHTML=[...sol].map((c,i)=>c==='#'?'<span class="leafy" aria-hidden="true"></span>':`<button class="tile" data-i="${i}"></button>`).join('');
- document.querySelectorAll('#lists section div').forEach((el,d)=>el.innerHTML=words.map((w,n)=>w.d===d?`<button data-w="${n}"></button>`:'').join(''));
+ const entries=NAME.map((name,d)=>`<section><h3>${name}</h3>${words.map((w,n)=>w.d===d?`<button data-w="${n}"></button>`:'').join('')}</section>`).join('');
+ $('#lists').innerHTML=$('#dialogClues').innerHTML=entries;
  paint();
 };
 
@@ -194,7 +207,18 @@ const DEL='<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-wid
 $('#keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'].map((r,i)=>`<div class="kr${i===1?' mid':''}">${[...r].map(c=>c==='+'?'<button class="k wide" data-k="Hint">Hint</button>':c==='-'?`<button class="k wide" data-k="Backspace" aria-label="Delete">${DEL}</button>`:`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
 $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);if(e.detail)b.blur()}});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||won())return;const i=+b.dataset.i;if(i===at)flip();else{go(i);sayClue()}});
-$('#lists').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&!won()){goWord(words[b.dataset.w]);if(e.detail)b.blur()}});
+const chooseClue=e=>{
+ const button=e.target.closest('[data-w]');
+ if(!button||won())return;
+ const fromDialog=e.currentTarget.id==='dialogClues';
+ if(fromDialog)closeAll();
+ goWord(words[button.dataset.w]);
+ if(fromDialog)tile(at).focus();
+ else if(e.detail)button.blur();
+};
+$('#lists').addEventListener('click',chooseClue);
+$('#dialogClues').addEventListener('click',chooseClue);
+$('#allClues').addEventListener('click',()=>{$('#cluesOver .sheet').scrollTop=0;open('#cluesOver')});
 $('#prev').addEventListener('click',()=>stepWord(-1));$('#next').addEventListener('click',()=>stepWord(1));$('#clue').addEventListener('click',flip);
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||$('.over.on')||won())return;

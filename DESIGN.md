@@ -17,6 +17,14 @@ Scott asked for a launcher as the main screen and one common set of buttons in e
 - **One background.** All three games show the same daily scene and photo, with its credit. The launcher keeps the drawn forest.
 - **Always a way on.** Every result offers More games.
 
+## Local prototype: Seed Letters and Little Crossword
+
+On short landscape screens, keep the entire Seed Letters flower, word entry and Enter in the play area. Scroll the Earth word hint and found words separately. In iPad portrait, bring the controls closer to the flower by capping its size at 360 CSS px.
+
+Add an **All clues** control beside the current crossword clue. The sheet groups clues into Across and Down, marks the current clue and jumps to the first available square when a player chooses a clue. Keep the inline clue list on larger layouts. Review rotation after using a Seed Letters hint and check that choosing a clue returns keyboard focus to its square.
+
+Browser review on codex/clue-navigation-landscape covered phone, short landscape, tablet and desktop layouts, including clue selection focus and Seed Letters hint rotation. The short-landscape secondary panels use separate grid rows to prevent overlap. Device, VoiceOver and final acceptance remain pending; see docs/DESIGN-AUDIT.md.
+
 ## Local accessibility verification
 
 The high-zoom review on codex/accessibility-verification preserves at least one complete guess row, constrains the scrolling cue to the fitted board width, and lets the whole game region scroll vertically when needed. Side-by-side short landscape play requires at least 600 px of available width; narrower windows stack. Landscape controls keep at least a 96 px scroll window. At heights up to 360 px, Help places Close alongside the tabs and hides the visible title while retaining the dialog's accessible name, reserving actual space for scrollable content.
