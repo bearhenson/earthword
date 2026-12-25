@@ -147,7 +147,7 @@ screenButtons.forEach(b=>b.addEventListener('click',async()=>{
  if(!screenDocument.fullscreenElement&&(!screenDocument.fullscreenEnabled||!screenDocument.documentElement.requestFullscreen)){open('#screenOver');return}
  try{if(screenDocument.fullscreenElement)await screenDocument.exitFullscreen();else await screenDocument.documentElement.requestFullscreen();closeAll();refit()}catch(e){open('#screenOver')}updateScreen()
 }));
-document.addEventListener('fullscreenchange',()=>{updateScreen();refit();document.querySelector('#gameFrame')?.contentDocument.dispatchEvent(new Event('fullscreenchange'))});
+document.addEventListener('fullscreenchange',()=>{updateScreen();refit();document.querySelector('#gameFrame')?.contentDocument?.dispatchEvent(new Event('fullscreenchange'))});
 matchMedia('(display-mode:standalone)').addEventListener('change',updateScreen);updateScreen();
 
 /* Keep the fullscreen owner alive: a top-level page navigation would exit fullscreen. */

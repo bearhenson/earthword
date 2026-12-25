@@ -38,7 +38,7 @@ for (const options of [{fullscreen: false}, {modified: true}, {target: '_blank'}
 }
 console.log('Fullscreen navigation checks passed');
 
-function screen({enabled = true, reject = false, standalone = false, framed = false} = {}) {
+function screen({enabled = true, reject = false, standalone = false, framed = false, loading = false} = {}) {
   const calls = {enter: 0, exit: 0, close: 0, fit: 0, guide: []};
   const buttons = Array.from({length: 2}, () => ({
     label: '', heading: {textContent: ''},
@@ -51,7 +51,7 @@ function screen({enabled = true, reject = false, standalone = false, framed = fa
     fullscreenEnabled: enabled, fullscreenElement: null,
     querySelectorAll: () => buttons,
     addEventListener(type, handler) {this[type] = handler;},
-    querySelector: () => null,
+    querySelector: () => loading ? {contentDocument: null} : null,
     documentElement: {async requestFullscreen() {
       calls.enter++;
       if (reject) throw Error('Unavailable');
@@ -69,6 +69,7 @@ function screen({enabled = true, reject = false, standalone = false, framed = fa
 
 (async () => {
   const supported = screen();
+  assert.doesNotThrow(() => screen({loading: true}).document.fullscreenchange(), 'Escape is safe while the destination frame is loading');
   await supported.buttons[0].click();
   assert.equal(supported.calls.enter, 1);
   assert.equal(supported.buttons[1].label, 'Exit full screen');
