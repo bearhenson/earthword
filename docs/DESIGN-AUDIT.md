@@ -276,3 +276,11 @@ The schedule check passes for 24 December 2026 to 31 December 2036: the numbers 
 Browser viewport checks used simulated dates: both games at 375 × 629, including the longest Earth word and longest crossword clue with Bigger text, the crossword at 744 × 1050 and Seed Letters and the launcher at 1440 × 780. Nothing scrolled sideways and there were no console errors. With Bigger text and the longest clues, the crossword scrolls inside the page. Finishing a crossword, finding an Earth word, bonus rounds and the launcher's progress labels were exercised.
 
 Not checked: real iPhone, iPad and Safari, VoiceOver, and the new Seed Letters clues and facts and the three and four letter crossword clues against published sources. Difficulty has not been tried with players.
+
+## Fact check of the new clues: 24 December 2026
+
+This closes the open fact check above. All 742 Seed Letters clue and fact pairs and all 3,865 Little Crossword clues were read in full. About 45 that looked doubtful or rested on a precise number, record or recent figure were looked up in published sources such as NOAA, USGS, the National Park Service, bird and wildlife organisations, research papers and Wikipedia. The rest were judged by Claude's own knowledge and not looked up one by one.
+
+35 were changed: 20 in Seed Letters and 15 in Little Crossword. They were wrong, out of date, stated more firmly than the evidence allows, or gave a misleading sound or size as a hint. No answers, grids or dates changed. The facts Little Crossword borrows from Daily Word were not part of this check.
+
+The crossword, Seed Letters, schedule, launcher and fitting checks pass. Scott approved the release to main on 24 December 2026.
