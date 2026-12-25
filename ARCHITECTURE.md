@@ -76,7 +76,9 @@ node tools/test-dialog.cjs checks dialog focus boundaries, and tools/test-fit.cj
 
 ## Fullscreen and Home Screen guidance
 
-The Full screen buttons in the wide header and Settings use document.fullscreenEnabled, requestFullscreen() and exitFullscreen(). Unsupported or rejected requests open an existing-style accessible dialog with Safari Home Screen instructions and the Mac browser shortcut. fullscreenchange updates labels and layout. Standalone apps hide the controls. node tools/test-screen.cjs checks entry, exit, unavailable/rejected requests and standalone behavior using the actual handler code. No dependency or build step was added.
+The Full screen buttons in the wide header and Settings use fullscreenEnabled, requestFullscreen() and exitFullscreen() on the persistent outer document when a game is hosted, otherwise on the current document. Unsupported or rejected requests open an existing-style accessible dialog with Safari Home Screen instructions and the Mac browser shortcut. fullscreenchange updates labels and layout. Standalone apps hide the controls. node tools/test-screen.cjs checks entry, exit, unavailable/rejected requests and standalone behavior using the actual handler code. No dependency or build step was added.
+
+An ordinary same-tab link between the four Earthword pages is intercepted only while top-level page fullscreen is active. The destination opens in one full-viewport same-origin iframe; subsequent links navigate within that frame. The host updates its URL and title on frame load, focuses the visible page and hides and inerts its original body children. The hidden host's calm sounds pause. Fullscreen changes are forwarded to the visible document so its controls stay accurate without retaining listeners from unloaded child pages. Direct/windowed navigation and modified/external links keep their normal browser behavior. Decision 0007 records the memory tradeoff. tools/test-screen.cjs checks navigation eligibility, focus, URL updates and outer-document controls.
 
 ## What it keeps on the device
 

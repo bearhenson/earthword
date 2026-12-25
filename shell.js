@@ -139,15 +139,29 @@ $('#helpBtn').addEventListener('click',openGuide);
 $('#setBtn').addEventListener('click',()=>open('#setOver'));
 
 /* ---------- screen space ---------- */
+const screenDocument=window.frameElement?.id==='gameFrame'?parent.document:document;
 const screenButtons=[...document.querySelectorAll('[data-screen]')];
-const updateScreen=()=>{const active=!!document.fullscreenElement,standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const updateScreen=()=>{const active=!!screenDocument.fullscreenElement,standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
  screenButtons.forEach(b=>{b.hidden=!!standalone&&!active;const label=active?'Exit full screen':'Full screen';b.setAttribute('aria-label',label);b.title=label;b.querySelector('.lb').textContent=label})};
 screenButtons.forEach(b=>b.addEventListener('click',async()=>{
- if(!document.fullscreenElement&&(!document.fullscreenEnabled||!document.documentElement.requestFullscreen)){open('#screenOver');return}
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();closeAll();refit()}catch(e){open('#screenOver')}updateScreen()
+ if(!screenDocument.fullscreenElement&&(!screenDocument.fullscreenEnabled||!screenDocument.documentElement.requestFullscreen)){open('#screenOver');return}
+ try{if(screenDocument.fullscreenElement)await screenDocument.exitFullscreen();else await screenDocument.documentElement.requestFullscreen();closeAll();refit()}catch(e){open('#screenOver')}updateScreen()
 }));
-document.addEventListener('fullscreenchange',()=>{updateScreen();refit()});
+document.addEventListener('fullscreenchange',()=>{updateScreen();refit();document.querySelector('#gameFrame')?.contentDocument.dispatchEvent(new Event('fullscreenchange'))});
 matchMedia('(display-mode:standalone)').addEventListener('change',updateScreen);updateScreen();
+
+/* Keep the fullscreen owner alive: a top-level page navigation would exit fullscreen. */
+if(window===window.top)document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href]');
+ if(!document.fullscreenElement||!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target||link.hasAttribute('download'))return;
+ const url=new URL(link.href);
+ if(url.origin!==location.origin||!['index.html','word.html','crossword.html','seeds.html'].some(page=>url.pathname===new URL(page,location.href).pathname))return;
+ e.preventDefault();closeAll();
+ const frame=document.createElement('iframe');frame.id='gameFrame';frame.title='Earthword';frame.allow='fullscreen';frame.src=url.href;
+ frame.addEventListener('load',()=>{document.title=frame.contentDocument.title;history.replaceState(null,'',frame.contentWindow.location.href);frame.contentWindow.focus()});
+ for(const child of document.body.children){child.hidden=true;child.inert=true}
+ document.body.append(frame);updateSound();
+});
 
 /* ---------- settings: colour-blind tiles and bigger text, remembered on this device ---------- */
 const root=document.documentElement,cb=()=>'cb' in root.dataset;
@@ -161,7 +175,7 @@ showOpts();
 const SOUNDS=['ocean','rain','birds','tones','lofi'];
 let sound=SOUNDS.includes(sget('earthword-sound'))?sget('earthword-sound'):'off',volume=Number(sget('earthword-volume')??.8);if(!(volume>=0&&volume<=1))volume=.8;
 let audio=null,audioReady=null,audioStop=null;
-const soundWanted=()=>sound!=='off'&&document.visibilityState==='visible';
+const soundWanted=()=>sound!=='off'&&document.visibilityState==='visible'&&!document.querySelector('#gameFrame');
 const ensureAudio=()=>audioReady??=(async()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!('audioWorklet' in AC.prototype))return null;
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  const ctx=new AC();ctx.resume().catch(()=>{});await ctx.audioWorklet.addModule('zen-sound.js');

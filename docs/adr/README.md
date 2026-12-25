@@ -11,6 +11,8 @@ Short notes on the big choices in Earthword: what we decided, why, and what it c
 | 0005 | `0005-launcher-and-shared-pages.md`: a launcher and separate game pages with shared files | Accepted |
 | 0006 | `0006-one-schedule-for-all-games.md`: one number and one two-year schedule for all games | Accepted |
 
+Decision 0007: [Preserve fullscreen across game navigation](0007-preserve-fullscreen-navigation.md) — Accepted, 25 December 2026.
+
 ## Writing a new one
 
 Name it `docs/adr/NNNN-short-title.md` with the next number, create its Project Docs page in Notion first, and add a row above. Each record has:

@@ -52,7 +52,7 @@ The live site follows main. Scott approved the A plus C responsive and design-qu
 - **Reachable dialog actions.** Close stays visible while content scrolls. Copy result and Practice word stay near the top. Landscape dialogs at least 800 px wide use a broader layout; results put facts and statistics alongside the quest. Phones and portrait keep one column.
 - **Accessible choices.** Preserve Bigger text, colour-blind tiles, keyboard play, focus management, motion preferences and device safe areas.
 
-Offer a Full screen button in the wide header and phone Settings. Use native page fullscreen only when supported; otherwise explain Safari Share > Add to Home Screen, with Open as Web App if shown. Hide the control inside a standalone Home Screen app. This capability still needs Safari device testing.
+Offer a Full screen button in the wide header and phone Settings. Use native page fullscreen only when supported; otherwise explain Safari Share > Add to Home Screen, with Open as Web App if shown. Hide the control inside a standalone Home Screen app. Home, More games and game selection must preserve the player's fullscreen or windowed mode. Fullscreen navigation keeps one outer document alive and presents the destination in a same-origin frame. The old controls are hidden and inert, focus moves into the visible page, and Exit full screen and Escape stay available. Mac Ecosia verification passed; Scott authorized the fix and live-site update on 25 December 2026. Deployment is pending. Safari device and VoiceOver verification remain open.
 
 The implemented sizes are review checkpoints, not proof of physical-device usability. Refine them through Scott's feedback.
 

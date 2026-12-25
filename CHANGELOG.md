@@ -2,6 +2,10 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+- Fixed Home leaving fullscreen in Mac Ecosia. Home, More games and game selection now preserve the current fullscreen or windowed mode.
+
 ## 2026-12-25
 
 - Added **All clues** to Little Crossword so players can browse Across and Down and jump to an entry.

@@ -16,3 +16,5 @@ Earthword is growing from one daily game to three. Scott asked for a launcher as
 - A change to a button, setting or pop-up reaches every game at once, so a mistake there does too.
 - New games need only their own page and a launcher card.
 - Browsers leave full screen, and pause calm sounds until the next tap, when moving between pages.
+
+The fullscreen-navigation limitation above is superseded by decision 0007 on 25 December 2026; the separate pages and shared-file structure remain in place.
