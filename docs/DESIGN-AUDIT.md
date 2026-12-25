@@ -283,4 +283,4 @@ This closes the open fact check above. All 742 Seed Letters clue and fact pairs 
 
 35 were changed: 20 in Seed Letters and 15 in Little Crossword. They were wrong, out of date, stated more firmly than the evidence allows, or gave a misleading sound or size as a hint. No answers, grids or dates changed. The facts Little Crossword borrows from Daily Word were not part of this check.
 
-The crossword, Seed Letters, schedule, launcher and fitting checks pass. These changes are on a review branch and are not live until Scott approves the release.
+The crossword, Seed Letters, schedule, launcher and fitting checks pass. Scott approved the release to main on 24 December 2026.
