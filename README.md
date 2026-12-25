@@ -26,6 +26,8 @@ Each game's card shows whether you have started or finished it today. Every game
 
 ## Local design-quality review
 
+The current prototype adds **All clues** to Little Crossword. Choose an Across or Down clue to jump to its entry. In short landscape windows, Seed Letters keeps the flower, word entry and Enter together while the hint and word list scroll beside them. The prototype is awaiting local review.
+
 The review branch now gives short boards an explicit scrolling cue, puts Let's play near the top of Help, keeps keyboard focus inside dialogs and on keyboard-activated letter keys, and improves text contrast in both themes and colour-blind mode. The playful tiles, nature scenes, facts and optional quests remain central. These changes are included in the approved release; see docs/DESIGN-AUDIT.md for evidence and pending device/accessibility checks.
 
 ## Local accessibility review

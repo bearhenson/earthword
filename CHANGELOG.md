@@ -2,6 +2,11 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+- Added **All clues** to Little Crossword so players can browse Across and Down and jump to an entry.
+- Kept the Seed Letters flower and Enter together in short landscape windows, with a separate scroll area for hints and found words.
+
 ## 2026-12-24
 
 ### Fixed

@@ -40,6 +40,10 @@ A page sets its name in `<body data-title>`, its How to play text in `<template 
 4. **Team quest.** The emoji at the start of the word's first hint picks the quest's world; any quest that would name the answer is skipped. Everyone gets the same quest that day.
 5. **Guesses.** A guess must be in `WORDS` unless Real words only is turned off.
 
+## Seed Letters and crossword prototype
+
+On short landscape viewports, Seed Letters gives its hint and found words a scrollable grid area alongside the flower, entry and actions. Portrait and taller landscape layouts keep the existing grid and scrolling structure. Little Crossword uses one puzzle state and clue selection handler for the inline lists and the All clues sheet. The sheet uses the shared dialog dismissal and focus trap. Selecting a clue closes the sheet and focuses the newly active crossword tile.
+
 ## Responsive layout in local review
 
 Scott approved the A plus C responsive and design-quality iteration through ed6b1b4 for release to main on 20 December 2026 after local review. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.
