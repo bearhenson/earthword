@@ -18,6 +18,10 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Add the Seed Letters landscape layout and Little Crossword All clues sheet; Scott authorized release on 25 December 2026 and PR #11 is merged to main.
 - [ ] Verify the released Seed Letters landscape layout and Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
 
+## Fullscreen navigation fix
+
+Scott reported Home exiting page fullscreen in Mac Ecosia and authorized the fix and live-site update on 25 December 2026. The local implementation preserves fullscreen across Home, More games and game selection. Actual Mac Ecosia checks passed for Home, all three games, browser Back, Exit/reentry, Escape, windowed Home and crossword progress restoration. Deployment is pending. Safari, VoiceOver, audible sound transitions and completed-game More games remain unverified.
+
 ## Accessibility verification
 
 Work is on codex/accessibility-verification, based on main at 3de46d6. Mac Safari high-zoom testing exposed keyboard clipping and short-window Help content blockage; local fixes and fitting regression checks are in place. Scott selected iPhone 13 mini first and reported a problem at 200% Safari zoom; the screenshot identifies portrait guesses collapsing above the scrolling cue. Scott confirmed the refreshed fix restores guess scrolling and keyboard reachability at 200% in portrait. VoiceOver testing is next. VoiceOver and iPad mini 6 acceptance have not been completed. The fixes are included in the 23 December 2026 release Scott approved. See docs/DESIGN-AUDIT.md for the test matrix and device procedure.
