@@ -2,6 +2,12 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+### Fixed
+
+- Fact-checked the new Little Crossword and Seed Letters clues and facts, and corrected or tightened 35 that were wrong, out of date, too sure of themselves or misleading.
+
 ## 2026-12-23
 
 ### Added
