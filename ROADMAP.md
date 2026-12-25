@@ -15,7 +15,8 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Two years of puzzles for both new games: 731 each, numbered like Daily Word, scrambled, with special ones on a few dates. Scott asked for the release on 23 December 2026.
 - [ ] Play the new puzzles for a while and swap any clue or fact that feels too hard or wrong.
 - [x] Scott approved the release to main.
-- [ ] Review the local Seed Letters landscape layout and the Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
+- [x] Add the Seed Letters landscape layout and Little Crossword All clues sheet; Scott authorized release on 25 December 2026 and PR #11 is merged to main.
+- [ ] Verify the released Seed Letters landscape layout and Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
 
 ## Accessibility verification
 
