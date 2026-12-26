@@ -2,10 +2,6 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
-## Unreleased: waiting for Scott's approval
-
-- Pictures for the ten Pacific Northwest neighbours that showed an emoji, so all 14 have one.
-
 ## 2026-12-26
 
 ### Added
@@ -13,7 +9,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 - **Where's home?** on the launcher and in Settings: type a town, ZIP or postal code, or pick a region from the list. The Pacific Northwest comes first. The choice stays on the device.
 - **Meet your neighbour:** with a home region picked, Daily Word ends with a local plant or animal in place of "Did you know?", with a picture, where to look, a Wikipedia link and "We spotted one!".
 - Local team quests every third day for players with a home region.
-- Four of the 14 neighbours have their pictures so far; the others show an emoji.
+- Pictures for all 14 Pacific Northwest neighbours. The first release that day had four, and the other ten followed.
 - Credits for Wikimedia Commons and GeoNames in the ? dialog.
 
 ## 2026-12-25

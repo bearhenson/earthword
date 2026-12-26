@@ -313,4 +313,4 @@ Flow checks passed: typing Leeds (not yet covered), then Seattle, then Make this
 
 PR #13 (https://github.com/bearhenson/earthword/pull/13) merged this into main as 9b17f34 after the Changelog check passed. GitHub Pages build and deployment run 58 succeeded. The live pages, shared files and four pictures returned 200 and matched main byte for byte.
 
-The other ten pictures were added on claude/project-thread-j5516m on 26 December 2026, not yet released. All 14 were viewed for species and suitability. The Steller's jay and red alder use Commons photos taken in Washington instead of the Wikipedia lead pictures. `node tools/test-regions.cjs` now passes with the real files.
+The other ten pictures were added on claude/project-thread-j5516m on 26 December 2026, and Scott approved their release the same day (PR #14). All 14 were viewed for species and suitability. The Steller's jay and red alder use Commons photos taken in Washington instead of the Wikipedia lead pictures. `node tools/test-regions.cjs` now passes with the real files.
