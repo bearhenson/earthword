@@ -26,7 +26,7 @@ neighbours:[
 {id:"stellers-jay",art:"🐦",name:"Steller's jay",
  fact:"This bold blue bird is a brilliant mimic. It can copy the call of a red-tailed hawk!",
  look:"in evergreen trees and around picnic tables. Look for a dark, pointy crest.",
- wiki:"Steller's_jay",photo:["Noel Reynolds","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Steller%27s_Jay_flagstaff_arizona.jpg"]},
+ wiki:"Steller's_jay",photo:["Eric Ellingson","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Steller%27s_Jay_(2).jpg"]},
 {id:"douglas-fir",art:"🌲",name:"Douglas fir",
  fact:"Its cones look as if tiny mice are hiding inside, with their back feet and tails poking out.",
  look:"in most forests and many city parks. Hunt for fallen cones on the ground.",
@@ -70,7 +70,7 @@ neighbours:[
 {id:"red-alder",art:"🌳",name:"Red alder",
  fact:"This tree makes its own plant food. Tiny helpers in its roots take nitrogen from the air and share it.",
  look:"along streams and roadsides. Look for smooth grey bark with pale patches, and long dangling catkins in early spring.",
- wiki:"Alnus_rubra",photo:["Wing-Chi Poon","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Yurok_Loop_Coastal_Trail_at_Redwood_NP.jpg"]}],
+ wiki:"Alnus_rubra",photo:["Walter Siegmund","CC BY 2.5","https://creativecommons.org/licenses/by/2.5","https://commons.wikimedia.org/wiki/File:Alnus_rubra_9819.JPG"]}],
 quests:[
 ["c","Biodiversity","Neighbour lookout! Pick a window or a park bench with your family. Who can spot the first bird, and who can copy its call?"],
 ["c","Protecting forests","Evergreen detectives: on your next walk, find three different kinds of evergreen with your crew. Compare the needles, the cones and the smell!"],

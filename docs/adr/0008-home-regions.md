@@ -8,7 +8,7 @@ A family suggestion: use Earthword to discover the plants and animals where a pl
 
 ## Decision
 
-Everyone keeps the same daily puzzles. A player picks a home region by typing a place or choosing from a list, and only the end of Daily Word changes: a local neighbour in place of the planet fact, and a local quest every third day. A list of towns from GeoNames inside `regions.js` does the lookup on the device. Pictures come from Wikipedia articles, resized and stored in `neighbours/` with their credits. The Pacific Northwest is first.
+Everyone keeps the same daily puzzles. A player picks a home region by typing a place or choosing from a list, and only the end of Daily Word changes: a local neighbour in place of the planet fact, and a local quest every third day. A list of towns from GeoNames inside `regions.js` does the lookup on the device. Pictures come from Wikipedia articles and Wikimedia Commons, resized and stored in `neighbours/` with their credits. The Pacific Northwest is first.
 
 ## Consequences
 

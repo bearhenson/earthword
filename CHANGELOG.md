@@ -2,6 +2,10 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased: waiting for Scott's approval
+
+- Pictures for the ten Pacific Northwest neighbours that showed an emoji, so all 14 have one.
+
 ## 2026-12-26
 
 ### Added
