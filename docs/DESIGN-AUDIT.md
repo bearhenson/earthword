@@ -307,6 +307,6 @@ All eight existing regression scripts, both puzzle validators and shell.js synta
 
 ## Where's home? and neighbours, 26 December 2026
 
-Local review on claude/project-thread-j5516m, not released. Browser probes in Chromium at 375 × 812, 320 × 568 (dark), 667 × 375, 744 × 1133 and 1280 × 800 (dark). The launcher shows all three games and Where's home? without scrolling at each size. On a 320 × 568 screen this needed a smaller logo and a one-line button.
+Checked on claude/project-thread-j5516m. Scott approved the release on 26 December 2026 (PR #13), before the checks listed as open below. Browser probes in Chromium at 375 × 812, 320 × 568 (dark), 667 × 375, 744 × 1133 and 1280 × 800 (dark). The launcher shows all three games and Where's home? without scrolling at each size. On a 320 × 568 screen this needed a smaller logo and a one-line button.
 
 Flow checks passed: typing Leeds (not yet covered), then Seattle, then Make this home; solving a past Daily Word; the neighbour card; We spotted one!; the copied result; switching back to the whole Earth from Settings; and typing in the pop-up over Little Crossword and Seed Letters without the letters reaching the puzzle. `node tools/test-regions.cjs` fails until every picture is in place: four of the 14 are stored so far, and the other ten neighbours show their emoji. Its other checks (places, rotation, licences and quests) pass with stand-in files. The existing regression scripts pass. Safari, real iPhone and iPad, VoiceOver, high zoom and Bigger text with the new card have not been checked.

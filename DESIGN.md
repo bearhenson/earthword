@@ -25,9 +25,9 @@ Use the **All clues** control beside the current crossword clue. The sheet group
 
 Browser review on codex/clue-navigation-landscape covered phone, short landscape, tablet and desktop layouts, including clue selection focus and Seed Letters hint rotation. The short-landscape secondary panels use separate grid rows to prevent overlap. Scott authorized release on 25 December 2026 and PR #11 is merged to main. Device, VoiceOver and broader accessibility acceptance remain pending; approval does not certify those checks. See docs/DESIGN-AUDIT.md.
 
-## Where's home? and neighbours, in review
+## Where's home? and neighbours
 
-Local review since 26 December 2026; not released. The exploration behind it is in Notion, under Project Docs.
+Scott approved this for the live site on 26 December 2026; device checks are still open. The exploration behind it is in Notion, under Project Docs.
 
 - **An invitation, not a gate.** Where's home? is a quiet button under the three games, never a pop-up at the start. The game is complete without it.
 - **Type or pick.** Typing a town comes first, with the list below. The game says which place it understood and waits for "Make this home", because town names repeat. An unknown place gets a friendly answer and a choice, never an error.

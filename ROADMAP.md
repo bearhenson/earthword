@@ -20,13 +20,13 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 
 ## Local nature: where's home?
 
-The idea: use Earthword to discover the plants and animals near you. Scott chose the recommended first step on 26 December 2026, with the Pacific Northwest first, typed places, Wikipedia pictures and links, and a mix of flora and fauna. The exploration is in Notion, under Project Docs. The work is on claude/project-thread-j5516m, in review and not live.
+The idea: use Earthword to discover the plants and animals near you. Scott chose the recommended first step on 26 December 2026, with the Pacific Northwest first, typed places, Wikipedia pictures and links, and a mix of flora and fauna. The exploration is in Notion, under Project Docs. Scott approved it for the live site on 26 December 2026, so families can try it there (PR #13).
 
 - [x] Build "Where's home?", "Meet your neighbour", "We spotted one!" and local quests for Daily Word.
 - [x] Write 14 Pacific Northwest neighbours (seven animals, seven plants) and 4 quests, checked against Wikipedia.
-- [ ] Add the ten missing neighbour pictures, and choose a red alder picture that clearly shows the tree. Four of the 14 are in.
+- [ ] Add the ten missing neighbour pictures, and choose a red alder picture that clearly shows the tree and a Steller's jay from the region. Four of the 14 are in.
 - [ ] Scott and family review it, including on iPhone 13 mini and iPad mini 6.
-- [ ] Scott approves the release to main.
+- [x] Scott approves the release to main (26 December 2026).
 - [ ] A few families play for two weeks. Did anyone go outside to look for a neighbour?
 - [ ] If so: grow the pack to about 60 neighbours with seasons, then choose a second region.
 - [ ] Later: a field journal, local hints and crossword clues, and a weekly bonus round.

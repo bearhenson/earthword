@@ -42,7 +42,7 @@ Scott approved the tagline “A little word. A bigger world.” The approved vis
 
 ## Where's home? and Meet your neighbour
 
-In review on a branch since 26 December 2026; not live yet.
+Scott approved this for the live site on 26 December 2026, as a first try.
 
 - **Where's home?** The button under the games on the launcher, also in Settings, asks where you live. Type a town, ZIP or postal code, or choose from the list. The Pacific Northwest is the first region: western Washington, western Oregon, coastal British Columbia and the far north coast of California. A place outside it gets a friendly "not yet".
 - **Meet your neighbour.** With a home picked, each Daily Word ends with a real plant or animal from that region in place of "Did you know?": its picture, a surprising fact, where to look and a 📖 Wikipedia link. There are 14 to meet, seven animals and seven plants, one a day in turn. Everyone in a region meets the same one, and it never names the day's word. Practice rounds and the other two games keep their usual facts.
@@ -50,7 +50,7 @@ In review on a branch since 26 December 2026; not live yet.
 - **Local quests.** Every third day the team quest is one to do near home. Other days keep the quest everyone shares.
 - **Private.** A typed place is looked up on your own device and is never sent or saved. Only the region is remembered, on that device. A copied result shares the neighbour but not the region.
 
-Pictures come from each neighbour's Wikipedia article. They are stored with the game, and each card credits the photographer and licence.
+Pictures come from each neighbour's Wikipedia article. They are stored with the game, and each card credits the photographer and licence. Ten of the 14 pictures are still to come; those neighbours show an emoji for now.
 
 ## How to play
 

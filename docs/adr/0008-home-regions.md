@@ -1,6 +1,6 @@
 # 0008. Home regions chosen by the player, with one shared puzzle
 
-Date: 2026-12-26 · Status: Accepted for review; not released
+Date: 2026-12-26 · Status: Accepted
 
 ## Context
 

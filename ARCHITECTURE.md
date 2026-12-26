@@ -82,7 +82,7 @@ An ordinary same-tab link between the four Earthword pages is intercepted only w
 
 ## Home regions
 
-In review since 26 December 2026; see decision 0008. `regions.js` loads before `shell.js` on all four pages. It holds `REGIONS` (each region's towns, neighbours and quests) and the functions that use them:
+Added 26 December 2026; see decision 0008. `regions.js` loads before `shell.js` on all four pages. It holds `REGIONS` (each region's towns, neighbours and quests) and the functions that use them:
 
 - `findPlace` turns typed text into a region on the device: a town, optionally followed by its state or province and country, or a postal code. It needs no network. Towns come from GeoNames (CC BY 4.0).
 - `neighbourFor` picks the day's neighbour by date. It skips any whose text would name the daily word.
