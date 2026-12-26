@@ -50,7 +50,7 @@ Scott approved this for the live site on 26 December 2026, as a first try.
 - **Local quests.** Every third day the team quest is one to do near home. Other days keep the quest everyone shares.
 - **Private.** A typed place is looked up on your own device and is never sent or saved. Only the region is remembered, on that device. A copied result shares the neighbour but not the region.
 
-Pictures come from each neighbour's Wikipedia article. They are stored with the game, and each card credits the photographer and licence. Ten of the 14 pictures are still to come; those neighbours show an emoji for now.
+Pictures come from Wikipedia and Wikimedia Commons. They are stored with the game, and each card credits the photographer and licence.
 
 ## How to play
 

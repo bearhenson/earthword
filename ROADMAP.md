@@ -24,7 +24,8 @@ The idea: use Earthword to discover the plants and animals near you. Scott chose
 
 - [x] Build "Where's home?", "Meet your neighbour", "We spotted one!" and local quests for Daily Word.
 - [x] Write 14 Pacific Northwest neighbours (seven animals, seven plants) and 4 quests, checked against Wikipedia.
-- [ ] Add the ten missing neighbour pictures, and choose a red alder picture that clearly shows the tree and a Steller's jay from the region. Four of the 14 are in.
+- [x] Add the ten missing neighbour pictures, with a red alder that shows its catkins and a Steller's jay from Washington.
+- [x] Scott approves the ten new pictures for the live site (26 December 2026, PR #14).
 - [ ] Scott and family review it, including on iPhone 13 mini and iPad mini 6.
 - [x] Scott approves the release to main (26 December 2026).
 - [ ] A few families play for two weeks. Did anyone go outside to look for a neighbour?
