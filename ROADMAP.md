@@ -20,7 +20,7 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 
 ## Fullscreen navigation fix
 
-Scott reported Home exiting page fullscreen in Mac Ecosia and authorized the fix and live-site update on 25 December 2026. The local implementation preserves fullscreen across Home, More games and game selection. Actual Mac Ecosia checks passed for Home, all three games, browser Back, Exit/reentry, Escape, windowed Home and crossword progress restoration. Deployment is pending. Safari, VoiceOver, audible sound transitions and completed-game More games remain unverified.
+Scott reported Home exiting page fullscreen in Mac Ecosia and authorized the fix and live-site update on 25 December 2026. The released implementation preserves fullscreen across Home, More games and game selection. Actual Mac Ecosia checks passed for Home, all three games, browser Back, Exit/reentry, Escape, windowed Home and crossword progress restoration. PR #12 is merged to main and GitHub Pages deployment is verified. Safari, VoiceOver, audible sound transitions and completed-game More games remain unverified.
 
 ## Accessibility verification
 
