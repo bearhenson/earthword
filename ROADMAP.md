@@ -18,6 +18,19 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Add the Seed Letters landscape layout and Little Crossword All clues sheet; Scott authorized release on 25 December 2026 and PR #11 is merged to main.
 - [ ] Verify the released Seed Letters landscape layout and Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
 
+## Local nature: where's home?
+
+The idea: use Earthword to discover the plants and animals near you. Scott chose the recommended first step on 26 December 2026, with the Pacific Northwest first, typed places, Wikipedia pictures and links, and a mix of flora and fauna. The exploration is in Notion, under Project Docs. The work is on claude/project-thread-j5516m, in review and not live.
+
+- [x] Build "Where's home?", "Meet your neighbour", "We spotted one!" and local quests for Daily Word.
+- [x] Write 14 Pacific Northwest neighbours (seven animals, seven plants) and 4 quests, checked against Wikipedia.
+- [ ] Add the ten missing neighbour pictures, and choose a red alder picture that clearly shows the tree. Four of the 14 are in.
+- [ ] Scott and family review it, including on iPhone 13 mini and iPad mini 6.
+- [ ] Scott approves the release to main.
+- [ ] A few families play for two weeks. Did anyone go outside to look for a neighbour?
+- [ ] If so: grow the pack to about 60 neighbours with seasons, then choose a second region.
+- [ ] Later: a field journal, local hints and crossword clues, and a weekly bonus round.
+
 ## Fullscreen navigation fix
 
 Scott reported Home exiting page fullscreen in Mac Ecosia and authorized the fix and live-site update on 25 December 2026. The released implementation preserves fullscreen across Home, More games and game selection. Actual Mac Ecosia checks passed for Home, all three games, browser Back, Exit/reentry, Escape, windowed Home and crossword progress restoration. PR #12 is merged to main and GitHub Pages deployment is verified. Safari, VoiceOver, audible sound transitions and completed-game More games remain unverified.

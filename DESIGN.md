@@ -25,6 +25,16 @@ Use the **All clues** control beside the current crossword clue. The sheet group
 
 Browser review on codex/clue-navigation-landscape covered phone, short landscape, tablet and desktop layouts, including clue selection focus and Seed Letters hint rotation. The short-landscape secondary panels use separate grid rows to prevent overlap. Scott authorized release on 25 December 2026 and PR #11 is merged to main. Device, VoiceOver and broader accessibility acceptance remain pending; approval does not certify those checks. See docs/DESIGN-AUDIT.md.
 
+## Where's home? and neighbours, in review
+
+Local review since 26 December 2026; not released. The exploration behind it is in Notion, under Project Docs.
+
+- **An invitation, not a gate.** Where's home? is a quiet button under the three games, never a pop-up at the start. The game is complete without it.
+- **Type or pick.** Typing a town comes first, with the list below. The game says which place it understood and waits for "Make this home", because town names repeat. An unknown place gets a friendly answer and a choice, never an error.
+- **One card, not two.** The neighbour takes the place of the planet fact in results, so the page gains no extra section. The picture is large enough to recognise the plant or animal outdoors.
+- **Look, don't touch.** Cards and quests are about noticing. They never suggest picking, tasting, touching or going near dangerous animals.
+- **Short screens.** At heights up to 640 px the launcher button drops its second line so all three games stay in view.
+
 ## Local accessibility verification
 
 The high-zoom review on codex/accessibility-verification preserves at least one complete guess row, constrains the scrolling cue to the fitted board width, and lets the whole game region scroll vertically when needed. Side-by-side short landscape play requires at least 600 px of available width; narrower windows stack. Landscape controls keep at least a 96 px scroll window. At heights up to 360 px, Help places Close alongside the tabs and hides the visible title while retaining the dialog's accessible name, reserving actual space for scrollable content.

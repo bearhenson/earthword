@@ -13,6 +13,8 @@ Short notes on the big choices in Earthword: what we decided, why, and what it c
 
 Decision 0007: [Preserve fullscreen across game navigation](0007-preserve-fullscreen-navigation.md) — Accepted, 25 December 2026.
 
+Decision 0008: [Home regions chosen by the player, with one shared puzzle](0008-home-regions.md) — Accepted for review, 26 December 2026.
+
 ## Writing a new one
 
 Name it `docs/adr/NNNN-short-title.md` with the next number, create its Project Docs page in Notion first, and add a row above. Each record has:

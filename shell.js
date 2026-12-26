@@ -47,6 +47,12 @@ document.body.insertAdjacentHTML('beforeend',`<div id="toast" role="status" aria
           <p>Our optional Zen sounds began in Pale Blue's Zen mode, inspired by research into nature sounds and slow rhythms. Earthword makes them live in your browser. No recordings, just a little code-made calm.</p>
           <a class="help-link" href="https://github.com/bearhenson/pale-blue/blob/main/docs/zen-mode-research.md" target="_blank" rel="noopener">Read the Zen sound research <span class="sr">(opens in a new tab)</span> ↗</a>
         </section>
+        <section class="help-card">
+          <h3><span aria-hidden="true">🏡</span> Neighbours worth meeting</h3>
+          <p>Pictures of your neighbours come from Wikipedia and the kind people who share them on Wikimedia Commons. Each one is credited on its card. Town names come from GeoNames.</p>
+          <a class="help-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Explore Wikimedia Commons <span class="sr">(opens in a new tab)</span> ↗</a>
+          <a class="help-link" href="https://www.geonames.org/" target="_blank" rel="noopener">Visit GeoNames <span class="sr">(opens in a new tab)</span> ↗</a>
+        </section>
       </div>
     </section>
     <section id="aboutPanel" role="tabpanel" aria-labelledby="aboutTab" tabindex="0" hidden>
@@ -96,9 +102,22 @@ document.body.insertAdjacentHTML('beforeend',`<div id="toast" role="status" aria
       <button class="opt" id="optCb" role="switch" aria-checked="false"><span class="cbdemo" aria-hidden="true"><span class="tile ok">A</span><span class="tile near">B</span></span><span><b>Colour-blind tiles</b><small>Orange and blue tiles in place of green and gold.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optBig" role="switch" aria-checked="false"><span aria-hidden="true" style="font:700 22px Fredoka,sans-serif;width:56px;text-align:center;flex:none">Aa</span><span><b>Bigger text</b><small>Larger hints, facts and buttons.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optSound"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">🎧</span><span><b>Calm sounds</b><small>Nature sounds or gentle music while you play.</small></span><span class="val"></span></button>
+      <button class="opt" id="optHome"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">🏡</span><span><b>Where's home?</b><small id="homeNow"></small></span><span class="val" aria-hidden="true">›</span></button>
     </div>
     ${$('#moreOpts')?.innerHTML||''}
     <div class="acts"><button class="btn" data-close>Done</button></div>
+  </div>
+</div>
+<div class="over" id="homeOver" role="dialog" aria-modal="true" aria-labelledby="homeH">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="homeH">Where's home?</h2>
+    <p>Pick your patch of Earth. After each Daily Word, you'll meet a plant or animal that lives there.</p>
+    <form id="placeForm"><label for="place">Type your town, ZIP or postal code</label><div class="place"><input id="place" list="places" autocomplete="off" enterkeyhint="search" maxlength="60"><button class="btn">Find</button></div><datalist id="places"></datalist></form>
+    <div id="placeSay" role="status"></div>
+    <p id="homesH">Or choose from the list:</p>
+    <div class="opts" id="homes" role="group" aria-labelledby="homesH"></div>
+    <p class="small">🔒 What you type is looked up right here on your device. Earthword remembers only the region, and never sends it anywhere.</p>
   </div>
 </div>
 <div class="over" id="screenOver" role="dialog" aria-modal="true" aria-labelledby="screenH">
@@ -169,6 +188,21 @@ const OPTS={optCb:['cb','earthword-cb'],optBig:['big','earthword-big']};
 const showOpts=()=>Object.entries(OPTS).forEach(([id,[d]])=>$('#'+id).setAttribute('aria-checked',d in root.dataset));
 Object.entries(OPTS).forEach(([id,[d,key]])=>$('#'+id).addEventListener('click',()=>{const on=!(d in root.dataset);if(on)root.dataset[d]='';else delete root.dataset[d];sset(key,on?'1':'0');showOpts();refit()}));
 showOpts();
+
+/* ---------- home region: the player picks it from a list, it stays on this device, and no location is ever asked for ---------- */
+const homeRegion=()=>REGIONS.find(r=>r.id===sget('earthword-home'));
+const homeButtons=document.querySelectorAll('[data-home-open]');
+const showHome=()=>{const h=homeRegion();$('#homeNow').textContent=h?h.name:'Meet the plants and animals that live near you.';
+ $('#homes').innerHTML=[...REGIONS,{id:'',icon:'🌍',name:'The whole Earth',line:'Facts from all over the planet'}].map(r=>`<button class="opt" data-home-id="${r.id}" aria-pressed="${r.id===(h?.id||'')}"><span aria-hidden="true" style="font-size:28px;width:44px;text-align:center;flex:none">${r.icon}</span><span><b>${r.name}</b><small>${r.line}</small></span></button>`).join('');
+ homeButtons.forEach(b=>{b.hidden=!REGIONS.length;b.querySelector('b').textContent=h?h.name:"Where's home?";b.querySelector('small').textContent=h?'Your home patch. Tap to change it.':'Meet the plants and animals near you.'});
+ $('#optHome').hidden=!REGIONS.length};
+[$('#optHome'),...homeButtons].forEach(b=>b.addEventListener('click',()=>open('#homeOver')));
+$('#places').innerHTML=REGIONS.flatMap(r=>Object.entries(r.places).filter(([a])=>a).flatMap(([a,l])=>l.split('|').map(p=>`<option value="${p}, ${a}">`))).join('');
+$('#placeForm').addEventListener('submit',e=>{e.preventDefault();const typed=$('#place').value.trim(),found=findPlace(typed),out=$('#placeSay');if(!typed)return $('#place').focus();
+ out.innerHTML=found?'<p></p><button class="btn" data-home-id="'+found[0].id+'">Make this home</button>':'<p></p>';
+ out.firstChild.textContent=found?`${found[0].icon} ${found[1]===found[0].name?'We know the':found[1]+' is in the'} ${found[0].name}!`:`We haven't met the neighbours near “${typed}” yet. More regions are on the way. For now, pick one below to visit, or stay with the whole Earth.`});
+$('#homeOver').addEventListener('click',e=>{const b=e.target.closest('[data-home-id]');if(!b)return;sset('earthword-home',b.dataset.homeId);showHome();$('#place').value='';$('#placeSay').textContent='';closeAll();const h=homeRegion();toast(h?h.icon+' Home: '+h.name:'🌍 Home: the whole Earth',2400);dispatchEvent(new Event('homechange'))});
+showHome();
 
 /* ---------- calm sounds ---------- */
 /* The same five sounds as Photo Match (zen-sound.js, a copy of its file): made in the browser as they play, so nothing is downloaded or streamed. Browsers only start sound after a tap or key press. */

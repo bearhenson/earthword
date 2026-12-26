@@ -48,9 +48,15 @@
 .spin{transform-origin:50px 50px}
 @keyframes turn{to{transform:rotate(60deg)}}
 @media (max-width:360px){.art{width:72px;height:72px}.game{gap:2px 10px;padding:10px}.game h2{font-size:20px}}
+#homePatch{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;line-height:1.25;text-align:left;cursor:pointer}
+#homePatch:hover{background:var(--keyh)}#homePatch>[aria-hidden]{font-size:24px}#homePatch b{display:block;font:600 17px Fredoka,sans-serif}#homePatch small{font-size:14px;color:var(--soft)}
+#homePatch[hidden]{display:none}
+:root[data-big] #homePatch b{font-size:19px}:root[data-big] #homePatch small{font-size:16px}
+@media (max-height:640px){#homePatch small{display:none}}
+@media (min-width:700px) and (orientation:portrait){#homePatch{padding:10px 18px}#homePatch b{font-size:22px}#homePatch small{font-size:17px}}
 /* Short phones give the room to the games. */
 @media (max-height:640px) and (orientation:portrait){.card{gap:10px;padding:10px}.hero .logo{width:min(56%,220px)}.art{width:76px;height:76px}}
-@media (max-height:600px) and (orientation:portrait){.card{gap:8px;padding:8px}.hero .logo{width:170px}#games{gap:9px}.game{padding:8px 10px}.game p{margin:1px 0 5px}.go{padding:4px 12px}}
+@media (max-height:600px) and (orientation:portrait){.card{gap:8px;padding:8px}.hero .logo{width:128px}#games{gap:7px}.game{padding:8px 10px}.game p{margin:1px 0 5px}.go{padding:4px 12px}}
 @media (min-width:700px) and (orientation:portrait){.card{width:min(100%,600px);padding:28px 24px 26px;gap:26px}.hero .logo{width:360px}#games{gap:18px}.game{padding:18px;gap:4px 22px}.art{width:128px;height:128px}.game h2{font-size:28px}.game p{font-size:18px}.go{font-size:18px;padding:7px 16px}}
 /* Sideways: the three games side by side. */
 @media (min-width:600px) and (orientation:landscape){.card{width:min(100%,940px);padding:20px;gap:18px}.hero .logo{width:min(320px,38vh)}#games{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;text-align:center;padding:16px 14px}.game .art{width:min(150px,20vh);height:min(150px,20vh)}.game>div{align-items:center;justify-content:flex-start}.game p{margin-bottom:12px}.go{margin-top:auto}}
@@ -74,6 +80,7 @@
         <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><g id="petals"></g></g><circle cx="50" cy="50" r="14" fill="#e6b021" stroke="#b98a12" stroke-width="2.5"/><text x="50" y="57" fill="#2a2104">S</text></svg>
         <div><h2>Seed Letters</h2><p>Grow a flower from seven letters.</p><span class="go" id="goSeed">Play</span></div></a></li>
     </ul>
+    <button id="homePatch" data-home-open hidden><span aria-hidden="true">🏡</span><span><b></b><small></small></span></button>
   </div>
 </main>
 <template id="guide">
@@ -85,9 +92,11 @@
     <li><b>Little Crossword:</b> fill a small grid of Earth-themed clues.</li>
     <li><b>Seed Letters:</b> make words from seven letters to grow a flower from seed to full bloom.</li>
     <li><b>Switch any time.</b> The Home button at the top of each game brings you back here. Today's puzzles stay just as you left them.</li>
+    <li><b>Where's home?</b> Pick your region to meet the plants and animals that live near you after each Daily Word.</li>
     <li><b>Make it yours.</b> Settings has bigger text, colour-blind tiles and calm sounds, for every game.</li>
   </ul>
 </template>
+<script src="regions.js"></script>
 <script src="shell.js"></script>
 <script>
 {
