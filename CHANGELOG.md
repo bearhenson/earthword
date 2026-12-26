@@ -2,6 +2,16 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## 2026-12-26
+
+### Added
+
+- **Where's home?** on the launcher and in Settings: type a town, ZIP or postal code, or pick a region from the list. The Pacific Northwest comes first. The choice stays on the device.
+- **Meet your neighbour:** with a home region picked, Daily Word ends with a local plant or animal in place of "Did you know?", with a picture, where to look, a Wikipedia link and "We spotted one!".
+- Local team quests every third day for players with a home region.
+- Four of the 14 neighbours have their pictures so far; the others show an emoji.
+- Credits for Wikimedia Commons and GeoNames in the ? dialog.
+
 ## 2026-12-25
 
 - Fixed Home leaving fullscreen in Mac Ecosia. Home, More games and game selection now preserve the current fullscreen or windowed mode.

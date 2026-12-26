@@ -80,6 +80,18 @@ The Full screen buttons in the wide header and Settings use fullscreenEnabled, r
 
 An ordinary same-tab link between the four Earthword pages is intercepted only while top-level page fullscreen is active. The destination opens in one full-viewport same-origin iframe; subsequent links navigate within that frame. The host updates its URL and title on frame load, focuses the visible page and hides and inerts its original body children. The hidden host's calm sounds pause. Fullscreen changes are forwarded to the visible document so its controls stay accurate without retaining listeners from unloaded child pages. Direct/windowed navigation and modified/external links keep their normal browser behavior. Decision 0007 records the memory tradeoff. tools/test-screen.cjs checks navigation eligibility, focus, URL updates and outer-document controls.
 
+## Home regions
+
+Added 26 December 2026; see decision 0008. `regions.js` loads before `shell.js` on all four pages. It holds `REGIONS` (each region's towns, neighbours and quests) and the functions that use them:
+
+- `findPlace` turns typed text into a region on the device: a town, optionally followed by its state or province and country, or a postal code. It needs no network. Towns come from GeoNames (CC BY 4.0).
+- `neighbourFor` picks the day's neighbour by date. It skips any whose text would name the daily word.
+- `localQuest` replaces the shared quest every third day, unless it would name the word.
+
+`shell.js` builds the Where's home? pop-up and its Settings row, and sends a `homechange` event so an open Daily Word updates. `word.html` shows the neighbour card. Pictures are `neighbours/<id>.jpg`, resized from Wikimedia Commons, with the credit and licence in `regions.js`. An emoji shows if a picture can't load. To add a region, add an entry to `REGIONS` and its pictures, then run `node tools/test-regions.cjs`, which checks that every card is complete, every photo has a free licence, typed places work and nothing names the word.
+
+Two more keys are kept on the device: `earthword-home` (the region's id) and `earthword-spotted` (neighbour ids and the day each was first spotted). The text a player types is never stored.
+
 ## What it keeps on the device
 
 Everything is in `localStorage`, under keys starting `earthword`: the day's guesses, stats and streaks, ripples, the photos seen (for swiping back) and the Settings switches. Nothing is sent anywhere.

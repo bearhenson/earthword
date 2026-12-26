@@ -2,6 +2,10 @@
 
 Daily climate and nature word games for kids and families. `index.html` is the launcher; the games are `word.html`, `crossword.html` and `seeds.html`, and everything they share is in `shell.css`, `shell.js` and `scenery.js`, the daily background (plain HTML, CSS and JavaScript, no frameworks or build step), with the logo and icon files beside them, published on GitHub Pages from `main`. The daily words, facts, hints and Wikipedia links are in `words.js`, scrambled so the page source doesn't spoil the puzzle: never put answers in a page or commit a readable copy. Edit them with `tools/words.py` (open, edit `words.json`, save). The crosswords (`crosswords.js`, `tools/crosswords.py`) and Seed Letters (`seedwords.js`, `tools/seeds.cjs`) work the same way and turn with the daily words, so keep 731 everyday puzzles in each and replace puzzles rather than adding or removing them; run `node tools/test-schedule.cjs` after a change. The README describes every feature; keep it current when a feature changes.
 
+## Home regions
+
+`regions.js` holds the home regions, their towns, neighbours (local plants and animals) and quests; pictures are in `neighbours/`. Mix plants and animals, check every fact against a source, and use only pictures with a free licence, credited on the card. Quests are about looking, never touching, picking or tasting. Never change a region or neighbour id, because devices remember them. What a player types to find home must never leave the device. Run `node tools/test-regions.cjs` after a change.
+
 ## Docs live in Notion
 
 Notion is the master copy of every Markdown file in this project: README, `CLAUDE.md`, ROADMAP, `docs/` and any other `.md` file. Scott reads and edits them in his **Claude Projects › Project Docs** database in Notion (data source `collection://438f3e50-5ea3-81b5-bf59-000bbbfe8aa9`): one page per file, with **Project** set to **Earthword** and **Path** set to the file's path in this repo.

@@ -55,7 +55,7 @@
 @media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
 #endOver .acts{margin-bottom:16px}
 @media (min-width:700px){main{padding-top:4px;gap:6px}.card{padding:12px;gap:12px}}
-@media (min-width:800px) and (orientation:landscape){#endOver .sheet{width:min(100%,940px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'close close' 'title title' 'word actions' 'fact quest' 'stats quest' 'dist quest';gap:12px 24px;align-items:start}#endOver .x{grid-area:close;justify-self:end}#endH{grid-area:title}#endOver .endw{grid-area:word}#endOver .acts{grid-area:actions;margin:0}#endFact{grid-area:fact;margin:0}#quest{grid-area:quest;margin:0}#stats{grid-area:stats;margin:0}#dist{grid-area:dist;margin:0}}
+@media (min-width:800px) and (orientation:landscape){#endOver .sheet{width:min(100%,940px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'close close' 'title title' 'word actions' 'fact quest' 'stats quest' 'dist quest';gap:12px 24px;align-items:start}#endOver .x{grid-area:close;justify-self:end}#endH{grid-area:title}#endOver .endw{grid-area:word}#endOver .acts{grid-area:actions;margin:0}#endFact,#endNbr{grid-area:fact;margin:0}#quest{grid-area:quest;margin:0}#stats{grid-area:stats;margin:0}#dist{grid-area:dist;margin:0}}
 .mini{display:flex;gap:5px;margin:8px 0 14px}
 .mini .tile{width:44px;height:44px;font-size:24px}
 .endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
@@ -63,6 +63,15 @@
 .wiki{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;box-sizing:border-box;border-radius:12px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;text-decoration:none}
 @container (max-width:370px){.wiki{padding:0}.wiki .t{display:none}}
 .wiki:hover{background:var(--keyh)}
+/* A plant or animal from the player's home region, in place of the fact. */
+.nbr[hidden]{display:none}
+.nbr h3{font:600 21px/1.2 Fredoka,sans-serif;margin:0 0 6px}
+.np{display:grid;place-items:center;overflow:hidden;height:170px;margin-bottom:10px;border-radius:14px;background:var(--solid);font-size:64px}
+.np img{display:block;width:100%;height:170px;object-fit:cover}
+.sheet .nbr p{margin:0 0 8px}
+.nbr small{display:block;font-size:14px;color:var(--soft)}.nbr small a{color:inherit}:root[data-big] .nbr small{font-size:16px}
+#nSpot[aria-pressed=true]{background:var(--key);color:var(--ink)}
+#nCount:not(:empty),#nCredit:not(:empty){margin-top:8px}
 /* Today's team quest: a playful thing to do with family, friends or your community, in the results pop-up. */
 .quest{border:2px solid light-dark(#cfe5c8,#2c4a36);border-radius:18px;padding:14px 16px;margin:0 0 18px}
 .qh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:4px}
@@ -125,7 +134,7 @@
     <div class="side">
     <div class="fact" id="hint" hidden><b></b><span></span></div>
     <div id="keys" role="group" aria-label="Keyboard"></div>
-    <div class="fact" id="doneFact" hidden><b>Did you know?</b><span></span><button class="btn" id="doneBtn">See results</button></div>
+    <div class="fact" id="doneFact" hidden><b id="doneH">Did you know?</b><span></span><button class="btn" id="doneBtn">See results</button></div>
     </div>
   </div>
   <div id="photoNav"><button class="pnav" id="prevPhoto" aria-label="Previous picture" hidden>‹</button><p id="credit" hidden></p><span id="photoCount" hidden></span><button class="pnav" id="nextPhoto" aria-label="Next picture" hidden>›</button></div>
@@ -143,6 +152,7 @@
       <li><span aria-hidden="true">⚙️</span><span><b>Easy to see.</b> Open Settings for colour-blind tiles (orange and blue) or bigger text, to let young players guess any five letters, or to turn hints off. You can play with a keyboard too.</span></li>
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
       <li><span aria-hidden="true">🤝</span><span><b>Team quests.</b> Each day brings a fun quest to do with your family, friends, school or club. Tell us how many joined you and watch your ripples grow!</span></li>
+      <li><span aria-hidden="true">🏡</span><span><b>Meet your neighbours.</b> Pick your home region in Settings, then meet a plant or animal that lives near you after each daily word. Tap “We spotted one!” when you see it.</span></li>
     </ul>
 </template>
 <template id="moreOpts">
@@ -164,6 +174,14 @@
       <a class="btn alt" href="index.html">More games</a>
     </div>
     <div class="fact" id="endFact"><b>Did you know?</b><span></span></div>
+    <section class="fact nbr" id="endNbr" aria-labelledby="nH" hidden>
+      <div class="np" id="nPic" aria-hidden="true"></div>
+      <small>🏡 Meet your neighbour</small><h3 id="nH"></h3>
+      <p id="nFact"></p>
+      <p><strong>Where to look:</strong> <span id="nLook"></span></p>
+      <div class="qbtns"><button class="btn" id="nSpot" aria-pressed="false"></button><a class="btn alt" id="nMore" target="_blank" rel="noopener"><span><span aria-hidden="true">📖</span> Wikipedia</span></a></div>
+      <small id="nCount" role="status"></small><small id="nCredit"></small>
+    </section>
     <section class="quest" id="quest" aria-labelledby="qH">
       <div class="qh"><b id="qH">🤝 Today's team quest</b><span class="lvl" id="qLvl"></span></div>
       <p id="qText"></p>
@@ -177,6 +195,7 @@
   </div>
 </div>
 
+<script src="regions.js"></script>
 <script src="shell.js"></script>
 <script src="words.js"></script>
 <script src="scenery.js"></script>
@@ -239,6 +258,8 @@ const TH={forest:/tree|forest|wood|leaf|leaves|pine|fung|moss|jungle|rainforest/
 const themes=t=>Object.keys(TH).filter(k=>TH[k].test(t));
 const pickFact=(idx,seed)=>{const re=stem(W[idx][0]),mine=themes(wordText(idx));for(const strict of [true,false])for(let n=0;n<W.length;n++){const i=mod(seed+n*37,W.length);if(i!==idx&&!re.test(W[i][1])&&!(strict&&themes(W[i][1]).some(t=>mine.includes(t))))return i}return mod(idx+1,W.length)};
 const fact=()=>W[g.fact??pickFact(g.idx,slot*53+29)][1];
+/* With a home region picked, the daily puzzle ends with a local neighbour in place of the planet fact. Practice rounds keep the planet facts. */
+const neighbour=()=>{const h=homeRegion();return h&&!g.practice?neighbourFor(h,day,stem(W[daily][0])):null};
 
 /* ---------- today's team quest ---------- */
 /* One playful thing to do together each day, with family and friends (Level 2) or a school, club, team or place of worship (Level 3), from Scott's Four Levels of Action.
@@ -315,13 +336,14 @@ const QUESTS=[
 ['water','c','Wetlands','Water walk: visit a pond, river or wetland with your crew and spot three things that live in or near the water.']];
 const WORLDS=Object.keys(QW);
 /* Today's quest comes from today's daily word, never a practice word, so the whole family gets the same quest. Quests that name the answer are skipped. */
-const quest=(()=>{const [a,,h]=W[daily],re=stem(a);
+const todaysQuest=()=>{const [a,,h]=W[daily],re=stem(a),home=homeRegion(),near=home&&localQuest(home,day,re);if(near)return near;
 const wd=WORLDS.find(k=>QW[k].split(' ').some(x=>h[0].startsWith(x)))||WORLDS[mod(day,WORLDS.length)];
 const pool=QUESTS.filter(q=>q[0]===wd&&!re.test(q[3])),list=pool.length?pool:QUESTS.filter(q=>!re.test(q[3]));
-return list[mod(day*5+Math.floor(day/list.length),list.length)]})();
+return list[mod(day*5+Math.floor(day/list.length),list.length)]};
+let quest=todaysQuest();
 let hintsOn=true;try{hintsOn=localStorage.getItem('earthword-nohints')!=='1'}catch(e){}
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
-const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
+const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done){const n=neighbour();$('#doneH').textContent=n?'🏡 Meet your neighbour: '+n.name:'Did you know?';$('#doneFact span').textContent=n?n.fact:fact()}
 $('#hint').hidden=done||!miss||!hintsOn;if(!done&&miss&&hintsOn){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
  r.querySelector('.sr').textContent=w?rowText(w,a,ri+1):cur?`Guess ${ri+1}, typing: ${[...cur].join(' ')}.`:''});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
@@ -344,7 +366,7 @@ const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
 $('#endWord').innerHTML=mini(a,Array(5).fill(w?'ok':'no'));$('#endWord').setAttribute('role','img');$('#endWord').setAttribute('aria-label','The word was '+a);
 const wl=$('#endWiki');wl.href=wiki(a);wl.setAttribute('aria-label','Learn about '+a.toLowerCase()+' on Wikipedia (opens in a new tab)');wl.title='Learn about '+a.toLowerCase()+' on Wikipedia';
-$('#endFact span').textContent=fact();
+$('#endFact span').textContent=fact();showNeighbour();
 const pct=s.played?Math.round(s.won/s.played*100):0;
 $('#stats').innerHTML=[[s.played,'Played'],[pct,'Win %'],[s.streak,'Streak'],[s.best,'Best']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
 const mx=Math.max(1,...s.dist),me=!g.practice&&w?g.guesses.length-1:-1;
@@ -377,7 +399,9 @@ $('#doneBtn').addEventListener('click',showEnd);
 const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/word.html';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword ${numLabel} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\n${inviteText()}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+/* A shared neighbour never names the region, so a result doesn't tell anyone where a player lives. */
+const factText=a=>{const n=neighbour();return n?`🏡 I met a neighbour: ${hide(n.name,a)}\n${hide(n.fact,a)}\nWho lives near you?`:'🌍 Did you know?\n'+hide(fact(),a)};
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword ${numLabel} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n${factText(a)}\n\n${inviteText()}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 /* Quests done and ripples (how many people joined in) are kept on this device only. Today's answer can be changed, and the totals follow. */
 st.q=Object.assign({done:0,rip:0},st.q||{});
 const qSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY))||{};o.q=st.q;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
@@ -390,6 +414,17 @@ $('#qText').textContent=txt;$('#qLvl').textContent=LVL[lv];$('#qSol').textConten
 $('#qBtns').hidden=doneToday;$('#qAsk').hidden=true;
 document.querySelectorAll('#qNums button').forEach(b=>b.setAttribute('aria-pressed',doneToday&&+b.dataset.n===q.today));
 const r=$('#qRip');r.hidden=!q.done;if(q.done)r.innerHTML=ripText()+(doneToday?'<br><button class="linkish" id="qChange">Change how many joined</button>':'')};
+/* The neighbours a family has spotted, by id, with the day each was first seen. Kept on this device only. */
+const SPOT='earthword-spotted',spotted=()=>{try{return JSON.parse(sget(SPOT))||{}}catch(e){return {}}};
+const showNeighbour=()=>{const n=neighbour();$('#endFact').hidden=!!n;$('#endNbr').hidden=!n;if(!n)return;
+$('#nH').textContent=n.name;$('#nFact').textContent=n.fact;$('#nLook').textContent=n.look;
+const [who,lic,licUrl,page]=n.photo,pic=$('#nPic'),i=new Image();pic.textContent=n.art;i.alt='';i.onload=()=>{if($('#nH').textContent===n.name){pic.replaceChildren(i);$('#nCredit').hidden=false}};i.src=`neighbours/${n.id}.jpg`;
+$('#nCredit').hidden=true;$('#nCredit').innerHTML=`Photo: <a href="${page}" target="_blank" rel="noopener">${who}</a>, ${licUrl?`<a href="${licUrl}" target="_blank" rel="noopener">${lic}</a>`:lic}, via Wikimedia Commons (resized)`;
+$('#nMore').href='https://en.wikipedia.org/wiki/'+encodeURIComponent(n.wiki);$('#nMore').setAttribute('aria-label','Learn about '+n.name+' on Wikipedia (opens in a new tab)');showSpot()};
+const showSpot=()=>{const s=spotted(),n=neighbour(),all=homeRegion().neighbours,yes=n.id in s,k=all.filter(x=>x.id in s).length;
+$('#nSpot').textContent=yes?'✓ Spotted!':'We spotted one! 👀';$('#nSpot').setAttribute('aria-pressed',yes);$('#nCount').textContent=k?`👀 ${k} of ${all.length} neighbours spotted so far`:''};
+$('#nSpot').addEventListener('click',()=>{const s=spotted(),n=neighbour();if(n.id in s)delete s[n.id];else{s[n.id]=day;leaves()}sset(SPOT,JSON.stringify(s));showSpot()});
+addEventListener('homechange',()=>{quest=todaysQuest();paint()});
 $('#qDone').addEventListener('click',()=>{$('#qBtns').hidden=true;$('#qAsk').hidden=false;$('#qNums button').focus()});
 $('#quest').addEventListener('click',e=>{if(e.target.id==='qChange'){$('#qAsk').hidden=false;$('#qRip').hidden=true;$('#qNums [aria-pressed=true]')?.focus();return}
 const b=e.target.closest('#qNums button');if(!b)return;const n=+b.dataset.n,q=st.q;

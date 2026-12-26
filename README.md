@@ -40,6 +40,18 @@ The ? dialog has How to Play, Credits and About tabs. Credits thanks Unsplash an
 
 Scott approved the tagline “A little word. A bigger world.” The approved visual treatment is medium italic lettering without a box: black on light backgrounds and white on dark backgrounds. It appears in the rebuilt full logo, share artwork, Help, About, the launcher and page/app descriptions. Compact icons and phone headers retain the Earth mark or name. Released on main after Scott's local review and approval through ea36619. The live page and artwork were verified against the reviewed files; deployment evidence is recorded in the design audit.
 
+## Where's home? and Meet your neighbour
+
+Scott approved this for the live site on 26 December 2026, as a first try.
+
+- **Where's home?** The button under the games on the launcher, also in Settings, asks where you live. Type a town, ZIP or postal code, or choose from the list. The Pacific Northwest is the first region: western Washington, western Oregon, coastal British Columbia and the far north coast of California. A place outside it gets a friendly "not yet".
+- **Meet your neighbour.** With a home picked, each Daily Word ends with a real plant or animal from that region in place of "Did you know?": its picture, a surprising fact, where to look and a 📖 Wikipedia link. There are 14 to meet, seven animals and seven plants, one a day in turn. Everyone in a region meets the same one, and it never names the day's word. Practice rounds and the other two games keep their usual facts.
+- **We spotted one! 👀** Tap it when you see a neighbour, and the card counts how many you have found. Tap again to undo.
+- **Local quests.** Every third day the team quest is one to do near home. Other days keep the quest everyone shares.
+- **Private.** A typed place is looked up on your own device and is never sent or saved. Only the region is remembered, on that device. A copied result shares the neighbour but not the region.
+
+Pictures come from each neighbour's Wikipedia article. They are stored with the game, and each card credits the photographer and licence. Ten of the 14 pictures are still to come; those neighbours show an emoji for now.
+
 ## How to play
 
 Guess the word in six tries. After each guess the tiles change colour:

@@ -103,7 +103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 .opt small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
 .opt .sw{flex:none;margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--no);position:relative;transition:background .2s}
 .opt .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
-.opt[aria-checked=true]{border-color:var(--brand)}
+.opt[aria-checked=true],.opt[aria-pressed=true]{border-color:var(--brand)}
 .opt[aria-checked=true] .sw{background:var(--brand)}
 .opt[aria-checked=true] .sw::after{transform:translateX(20px)}
 .cbdemo{display:flex;gap:4px;flex:none}
@@ -145,3 +145,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 .opt-h+.opts{margin-top:8px}
 .sheet ul:not(.perks){padding-left:20px;margin:0 0 6px}.sheet li{margin-bottom:12px}.perks li{margin:0}
 #playPanel .acts{margin-bottom:16px}
+
+/* Where's home?: type a place or pick a region. */
+#placeForm label{display:block;font:600 16px Fredoka,sans-serif;margin-bottom:6px}
+.place{display:flex;gap:8px}
+#place{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--solid);color:var(--ink);font:600 17px Nunito,system-ui,sans-serif}
+.place .btn{flex:0 0 auto;padding:6px 18px}
+#placeSay:not(:empty){margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:light-dark(#e3f1f7,#16293a)}
+#placeSay p{margin:0}#placeSay .btn{margin-top:10px;width:100%}
+#homesH{margin:14px 0 0}#homes{margin-top:8px}
