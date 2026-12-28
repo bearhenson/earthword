@@ -92,6 +92,12 @@ Added 26 December 2026; see decision 0008. `regions.js` loads before `shell.js` 
 
 Two more keys are kept on the device: `earthword-home` (the region's id) and `earthword-spotted` (neighbour ids and the day each was first spotted). The text a player types is never stored.
 
+## Smooth drawing
+
+The card looks like frosted glass, but it does not use `backdrop-filter`, which blurs the scenery again on every frame while anything on the card moves. Instead `frost()` in `shell.js` draws a small, soft copy of the drawn scene and of the photo once each, and `.glass` in `shell.css` stretches it over the screen behind the card, clipped to the card's shape by `--r`. Set `--r`, not `border-radius`, to change a card's corners. With reduced transparency or more contrast the copy is hidden and the card is solid.
+
+Once the photo covers the drawn scene, the scene is hidden and its aurora paused. Without a photo, the aurora's glow changes about four times a second, because each change redraws the sky.
+
 ## What it keeps on the device
 
 Everything is in `localStorage`, under keys starting `earthword`: the day's guesses, stats and streaks, ripples, the photos seen (for swiping back) and the Settings switches. Nothing is sent anywhere.

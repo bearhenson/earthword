@@ -32,6 +32,14 @@ The idea: use Earthword to discover the plants and animals near you. Scott chose
 - [ ] If so: grow the pack to about 60 neighbours with seasons, then choose a second region.
 - [ ] Later: a field journal, local hints and crossword clues, and a weekly bonus round.
 
+## Smoother play
+
+Scott reported on 28 December 2026 that the game felt laggy. The fix is PR #15, which Scott approved for the live site the same day, before any device check. Measurements are in docs/DESIGN-AUDIT.md.
+
+- [x] Draw the card's blurred scenery once instead of on every frame, and stop the aurora behind the photo.
+- [ ] Scott checks that it feels smooth on his own devices.
+- [x] Scott approves the release to main (28 December 2026).
+
 ## Fullscreen navigation fix
 
 Scott reported Home exiting page fullscreen in Mac Ecosia and authorized the fix and live-site update on 25 December 2026. The released implementation preserves fullscreen across Home, More games and game selection. Actual Mac Ecosia checks passed for Home, all three games, browser Back, Exit/reentry, Escape, windowed Home and crossword progress restoration. PR #12 is merged to main and GitHub Pages deployment is verified. Safari, VoiceOver, audible sound transitions and completed-game More games remain unverified.

@@ -314,3 +314,19 @@ Flow checks passed: typing Leeds (not yet covered), then Seattle, then Make this
 PR #13 (https://github.com/bearhenson/earthword/pull/13) merged this into main as 9b17f34 after the Changelog check passed. GitHub Pages build and deployment run 58 succeeded. The live pages, shared files and four pictures returned 200 and matched main byte for byte.
 
 The other ten pictures were added on claude/project-thread-j5516m on 26 December 2026, and Scott approved their release the same day (PR #14). All 14 were viewed for species and suitability. The Steller's jay and red alder use Commons photos taken in Washington instead of the Wikipedia lead pictures. `node tools/test-regions.cjs` now passes with the real files.
+
+## Smoother play: 28 December 2026
+
+Scott reported that the game felt laggy. The fix is PR #15. Scott approved its release on 28 December 2026, before the device checks listed as open below. Measured in Chromium at 390 × 844 and 2× scale, without a graphics chip, so the figures show the work the device is asked to do, not the frame rate on a real phone. The drawing process used this share of one processor core:
+
+| Case | Before | After |
+| --- | --- | --- |
+| Daily Word, idle, aurora scene behind the photo | 68% | 1% |
+| Daily Word, typing and turning over a guess | 42% | 4% |
+| Winning leaves | 40% | 14% |
+| Little Crossword, typing | 27% | 4% |
+| Seed Letters, bee and butterfly moving | 61% | 5% |
+
+The test browser held 60 frames a second before and after, so it did not reproduce the lag itself. Turning the card's live blur off in the old version removed most of the work, which is why it was replaced.
+
+Before and after screenshots of Daily Word, Little Crossword, Seed Letters and the launcher, in portrait, landscape, light and dark, and after rotating and scrolling, differ by about 1 level in 255 or less on average, and the card's size and place are the same. The solid card with more contrast was inspected. The fitting, dialog, Help, launcher, regions, schedule, fullscreen, contrast and preview file checks pass. Not checked: Safari, real iPhone, iPad and Mac.

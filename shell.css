@@ -1,5 +1,5 @@
 /* Shared by the launcher (index.html) and all three games: colours, header, buttons, pop-ups, Settings. Each game's own page styles its board. */
-:root{color-scheme:light dark;--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.72));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
+:root{color-scheme:light dark;--shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35));--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.72));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
 /* Colour-blind tiles: orange for the right spot, blue for another spot. */
 :root[data-cb]{--ok:#ad4d0f;--near:#236ba5;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -16,7 +16,10 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 #scene svg{width:100%;height:100%;display:block}
 #photo{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
-#photo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
+/* Once the photo covers the drawn scene, stop drawing the scene (the aurora never stops moving). */
+body:has(#photo.on) #scene{visibility:hidden;transition:visibility 0s .8s}
+body:has(#photo.on) .aur{animation-play-state:paused}
+#photo::after{content:'';position:absolute;inset:0;background:var(--shade)}
 #credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.65);padding:3px 12px;border-radius:999px;text-align:center}
 #credit a{color:#fff;text-decoration:underline}
 :root[data-big] #credit{font-size:15px}
@@ -38,8 +41,14 @@ h1{font:700 21px/1.05 Fredoka,Nunito,sans-serif;margin:0}
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}}
 
 main{touch-action:pan-y pinch-zoom;flex:1;display:flex;gap:8px;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;min-height:0;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
-/* The card is see-through glass so the scenery shows behind the game; a light blur keeps letters, hints and keys easy to read. */
-.card{background:var(--glass);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.28);flex:none}
+/* The card is see-through glass so the scenery shows behind the game; a light blur keeps letters, hints and keys easy to read.
+   The blur is a small soft copy of the scenery (frost() in shell.js), made once and lined up with the real one. Don't use backdrop-filter: it blurs again on every frame anything moves, which made the games lag. */
+.card{--r:26px;position:relative;z-index:0;background:var(--glass);border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.28);flex:none}
+.glass{position:absolute;inset:0;z-index:-1;clip-path:inset(0 round var(--r));pointer-events:none}
+.glass canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+.glass canvas+canvas{opacity:0;transition:opacity .8s}.glass canvas.on{opacity:1}
+.glass::before{content:'';position:fixed;inset:0;z-index:1;background:var(--shade);opacity:0;transition:opacity .8s}.glass:has(.on)::before{opacity:1}
+.glass::after{content:'';position:absolute;inset:0;z-index:1;background:var(--glass)}
 .tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
 .tile.ok,.tile.near,.tile.no{border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
 .tile.ok{background:var(--ok)}.tile.near{background:var(--near);color:var(--nearInk)}.tile.no{background:var(--no)}
@@ -122,8 +131,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 /* ---------- moving things ---------- */
 #leaves{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
 .leaf{position:absolute;top:-40px;width:18px;height:18px;border-radius:0 100%;animation:fall linear forwards}
-.aur{animation:glow 7s ease-in-out infinite alternate}
-.aur:nth-of-type(2n){animation-duration:11s}
+/* The glow is too slow to see single steps, and each step redraws the whole sky, so take about four a second instead of sixty. */
+.aur{animation:glow 7s steps(28) infinite alternate}
+.aur:nth-of-type(2n){animation-duration:11s;animation-timing-function:steps(44)}
 @keyframes pop{50%{transform:scale(1.1)}}
 @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -139,7 +149,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 :root[data-big] .small,:root[data-big] .opt small{font-size:16px}
 :root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b,:root[data-big] #toast{font-size:19px}
 @media (min-width:431px){:root[data-big] #sub{font-size:16px}}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.card{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.card{background:var(--solid)}.glass{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .opt-h{font:600 18px Fredoka,sans-serif;color:var(--brandInk);margin:0}
 .opt-h+.opts{margin-top:8px}

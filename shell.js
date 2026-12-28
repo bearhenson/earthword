@@ -277,4 +277,14 @@ ${pines(22,770,120,'#07131e','#07131e',61)}
 ${ridge(950,50,4,'#081420',71)}`};
 
 const SC=[{n:"Forest morning",bg:"#8fcbe6",f:forest,k:"forest"},{n:"Ocean shore",bg:"#62bfe6",f:ocean,k:"ocean"},{n:"Mountain lake",bg:"#9fd0ee",f:mountains,k:"mountains"},{n:"Aurora night",bg:"#050d1c",f:aurora,k:"aurora"}];
-const drawSvg=x=>{$('#scene').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${x.f()}</svg>`;document.body.style.background=x.bg};
+/* The card's frosted glass: a small soft copy of the scenery, drawn once and stretched over the screen behind the card. Canvas 0 holds the drawn scene, canvas 1 the photo. */
+$('.card').insertAdjacentHTML('beforeend','<div class="glass" aria-hidden="true" hidden><canvas></canvas><canvas></canvas></div>');
+const frosts=[...document.querySelectorAll('.glass canvas')];
+const frost=(c,img,w,h)=>{const small=Math.max(80,Math.round(w*Math.max(innerWidth/w,innerHeight/h)/5));let from=img;
+ // Halve it step by step: one big jump leaves speckles.
+ while(w>small*2){const half=document.createElement('canvas');half.width=w=Math.round(w/2);half.height=h=Math.round(h/2);half.getContext('2d').drawImage(from,0,0,w,h);from=half}
+ c.width=small;c.height=Math.round(h*small/w);c.getContext('2d').drawImage(from,0,0,c.width,c.height)};
+let drawn;
+const drawSvg=x=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${x.f()}</svg>`,img=drawn=new Image();
+$('#scene').innerHTML=svg;document.body.style.background=x.bg;
+img.onload=()=>{if(img!==drawn)return;frost(frosts[0],img,1600,1000);$('.glass').hidden=false};img.src='data:image/svg+xml,'+encodeURIComponent(svg.replace('<svg','<svg width="1600" height="1000"'))};
