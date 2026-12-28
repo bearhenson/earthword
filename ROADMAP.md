@@ -34,11 +34,11 @@ The idea: use Earthword to discover the plants and animals near you. Scott chose
 
 ## Smoother play
 
-Scott reported on 28 December 2026 that the game felt laggy. The fix is on claude/project-thread-msogs1, awaiting review. Measurements are in docs/DESIGN-AUDIT.md.
+Scott reported on 28 December 2026 that the game felt laggy. The fix is PR #15, which Scott approved for the live site the same day, before any device check. Measurements are in docs/DESIGN-AUDIT.md.
 
 - [x] Draw the card's blurred scenery once instead of on every frame, and stop the aurora behind the photo.
 - [ ] Scott checks that it feels smooth on his own devices.
-- [ ] Scott approves the release to main.
+- [x] Scott approves the release to main (28 December 2026).
 
 ## Fullscreen navigation fix
 

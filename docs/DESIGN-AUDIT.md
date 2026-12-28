@@ -317,7 +317,7 @@ The other ten pictures were added on claude/project-thread-j5516m on 26 December
 
 ## Smoother play: 28 December 2026
 
-Scott reported that the game felt laggy. Work is on claude/project-thread-msogs1, not released. Measured in Chromium at 390 × 844 and 2× scale, without a graphics chip, so the figures show the work the device is asked to do, not the frame rate on a real phone. The drawing process used this share of one processor core:
+Scott reported that the game felt laggy. The fix is PR #15. Scott approved its release on 28 December 2026, before the device checks listed as open below. Measured in Chromium at 390 × 844 and 2× scale, without a graphics chip, so the figures show the work the device is asked to do, not the frame rate on a real phone. The drawing process used this share of one processor core:
 
 | Case | Before | After |
 | --- | --- | --- |
