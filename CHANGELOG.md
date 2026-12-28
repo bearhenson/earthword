@@ -2,6 +2,12 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## Unreleased
+
+### Fixed
+
+- Smoother play on every page. The see-through card and the moving aurora made the device redraw the scenery the whole time something moved; now the scenery is drawn once and the look stays the same.
+
 ## 2026-12-26
 
 ### Added
