@@ -7,6 +7,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ### Added
 
 - **Show all words** in Seed Letters: when you're done looking, see the words you didn't find. The ones you found are green with a tick, the rest are outlined and earn nothing, and that flower is then finished.
+- **Show hints** in Seed Letters: a grid counts the puzzle's everyday words by first letter and length, with totals, and a list below counts them by first two letters.
 
 ### Changed
 

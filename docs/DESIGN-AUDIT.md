@@ -338,3 +338,11 @@ Checked on claude/project-thread-b3v22a in the built-in Chromium browser at 320 
 Passed: words typed out of order are listed alphabetically; the pop-up closes with Escape and play goes on; after Show all words the count and raindrops stay the same, typing and tapping letters add nothing, and focus moves to the list; a reload keeps the words shown; a bonus flower starts fresh and leaves today's saved words alone; the launcher says Done today. Review fixed a shown Earth word that was still filled green like a found one. The existing regression scripts pass, with new launcher cases for a finished flower.
 
 Not checked: Safari, real iPhone, iPad and Mac, VoiceOver, and Bigger text after showing the words. Scott asked for the release to main on 30 December 2026.
+
+## Seed Letters Show hints: 30 December 2026
+
+Checked on claude/project-thread-b3v22a in the built-in Chromium browser at 320 × 568 (light, and dark with Bigger text), 375 × 629, 744 × 1050, 812 × 330 and 1440 × 780. No console errors.
+
+Passed: the grid's totals match the 29 everyday words of the day, found ones included, and match the number Show all words lists; both buttons beside the word list are 88 × 44; Escape and Keep growing close the pop-up; the buttons go away after Show all words. The longest puzzle has ten word lengths, so extra columns were added to the grid by hand at 320 px. That made the whole pop-up slide sideways and hid the totals. Now only the grid scrolls and the totals stay in view. The existing regression scripts pass, with a new one for the counts.
+
+At 320 × 568 the page scrolls about 80 px to reach the end of the word list. Not checked: Safari, real iPhone, iPad and Mac, and VoiceOver. Release awaits Scott's approval.

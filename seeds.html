@@ -57,10 +57,24 @@
 #clue{flex:1;margin:0;font-size:15px;line-height:1.25}
 #clue b{font:600 17px Fredoka,sans-serif;letter-spacing:.12em;color:var(--brandInk);white-space:nowrap}
 #earth .btn{flex:none;min-height:44px}
-#found{grid-area:found;position:relative;background:var(--panel);border-radius:16px;padding:8px 104px 8px 12px}
-#show{position:absolute;top:8px;right:8px;width:88px;font-size:15px;line-height:1.15}
+#found{grid-area:found;min-height:100px;position:relative;background:var(--panel);border-radius:16px;padding:8px 104px 8px 12px}
+#more{position:absolute;top:4px;right:8px;width:88px;display:grid;gap:4px}
+#more .btn{min-height:44px;font-size:15px;line-height:1.1;padding:4px}
+/* The hints grid can outgrow a narrow screen with a long Earth word, so it scrolls sideways in its own box. */
+#gridBox{position:relative;overflow-x:auto;margin:0 0 16px}
+#gridBox table{width:100%;border-collapse:collapse;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#gridBox th,#gridBox td{padding:5px 3px;min-width:24px;border-bottom:1px solid var(--key)}
+#gridBox th,#pairs b{font:600 17px Fredoka,sans-serif;color:var(--brandInk)}
+#gridBox .sum{background:var(--key)}
+#gridBox .sum:last-child{position:sticky;right:0}
+#gridBox .none{color:var(--soft);font-weight:500}
+#hintsOver h3{font:600 17px Fredoka,sans-serif;margin:0 0 6px}
+#pairs{list-style:none;margin:0 0 16px;padding:0}
+#pairs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:4px 0}
+#pairs b{width:20px}
+#pairs span{background:var(--key);border-radius:9px;padding:1px 9px;font-weight:700}
 #found h2{font:600 15px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px}
-#list{height:52px;overflow-y:auto}
+#list{height:59px;overflow-y:auto}
 #list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
 #list h3{font:600 15px Fredoka,sans-serif;margin:10px 0 4px}
 #list li{background:var(--key);border-radius:9px;padding:1px 9px;font-weight:700}
@@ -100,7 +114,7 @@
     <div class="acts" id="acts"><button class="btn alt" id="del">Delete</button><button class="btn alt" id="mix">Mix</button><button class="btn go" id="enter">Enter</button></div>
     <div id="details">
       <div id="earth"><p id="clue"></p><button class="btn alt" id="hint">Hint</button><button class="btn" id="over">See result</button></div>
-      <section id="found"><h2 id="count"></h2><div id="list" tabindex="0" role="group" aria-labelledby="count"><ul id="mine"></ul><div id="rest"></div></div><button class="btn alt" id="show">Show all words</button></section>
+      <section id="found"><h2 id="count"></h2><div id="list" tabindex="0" role="group" aria-labelledby="count"><ul id="mine"></ul><div id="rest"></div></div><div id="more"><button class="btn alt" id="show">Show all words</button><button class="btn alt" id="clues">Show hints</button></div></section>
     </div>
   </div>
   <p id="credit" hidden></p>
@@ -113,10 +127,22 @@
     <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
     <li><b>Find the Earth word.</b> One word from nature uses all seven letters, some of them more than once if it's long. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
     <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
+    <li><b>Need a nudge?</b> Show hints counts all the everyday words by first letter, length and first two letters.</li>
     <li><b>Done looking?</b> Show all words lists the ones you didn't find. They don't count towards your flower, and you can't add more words after that. Unfound wild words stay a surprise.</li>
     <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
   </ul>
 </template>
+<div class="over" id="hintsOver" role="dialog" aria-modal="true" aria-labelledby="hintsH">
+  <div class="sheet">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="hintsH">Where to look</h2>
+  <p id="hintsP"></p>
+  <div id="gridBox" tabindex="0" role="group" aria-label="Words by first letter and length"></div>
+  <h3>By first two letters</h3>
+  <ul id="pairs"></ul>
+  <div class="acts"><button class="btn" data-close>Keep growing</button></div>
+  </div>
+</div>
 <div class="over" id="showOver" role="dialog" aria-modal="true" aria-labelledby="showH">
   <div class="sheet">
   <button class="x" data-close aria-label="Close">×</button>
@@ -190,7 +216,7 @@ const paint=()=>{
  const left=pz.words.filter(w=>!found.includes(w));
  $('#mine').innerHTML=chips(found,shown?'✓ ':'');
  $('#rest').innerHTML=shown?"<h3>Words you didn't find ("+left.length+')</h3><ul>'+chips(left)+'</ul>':'';
- $('.card').classList.toggle('shown',shown);$('#entry').hidden=$('#acts').hidden=shown;$('#show').hidden=shown||!left.length;
+ $('.card').classList.toggle('shown',shown);$('#entry').hidden=$('#acts').hidden=shown;$('#more').hidden=shown||!left.length;
  document.querySelectorAll('#flower button').forEach(b=>b.disabled=shown);
 };
 const play=(el,cls)=>{el.classList.remove('shake','hop');void el.offsetWidth;el.classList.add(cls)};
@@ -214,6 +240,17 @@ const enter=()=>{
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
+/* Counts every everyday word, found or not: Scott wanted only a gentle hint, so nothing here says which are left. */
+const showHints=()=>{
+ const tally=key=>pz.words.reduce((t,w)=>(t[key(w)]=(t[key(w)]||0)+1,t),{});
+ const cells=tally(w=>w[0]+w.length),rows=tally(w=>w[0]),cols=tally(w=>w.length),pairs=tally(w=>w.slice(0,2));
+ const lengths=Object.keys(cols),firsts=Object.keys(rows).sort(),td=(n,c='')=>'<td class="'+(n?c:'none')+'">'+(n||0)+'</td>';
+ $('#hintsP').textContent='All '+pz.words.length+' everyday words in this puzzle, counting the ones you have found. The top row is how many letters a word has.';
+ $('#gridBox').innerHTML='<table><thead><tr><th scope="col"><span class="sr">First letter</span></th>'+lengths.map(n=>'<th scope="col">'+n+'<span class="sr"> letters</span></th>').join('')+'<th scope="col" class="sum">Total</th></tr></thead><tbody>'
+  +firsts.map(c=>'<tr><th scope="row">'+c.toUpperCase()+'</th>'+lengths.map(n=>td(cells[c+n])).join('')+td(rows[c],'sum')+'</tr>').join('')
+  +'<tr><th scope="row" class="sum">Total</th>'+lengths.map(n=>td(cols[n],'sum')).join('')+td(pz.words.length,'sum')+'</tr></tbody></table>';
+ $('#pairs').innerHTML=firsts.map(c=>'<li><b>'+c.toUpperCase()+'</b>'+Object.keys(pairs).sort().filter(p=>p[0]===c).map(p=>'<span>'+p.toUpperCase()+' '+pairs[p]+'</span>').join('')+'</li>').join('');
+ open('#hintsOver')};
 const showAll=()=>{shown=true;typed='';save();closeAll();paint();$('#list').scrollTop=0;$('#list').focus();say('All words shown. The Earth word '+(gotEarth()?'is ':'was ')+pz.earth)};
 
 /* ---------- results ---------- */
@@ -227,7 +264,7 @@ const showEnd=()=>{const got=gotEarth(),full=stage()===LAST;
 const click=(id,f)=>$(id).addEventListener('click',e=>{f(e);if(e.detail)document.activeElement.blur()});
 click('#flower',e=>add(e.target.closest('button')?.dataset.c));
 click('#del',del);click('#mix',mix);click('#enter',enter);click('#hint',hint);
-$('#over').addEventListener('click',showEnd);$('#show').addEventListener('click',()=>open('#showOver'));$('#showYes').addEventListener('click',showAll);
+$('#over').addEventListener('click',showEnd);$('#clues').addEventListener('click',showHints);$('#show').addEventListener('click',()=>open('#showOver'));$('#showYes').addEventListener('click',showAll);
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||shown||$('.over.on'))return;
  const onButton=document.activeElement.matches('button,a');
