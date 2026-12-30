@@ -17,6 +17,8 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Scott approved the release to main.
 - [x] Add the Seed Letters landscape layout and Little Crossword All clues sheet; Scott authorized release on 25 December 2026 and PR #11 is merged to main.
 - [ ] Verify the released Seed Letters landscape layout and Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
+- [x] List found Seed Letters words alphabetically and add Show all words. Scott asked for both, and for the release to main, on 30 December 2026.
+- [ ] Try Show all words on iPhone 13 mini and iPad mini 6, and with VoiceOver.
 
 ## Local nature: where's home?
 

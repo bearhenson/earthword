@@ -330,3 +330,11 @@ Scott reported that the game felt laggy. The fix is PR #15. Scott approved its r
 The test browser held 60 frames a second before and after, so it did not reproduce the lag itself. Turning the card's live blur off in the old version removed most of the work, which is why it was replaced.
 
 Before and after screenshots of Daily Word, Little Crossword, Seed Letters and the launcher, in portrait, landscape, light and dark, and after rotating and scrolling, differ by about 1 level in 255 or less on average, and the card's size and place are the same. The solid card with more contrast was inspected. The fitting, dialog, Help, launcher, regions, schedule, fullscreen, contrast and preview file checks pass. Not checked: Safari, real iPhone, iPad and Mac.
+
+## Seed Letters word list and Show all words: 30 December 2026
+
+Checked on claude/project-thread-b3v22a in the built-in Chromium browser at 320 × 568, 375 × 629, 744 × 1050 (dark), 812 × 330, 1133 × 670 and 1440 × 780, with Bigger text before showing the words at 375 × 629, 812 × 330 and 1133 × 670. No console errors, and no sideways scrolling at 320 px.
+
+Passed: words typed out of order are listed alphabetically; the pop-up closes with Escape and play goes on; after Show all words the count and raindrops stay the same, typing and tapping letters add nothing, and focus moves to the list; a reload keeps the words shown; a bonus flower starts fresh and leaves today's saved words alone; the launcher says Done today. Review fixed a shown Earth word that was still filled green like a found one. The existing regression scripts pass, with new launcher cases for a finished flower.
+
+Not checked: Safari, real iPhone, iPad and Mac, VoiceOver, and Bigger text after showing the words. Scott asked for the release to main on 30 December 2026.

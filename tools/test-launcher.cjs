@@ -20,6 +20,8 @@ assert.equal(status('goCross', {day: 356, cells: ['A'], done: true}), '✓ Done 
 assert.equal(status('goCross', {day: 355, cells: ['A'], done: true}), 'Play');
 assert.equal(status('goSeed', {day: 356, found: []}), 'Play');
 assert.equal(status('goSeed', {day: 356, found: ['a', 'b']}), 'Keep growing · 2 words');
+assert.equal(status('goSeed', {day: 356, found: [], shown: true}), '✓ Done today');
+assert.equal(status('goSeed', {day: 355, found: ['a'], shown: true}), 'Play');
 
 const preview = read('tools/serve.py');
 for (const page of ['index.html', 'word.html', 'crossword.html', 'seeds.html']) {
