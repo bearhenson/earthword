@@ -57,15 +57,23 @@
 #clue{flex:1;margin:0;font-size:15px;line-height:1.25}
 #clue b{font:600 17px Fredoka,sans-serif;letter-spacing:.12em;color:var(--brandInk);white-space:nowrap}
 #earth .btn{flex:none;min-height:44px}
-#found{grid-area:found;background:var(--panel);border-radius:16px;padding:8px 12px}
+#found{grid-area:found;position:relative;background:var(--panel);border-radius:16px;padding:8px 104px 8px 12px}
+#show{position:absolute;top:8px;right:8px;width:88px;font-size:15px;line-height:1.15}
 #found h2{font:600 15px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px}
-#list{height:52px;overflow-y:auto;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-content:flex-start}
+#list{height:52px;overflow-y:auto}
+#list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+#list h3{font:600 15px Fredoka,sans-serif;margin:10px 0 4px}
 #list li{background:var(--key);border-radius:9px;padding:1px 9px;font-weight:700}
-#list li.top{background:var(--brand);color:#fff}
+#mine .top,.shown #mine li{background:var(--brand);color:#fff}
+#rest li{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+/* Once every word is shown there is nothing left to type, so the list takes the room. */
+.shown #found{padding-right:12px}
+.shown #list{height:150px}
+#flower button:disabled{cursor:default}#flower button:disabled:active{scale:1}
 @keyframes flutter{to{transform:translate(8px,10px) rotate(14deg)}}
-@media (min-height:900px) and (orientation:portrait){.card{gap:14px;padding:16px;--f:clamp(220px,min(100vw - 72px,100dvh - 532px),360px)}#list{height:110px}}
+@media (min-height:900px) and (orientation:portrait){.card{gap:14px;padding:16px;--f:clamp(220px,min(100vw - 72px,100dvh - 532px),360px)}#list{height:110px}.shown #list{height:210px}}
 /* Sideways: flower on the left, everything else on the right. */
-@media (min-width:600px) and (orientation:landscape){.card{--f:clamp(220px,min(100dvh - 132px,44vw),480px);width:min(100%,960px);padding:12px 16px;column-gap:24px;grid-template:"flower grow" auto "flower entry" auto "flower acts" auto "flower earth" auto "flower found" 1fr/auto minmax(0,1fr)}#flower{align-self:center}#found{display:flex;flex-direction:column}#list{flex:1 1 58px;height:auto;max-height:max(58px,100dvh - 422px)}}
+@media (min-width:600px) and (orientation:landscape){.card{--f:clamp(220px,min(100dvh - 132px,44vw),480px);width:min(100%,960px);padding:12px 16px;column-gap:24px;grid-template:"flower grow" auto "flower entry" auto "flower acts" auto "flower earth" auto "flower found" 1fr/auto minmax(0,1fr)}#flower{align-self:center}#found{display:flex;flex-direction:column}#list{flex:1 1 58px;height:auto;max-height:max(58px,100dvh - 422px)}.shown #list{height:auto;max-height:max(58px,100dvh - 316px)}}
 /* On a short sideways screen, keep play in view while clues and found words scroll. */
 @media (min-width:600px) and (max-height:480px) and (orientation:landscape){
   main{gap:4px}
@@ -74,7 +82,7 @@
   #entry{height:36px}
   #entry span{height:34px}
   #details{grid-area:details;display:grid;grid-template-areas:"earth" "found";align-content:start;gap:6px;overflow-y:auto;overscroll-behavior-y:contain;padding:2px 4px 4px;margin:-2px -4px -4px}
-  #list{height:auto;max-height:none;flex:none;overflow:visible}
+  #list,.shown #list{height:auto;max-height:none;flex:none;overflow:visible}
   #credit{flex:none}
 }
 :root[data-big] #clue,:root[data-big] #grow p{font-size:17px}
@@ -92,7 +100,7 @@
     <div class="acts" id="acts"><button class="btn alt" id="del">Delete</button><button class="btn alt" id="mix">Mix</button><button class="btn go" id="enter">Enter</button></div>
     <div id="details">
       <div id="earth"><p id="clue"></p><button class="btn alt" id="hint">Hint</button><button class="btn" id="over">See result</button></div>
-      <section id="found"><h2 id="count"></h2><ul id="list" tabindex="0" aria-labelledby="count"></ul></section>
+      <section id="found"><h2 id="count"></h2><div id="list" tabindex="0" role="group" aria-labelledby="count"><ul id="mine"></ul><div id="rest"></div></div><button class="btn alt" id="show">Show all words</button></section>
     </div>
   </div>
   <p id="credit" hidden></p>
@@ -105,16 +113,25 @@
     <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
     <li><b>Find the Earth word.</b> One word from nature uses all seven letters, some of them more than once if it's long. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
     <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
+    <li><b>Done looking?</b> Show all words lists the ones you didn't find. They don't count towards your flower, and you can't add more words after that. Unfound wild words stay a surprise.</li>
     <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
   </ul>
 </template>
+<div class="over" id="showOver" role="dialog" aria-modal="true" aria-labelledby="showH">
+  <div class="sheet">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="showH">Show all words?</h2>
+  <p>You'll see the words you haven't found, including the Earth word if it's still hiding. Your flower keeps what you grew, but you can't add more words to it.</p>
+  <div class="acts"><button class="btn" data-close>Keep growing</button><button class="btn alt" id="showYes">Show all words</button></div>
+  </div>
+</div>
 <div class="over" id="endOver" role="dialog" aria-modal="true" aria-labelledby="endH">
   <div class="sheet">
   <button class="x" data-close aria-label="Close">×</button>
   <h2 id="endH"></h2>
   <p id="endP"></p>
   <div class="fact" id="factBox"><b>Did you know?</b><span id="fact"></span></div>
-  <div class="acts"><button class="btn" data-close>Keep growing</button><button class="btn alt" id="copy">Copy result</button><button class="btn alt" id="another">Another flower</button><button class="btn alt" id="today">Today's flower</button><a class="btn alt" href="index.html">More games</a></div>
+  <div class="acts"><button class="btn" data-close id="back">Keep growing</button><button class="btn alt" id="copy">Copy result</button><button class="btn alt" id="another">Another flower</button><button class="btn alt" id="today">Today's flower</button><a class="btn alt" href="index.html">More games</a></div>
   </div>
 </div>
 <script src="regions.js"></script>
@@ -130,11 +147,12 @@ const DATA=(()=>{const b=atob(SEEDS),u=new Uint8Array(b.length);let s=20261217;f
 const KEY='earthword-seeds-v1',day=DAY;
 /* Raindrops needed for each stage. */
 const STAGES=[[0,'🌰 Seed'],[6,'🌱 Sprout'],[18,'🌿 Leaves'],[34,'🌷 Bud'],[60,'🌸 Full bloom']],LAST=STAGES.length-1;
-let idx,practice,pz,petals,found,hints,typed='';
+/* shown: the player asked for all the words, so this flower is finished. Shown words never join found. */
+let idx,practice,pz,petals,found,hints,shown,typed='';
 const drops=()=>found.reduce((n,w)=>n+rain(w),0),rain=w=>w.length+(w===pz.earth?7:0);
 const stage=()=>STAGES.filter(s=>drops()>=s[0]).length-1;
 const gotEarth=()=>found.includes(pz.earth);
-const save=()=>{if(!practice)try{localStorage.setItem(KEY,JSON.stringify({day,found,hints}))}catch(e){}};
+const save=()=>{if(!practice)try{localStorage.setItem(KEY,JSON.stringify({day,found,hints,shown}))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 $('#flower').innerHTML='<i class="stem"></i><i class="stem"></i>'+[0,1,2,3,4,5].map(i=>'<i class="back" style="--a:'+(i*60+30)+'deg"></i>').join('')+[0,1,2,3,4,5].map(i=>'<button class="petal" style="--a:'+i*60+'deg"><span></span></button>').join('')+'<button class="seed"></button><span class="pal" id="bee" aria-hidden="true">🐝</span><span class="pal" id="fly" aria-hidden="true">🦋</span>';
@@ -143,8 +161,8 @@ $('#flower').innerHTML='<i class="stem"></i><i class="stem"></i>'+[0,1,2,3,4,5].
 const grows=(p,list)=>list.filter(w=>w.includes(p.seed)&&[...w].every(c=>p.earth.includes(c)));
 /* n: 0 is today's flower; -1, -2 and so on are bonus flowers from earlier days, so tomorrow's stays a surprise. */
 const start=n=>{
- idx=n;practice=n<0;pz=practice?DATA.puzzles[mod(turn+n,DATA.puzzles.length)]:todays(DATA);pz={...pz,words:grows(pz,DATA.words),wild:grows(pz,DATA.wild)};found=[];hints=0;typed='';
- if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&Array.isArray(s.found)){found=s.found.filter(w=>pz.words.includes(w)||pz.wild.includes(w));hints=+s.hints||0}}catch(e){}
+ idx=n;practice=n<0;pz=practice?DATA.puzzles[mod(turn+n,DATA.puzzles.length)]:todays(DATA);pz={...pz,words:grows(pz,DATA.words),wild:grows(pz,DATA.wild)};found=[];hints=0;shown=false;typed='';
+ if(!practice)try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.day===day&&Array.isArray(s.found)){found=s.found.filter(w=>pz.words.includes(w)||pz.wild.includes(w));hints=+s.hints||0;shown=s.shown===true}}catch(e){}
  petals=shuffle([...new Set(pz.earth)].filter(c=>c!==pz.seed));
  $('#sub').textContent=practice?'Bonus flower':'No. '+(day+1)+' · '+shortDate;
  paint();
@@ -158,16 +176,22 @@ const paint=()=>{
  const d=drops(),s=stage(),got=gotEarth(),nx=STAGES[s+1];
  letters();paintEntry();
  $('#flower').dataset.stage=s;$('#fly').classList.toggle('on',s===LAST);$('#bee').classList.toggle('on',got);
- $('#stage').textContent=STAGES[s][1];$('#next').textContent=nx?'💧 '+(nx[0]-d)+' to '+nx[1].slice(3):'💧 '+d+' raindrops';
+ $('#stage').textContent=STAGES[s][1];$('#next').textContent=nx&&!shown?'💧 '+(nx[0]-d)+' to '+nx[1].slice(3):'💧 '+d+' raindrops';
  $('#bar i').style.width=Math.min(100,d/STAGES[LAST][0]*100)+'%';
- const shown=[...pz.earth].map((c,i)=>i<hints-1?c.toUpperCase():'_').join(' ');
- $('#clue').innerHTML=got?'🌍 You found the Earth word, <b></b>':hints?'🌍 <span></span> <b></b>':'🌍 One Earth word uses all seven letters.';
- if(got)$('#clue b').textContent=pz.earth.toUpperCase();
- else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=shown;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):pz.earth.length+' letters')}
- $('#hint').hidden=got||hints>pz.earth.length;$('#over').hidden=!got&&s<LAST;
+ const spelt=[...pz.earth].map((c,i)=>i<hints-1?c.toUpperCase():'_').join(' ');
+ $('#clue').innerHTML=got?'🌍 You found the Earth word, <b></b>':shown?'🌍 The Earth word was <b></b>':hints?'🌍 <span></span> <b></b>':'🌍 One Earth word uses all seven letters.';
+ if(got||shown)$('#clue b').textContent=pz.earth.toUpperCase();
+ else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=spelt;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):pz.earth.length+' letters')}
+ $('#hint').hidden=got||shown||hints>pz.earth.length;$('#over').hidden=!got&&!shown&&s<LAST;
  const every=found.filter(w=>pz.words.includes(w)).length,wild=found.length-every;
- $('#count').textContent='Your garden: '+every+' of '+pz.words.length+' words'+(wild?' and '+wild+' wild':'');
- $('#list').innerHTML=[...found].reverse().map(w=>'<li'+(w===pz.earth?' class="top"':'')+'>'+w+(w===pz.earth?' 🌍':pz.wild.includes(w)?' 🦋':'')+'</li>').join('');
+ $('#count').textContent='Found '+every+' of '+pz.words.length+' words'+(wild?', '+wild+' wild':'');
+ const chips=(ws,mark='')=>[...ws].sort().map(w=>'<li data-w="'+w+'"'+(w===pz.earth?' class="top"':'')+'>'+mark+w+(w===pz.earth?' 🌍':pz.wild.includes(w)?' 🦋':'')+'</li>').join('');
+ /* Wild words are a bonus from a big dictionary, hundreds on some flowers, so only the everyday ones are shown. */
+ const left=pz.words.filter(w=>!found.includes(w));
+ $('#mine').innerHTML=chips(found,shown?'✓ ':'');
+ $('#rest').innerHTML=shown?"<h3>Words you didn't find ("+left.length+')</h3><ul>'+chips(left)+'</ul>':'';
+ $('.card').classList.toggle('shown',shown);$('#entry').hidden=$('#acts').hidden=shown;$('#show').hidden=shown||!left.length;
+ document.querySelectorAll('#flower button').forEach(b=>b.disabled=shown);
 };
 const play=(el,cls)=>{el.classList.remove('shake','hop');void el.offsetWidth;el.classList.add(cls)};
 
@@ -184,26 +208,28 @@ const enter=()=>{
  if(found.includes(w))return nope('You already grew that one');
  if(!pz.words.includes(w)&&!pz.wild.includes(w))return nope('Not in our word list');
  const before=stage();found.push(w);typed='';save();paint();play($('#flower'),'hop');
+ const li=$('#mine [data-w="'+w+'"]');$('#list').scrollTop+=li.getBoundingClientRect().top-$('#list').getBoundingClientRect().top;play(li,'hop');
  const s=stage(),bloom=s===LAST&&before<LAST,earth=w===pz.earth;
  toast(earth?'You found the Earth word! 💧 '+rain(w):(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Wild word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
+const showAll=()=>{shown=true;typed='';save();closeAll();paint();$('#list').scrollTop=0;$('#list').focus();say('All words shown. The Earth word '+(gotEarth()?'is ':'was ')+pz.earth)};
 
 /* ---------- results ---------- */
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const showEnd=()=>{const got=gotEarth(),full=stage()===LAST;
- $('#endH').textContent=full?'In full bloom! 🌸':'Earth word found!';
- $('#endP').textContent='You grew '+plural(found.length,'word')+(got?' and found the Earth word, '+pz.earth.toUpperCase()+'.':'. The Earth word is still hiding. Can you find it?')+(full?'':' Keep going to reach full bloom.');
- $('#factBox').hidden=!got;$('#fact').textContent=pz.fact;$('#copy').hidden=practice;$('#today').hidden=!practice;open('#endOver')};
+ $('#endH').textContent=full?'In full bloom! 🌸':got?'Earth word found!':'Your flower';
+ $('#endP').textContent='You grew '+plural(found.length,'word')+(got?' and found the Earth word, '+pz.earth.toUpperCase()+'.':shown?'. The Earth word was '+pz.earth.toUpperCase()+'.':'. The Earth word is still hiding. Can you find it?')+(full||shown?'':' Keep going to reach full bloom.');
+ $('#factBox').hidden=!got&&!shown;$('#back').textContent=shown?'See the words':'Keep growing';$('#fact').textContent=pz.fact;$('#copy').hidden=practice;$('#today').hidden=!practice;open('#endOver')};
 
 /* ---------- buttons and keyboard ---------- */
 const click=(id,f)=>$(id).addEventListener('click',e=>{f(e);if(e.detail)document.activeElement.blur()});
 click('#flower',e=>add(e.target.closest('button')?.dataset.c));
 click('#del',del);click('#mix',mix);click('#enter',enter);click('#hint',hint);
-$('#over').addEventListener('click',showEnd);
+$('#over').addEventListener('click',showEnd);$('#show').addEventListener('click',()=>open('#showOver'));$('#showYes').addEventListener('click',showAll);
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||$('.over.on'))return;
+ if(e.ctrlKey||e.metaKey||e.altKey||shown||$('.over.on'))return;
  const onButton=document.activeElement.matches('button,a');
  if(/^[a-z]$/i.test(e.key))add(e.key.toLowerCase());
  else if(e.key==='Backspace')del();
@@ -215,7 +241,7 @@ $('#another').addEventListener('click',()=>{closeAll();start(idx-1)});
 $('#today').addEventListener('click',()=>{closeAll();start(0)});
 $('#copy').addEventListener('click',async()=>{
  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/seeds.html';
- const text='Earthword Seed Letters No. '+(day+1)+'\n\n'+STAGES.slice(0,stage()+1).map(s=>s[1].slice(0,2)).join('')+'\n'+STAGES[stage()][1].slice(3)+' with '+plural(found.length,'word')+'\n🌍 '+(gotEarth()?'Found the Earth word '+(hints?'with '+plural(hints,'hint'):'with no hints'):'Earth word still hiding')+'\n'+url;
+ const text='Earthword Seed Letters No. '+(day+1)+'\n\n'+STAGES.slice(0,stage()+1).map(s=>s[1].slice(0,2)).join('')+'\n'+STAGES[stage()][1].slice(3)+' with '+plural(found.length,'word')+'\n🌍 '+(gotEarth()?'Found the Earth word '+(hints?'with '+plural(hints,'hint'):'with no hints'):shown?'Peeked at the Earth word':'Earth word still hiding')+'\n'+url;
  try{await navigator.clipboard.writeText(text);toast('Copied. Share it with your crew!')}catch(e){toast('Copy is blocked here')}});
 start(0);
 showPhoto(pickPhoto(daily));

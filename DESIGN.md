@@ -25,6 +25,10 @@ Use the **All clues** control beside the current crossword clue. The sheet group
 
 Browser review on codex/clue-navigation-landscape covered phone, short landscape, tablet and desktop layouts, including clue selection focus and Seed Letters hint rotation. The short-landscape secondary panels use separate grid rows to prevent overlap. Scott authorized release on 25 December 2026 and PR #11 is merged to main. Device, VoiceOver and broader accessibility acceptance remain pending; approval does not certify those checks. See docs/DESIGN-AUDIT.md.
 
+## Seed Letters: found and shown words, 30 December 2026
+
+Scott asked for found words in alphabetical order and a way to show the rest. A new word hops into its place in the list and scrolls into view. **Show all words** sits beside the list and asks first, because it ends guessing for that flower. Afterwards the letters stop working, the typing controls make way for a taller list, and the player's words (green, with a tick) come before the outlined ones under "Words you didn't find". The difference never relies on colour alone. Shown words add no raindrops and don't count as found, and the Earth word and its fact appear without the bee. Only everyday words are shown: the wild ones are a bonus from a large dictionary, up to hundreds on one flower, so they stay a surprise.
+
 ## Where's home? and neighbours
 
 Scott approved this for the live site on 26 December 2026; device checks are still open. The exploration behind it is in Notion, under Project Docs.

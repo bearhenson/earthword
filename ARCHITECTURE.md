@@ -44,6 +44,8 @@ A page sets its name in `<body data-title>`, its How to play text in `<template 
 
 On short landscape viewports, Seed Letters gives its hint and found words a scrollable grid area alongside the flower, entry and actions. Portrait and taller landscape layouts keep the existing grid and scrolling structure. Little Crossword uses one puzzle state and clue selection handler for the inline lists and the All clues sheet. The sheet uses the shared dialog dismissal and focus trap. Selecting a clue closes the sheet and focuses the newly active crossword tile.
 
+Seed Letters saves `shown` beside `found` and `hints` for the day. It is set by Show all words, survives a reload, blocks further input and makes the launcher card say Done today. Shown words are worked out when the page is drawn and never join `found`, so raindrops, counts and the copied result only include the player's own words. A bonus flower keeps none of this.
+
 ## Responsive layout in local review
 
 Scott approved the A plus C responsive and design-quality iteration through ed6b1b4 for release to main on 20 December 2026 after local review. DESIGN.md defines the approved direction and docs/DESIGN-AUDIT.md records measurements and feedback.

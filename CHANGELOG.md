@@ -2,6 +2,16 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## 2026-12-30
+
+### Added
+
+- **Show all words** in Seed Letters: when you're done looking, see the words you didn't find. The ones you found are green with a tick, the rest are outlined and earn nothing, and that flower is then finished.
+
+### Changed
+
+- Seed Letters lists the words you find in alphabetical order.
+
 ## 2026-12-28
 
 ### Fixed
