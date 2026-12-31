@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=60)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
 <link rel="stylesheet" href="shell.css">
 <style>
 .card{--f:clamp(176px,min(100vw - 60px,100dvh - 453px),400px);padding:10px;display:grid;gap:8px;width:min(100%,520px);grid-template:"grow" "entry" "flower" "acts" "earth" "found"/minmax(0,1fr)}

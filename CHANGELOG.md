@@ -8,10 +8,12 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 
 - **Show all words** in Seed Letters: when you're done looking, see the words you didn't find. The ones you found are green with a tick, the rest are outlined and earn nothing, and that flower is then finished.
 - **Show hints** in Seed Letters: a grid counts the puzzle's everyday words by first letter and length, with totals, and a list below counts them by first two letters.
+- **See-through board** in Settings: slide from 0% to 60% to choose how much of the picture shows behind every game. It is remembered on your device.
 
 ### Changed
 
 - Seed Letters lists the words you find in alphabetical order.
+- The board, keys, panels and top buttons are now 50% see-through in every game and on the home page, and the picture behind them is sharp instead of blurred.
 
 ## 2026-12-28
 

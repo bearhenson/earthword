@@ -19,8 +19,9 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [ ] Verify the released Seed Letters landscape layout and Little Crossword All clues sheet on iPhone 13 mini and iPad mini 6.
 - [x] List found Seed Letters words alphabetically and add Show all words. Scott asked for both, and for the release to main, on 30 December 2026.
 - [x] Build Show hints for Seed Letters, which Scott asked for on 30 December 2026.
-- [ ] Scott approves the release of Show hints to main.
-- [ ] Try Show all words and Show hints on iPhone 13 mini and iPad mini 6, and with VoiceOver.
+- [x] Make the board and controls 50% see-through in every game, with a See-through board setting.
+- [x] Scott approved the release of Show hints and the see-through board to main on 30 December 2026 (PR #17).
+- [ ] Try Show all words, Show hints and the see-through board on iPhone 13 mini and iPad mini 6, and with VoiceOver.
 
 ## Local nature: where's home?
 

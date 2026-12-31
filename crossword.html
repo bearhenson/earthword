@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <!-- The colour-blind and bigger-text choices are the word game's own settings, shared on this device. -->
-<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=60)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
 <link rel="stylesheet" href="shell.css">
 <style>
 :root{--lit:light-dark(#cde6f5,#23506b)}
@@ -25,7 +25,7 @@
 .side{display:flex;flex-direction:column;gap:10px;width:100%}
 /* Tiles take what the header, clue and keys leave; when that is too little the page scrolls instead of shrinking them further. */
 #grid{--t:clamp(44px,min((100vw - 48px)/5,(100dvh - 398px)/5),84px);display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:5px;flex:none}
-.tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:light-dark(#fff,#1d2925);padding:0;cursor:pointer}
+.tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:light-dark(rgb(255 255 255/var(--a)),rgb(29 41 37/var(--a)));padding:0;cursor:pointer}
 .tile small{position:absolute;top:9%;left:15%;font:600 max(11px,calc(var(--t)*.21))/1 Fredoka,sans-serif}
 .tile.lit{background:var(--lit)}
 .tile.cur{background:var(--near);color:var(--nearInk)}

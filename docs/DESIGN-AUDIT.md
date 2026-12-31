@@ -345,4 +345,12 @@ Checked on claude/project-thread-b3v22a in the built-in Chromium browser at 320 
 
 Passed: the grid's totals match the 29 everyday words of the day, found ones included, and match the number Show all words lists; both buttons beside the word list are 88 × 44; Escape and Keep growing close the pop-up; the buttons go away after Show all words. The longest puzzle has ten word lengths, so extra columns were added to the grid by hand at 320 px. That made the whole pop-up slide sideways and hid the totals. Now only the grid scrolls and the totals stay in view. The existing regression scripts pass, with a new one for the counts.
 
-At 320 × 568 the page scrolls about 80 px to reach the end of the word list. Not checked: Safari, real iPhone, iPad and Mac, and VoiceOver. Release awaits Scott's approval.
+At 320 × 568 the page scrolls about 80 px to reach the end of the word list. Not checked: Safari, real iPhone, iPad and Mac, and VoiceOver. Scott approved the release on 30 December 2026.
+
+## See-through board: 30 December 2026
+
+Checked in the built-in Chromium browser: the launcher at 375 × 629 (light and dark) and Settings at 320 × 568 with Bigger text; Daily Word at 375 × 629 (light and dark) and 1440 × 780 (light and dark); Little Crossword at 375 × 629, 744 × 1050 (dark) and 1440 × 780; Seed Letters at 375 × 629 and 812 × 330. No console errors.
+
+Passed: the board starts at 50%; the setting changes it at once, is kept after a reload, and reaches solid at 0%. The contrast check now includes the main text, headings and keys on the see-through layers over plain black in light mode and plain white in dark mode. It found headings and dark keys below 4.5:1, so their colours were changed; all pass at 50% and 60%. The other regression scripts pass.
+
+Not checked: every daily photo, text that sits on the card alone, reduced transparency in a browser, Safari, real iPhone, iPad and Mac, and VoiceOver.
