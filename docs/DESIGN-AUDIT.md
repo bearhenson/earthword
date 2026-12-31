@@ -367,7 +367,7 @@ Not checked: smoothness, because the browser pane was hidden and does not animat
 
 Checked on claude/project-thread-b3v22a in the built-in Chromium browser with nine words found, at 375 × 629 (light), 744 × 1050 (dark) and 1440 × 780 (light), at 50% see-through. Each two-letter pair has its own row with the found count, the total and the found words. Long lists wrap beside their pair, nothing scrolls sideways, and there were no console errors. The regression scripts pass.
 
-Not checked: Bigger text, Safari, real devices and VoiceOver. Release awaits Scott's approval.
+Not checked: Bigger text, Safari, real devices and VoiceOver. Scott approved the release on 30 December 2026.
 
 ## Daily photo on the home screen: 30 December 2026
 
@@ -377,4 +377,4 @@ Passed: the launcher shows the same photo as the games, with links to the photog
 
 On a short sideways phone (812 × 330) the credit is reached by scrolling a little.
 
-Not checked: every daily photo, the launcher with a home region chosen, Bigger text, Safari, real devices and VoiceOver. Release awaits Scott's approval.
+Not checked: every daily photo, the launcher with a home region chosen, Bigger text, Safari, real devices and VoiceOver. Scott approved the release on 30 December 2026.
