@@ -190,7 +190,7 @@ const showOpts=()=>Object.entries(OPTS).forEach(([id,[d]])=>$('#'+id).setAttribu
 Object.entries(OPTS).forEach(([id,[d,key]])=>$('#'+id).addEventListener('click',()=>{const on=!(d in root.dataset);if(on)root.dataset[d]='';else delete root.dataset[d];sset(key,on?'1':'0');showOpts();refit()}));
 showOpts();
 const see=$('#optSee input'),showSee=()=>{$('#optSee .val').textContent=see.value+'%';see.setAttribute('aria-valuetext',see.value+'%')};
-see.value=root.style.getPropertyValue('--see')||50;showSee();
+see.value=root.style.getPropertyValue('--see')||45;showSee();
 see.addEventListener('input',()=>{root.style.setProperty('--see',see.value);sset('earthword-see',see.value);showSee()});
 
 /* ---------- home region: the player picks it from a list, it stays on this device, and no location is ever asked for ---------- */

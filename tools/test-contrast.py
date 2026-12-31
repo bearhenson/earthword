@@ -41,7 +41,7 @@ def mix(top, under, amount):
     return [t * amount + u * (1 - amount) for t, u in zip(top, under)]
 
 
-# Text at the default 50% see-through, over the worst photo: black in light mode, white in dark mode.
+# Text at 50% see-through, a little past the 45% default, over the worst photo: black in light mode, white in dark mode.
 # Further up, letters rely on the glow in their old background colour, so that pair is what has to stand out.
 shell = (Path(__file__).resolve().parents[1] / 'shell.js').read_text()
 assert re.search(r'id="optSee".*?min="0" max="100"', shell), 'the see-through slider goes all the way'

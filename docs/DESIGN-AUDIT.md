@@ -398,3 +398,11 @@ Scott agreed to rename wild words to Bonus words and to move familiar ones onto 
 The puzzle check, the ten-year schedule check and the rest of the Node suite pass. In a browser, a flower already in progress kept its words and raindrops, and its count changed from "8 of 29 words, 6 wild" to "12 of 57 words, plus 2 bonus". The game and Where to look were inspected at 375 × 629, 744 × 1050 (dark) and 1440 × 780. The word choice is a judgement, not a measured one, so families may still meet a familiar word marked as a bonus. Physical devices, Safari, VoiceOver and Bigger text were not checked.
 
 Scott approved the release of this and the found-words fix to main on 30 December 2026 (PR 20). The unchecked items above stay open.
+
+## See-through default at 45%: 31 December 2026
+
+Scott tried the game on a phone, reported that the see-through look did not work as well as on the desktop, and asked for a 45% default, merged and live.
+
+All four pages were rendered at 375 × 629 in WebKit, Safari's engine, on the Mac (macOS 27.2). Colours, glow, tiles, keys, pop-ups and the slider drew correctly, so no separate phone fault was found. On a phone the card covers almost the whole picture, so the photo sits behind nearly all the text. With nothing saved, every page and the Settings slider now start at 45%; moving the slider still saves the player's own choice. The contrast check passes at 50%, which is stricter than the new default.
+
+This was not a real iPhone, and the Home Screen app, touch dragging of the slider and VoiceOver were not checked.

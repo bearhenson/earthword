@@ -2,6 +2,12 @@
 
 Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 
+## 2026-12-31
+
+### Changed
+
+- The game now starts 45% see-through instead of 50%, so it is easier to read, especially on phones. If you have moved the See-through game slider, your own choice stays.
+
 ## 2026-12-30
 
 ### Added
