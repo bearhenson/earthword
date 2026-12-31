@@ -31,7 +31,7 @@ Scott asked for found words in alphabetical order and a way to show the rest. A 
 
 **Show hints** sits under Show all words and says where to look, never which words are left. Scott chose to count the same words Show all words lists, found or not, so the numbers stay the same all day and wild words are left out. A grid counts them by first letter and length, with totals at the far right and along the bottom, and a list below counts them by first two letters. On a narrow screen a wide grid scrolls sideways in its own box. Scott approved the release on 30 December 2026.
 
-Scott then asked to see their own progress in the two-letter list. Each pair now has its own row with how many are found out of the total, such as "GO 4 of 7", and the found words beside it. Words still to find are never named. Found wild words are left out, because the totals don't count them. Scott approved this change for release on 30 December 2026 (PR 19).
+Scott then asked to see their own progress in the two-letter list. Each pair now has its own row with how many are found out of the total, such as "GO 4 of 7", and the found words beside it. Words still to find are never named. Scott approved this change for release on 30 December 2026 (PR 19). That version left out found wild words, and Scott reported them as missing the same day. Every found word is now listed: wild ones carry their 🦋, stay out of the counts, and get a row without a total when no everyday word starts with those letters. A short line explains this when the player has found any.
 
 ## See-through game, 30 December 2026
 

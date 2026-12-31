@@ -73,7 +73,7 @@ body:has(.over.on)>:is(header,main){opacity:0}
 .sheet{text-align:left}
 .sheet p{margin:0 0 12px}
 .x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--keyBg);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
-.sheet h2{padding-right:44px}
+.sheet h2{padding-right:44px}.sheet h2+p{padding-right:40px}
 #helpOver .sheet{padding:20px;display:flex;flex-direction:column;overflow:hidden;height:min(700px,calc(100dvh - 32px))}
 .help-top{display:flex;align-items:center;gap:12px;flex:none}
 .help-top h2{flex:1;padding:0;margin:0;font-size:26px}

@@ -44,7 +44,7 @@ A page sets its name in `<body data-title>`, its How to play text in `<template 
 
 On short landscape viewports, Seed Letters gives its hint and found words a scrollable grid area alongside the flower, entry and actions. Portrait and taller landscape layouts keep the existing grid and scrolling structure. Little Crossword uses one puzzle state and clue selection handler for the inline lists and the All clues sheet. The sheet uses the shared dialog dismissal and focus trap. Selecting a clue closes the sheet and focuses the newly active crossword tile.
 
-Seed Letters saves `shown` beside `found` and `hints` for the day. It is set by Show all words, survives a reload, blocks further input and makes the launcher card say Done today. Shown words are worked out when the page is drawn and never join `found`, so raindrops, counts and the copied result only include the player's own words. A bonus flower keeps none of this. Show hints counts the puzzle's everyday words each time it opens and saves nothing; `node tools/test-seed-hints.cjs` checks its grid, totals, two-letter counts and found words.
+Seed Letters saves `shown` beside `found` and `hints` for the day. It is set by Show all words, survives a reload, blocks further input and makes the launcher card say Done today. Shown words are worked out when the page is drawn and never join `found`, so raindrops, counts and the copied result only include the player's own words. A bonus flower keeps none of this. Show hints counts the puzzle's everyday words each time it opens and saves nothing; `node tools/test-seed-hints.cjs` checks its grid, totals, two-letter counts and found words, including wild ones, which are listed but never counted.
 
 ## Responsive layout in local review
 

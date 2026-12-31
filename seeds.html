@@ -141,6 +141,7 @@
   <p id="hintsP"></p>
   <div id="gridBox" tabindex="0" role="group" aria-label="Words by first letter and length"></div>
   <h3>By first two letters</h3>
+  <p id="wildP" hidden>Your 🦋 wild words are listed too, but the numbers only count everyday words.</p>
   <ul id="pairs"></ul>
   <div class="acts"><button class="btn" data-close>Keep growing</button></div>
   </div>
@@ -242,7 +243,7 @@ const enter=()=>{
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
-/* Counts every everyday word, found or not, and lists only the player's own words: a gentle hint about where to look. */
+/* Counts every everyday word, found or not, and names only words the player has found: a gentle hint about where to look. */
 const showHints=()=>{
  const tally=key=>pz.words.reduce((t,w)=>(t[key(w)]=(t[key(w)]||0)+1,t),{});
  const cells=tally(w=>w[0]+w.length),rows=tally(w=>w[0]),cols=tally(w=>w.length),pairs=tally(w=>w.slice(0,2));
@@ -251,7 +252,12 @@ const showHints=()=>{
  $('#gridBox').innerHTML='<table><thead><tr><th scope="col"><span class="sr">First letter</span></th>'+lengths.map(n=>'<th scope="col">'+n+'<span class="sr"> letters</span></th>').join('')+'<th scope="col" class="sum">Total</th></tr></thead><tbody>'
   +firsts.map(c=>'<tr><th scope="row">'+c.toUpperCase()+'</th>'+lengths.map(n=>td(cells[c+n])).join('')+td(rows[c],'sum')+'</tr>').join('')
   +'<tr><th scope="row" class="sum">Total</th>'+lengths.map(n=>td(cols[n],'sum')).join('')+td(pz.words.length,'sum')+'</tr></tbody></table>';
- $('#pairs').innerHTML=firsts.map(c=>'<li><b>'+c.toUpperCase()+'</b><ul>'+Object.keys(pairs).sort().filter(p=>p[0]===c).map(p=>{const mine=pz.words.filter(w=>w.startsWith(p)&&found.includes(w)).sort();return '<li><span>'+p.toUpperCase()+' '+mine.length+' of '+pairs[p]+'</span><i>'+mine.join(', ')+'</i></li>'}).join('')+'</ul></li>').join('');
+ /* Found wild words are listed with their 🦋 but never counted, so a pair with only wild words has no total. */
+ const starts=[...new Set([...Object.keys(pairs),...found.map(w=>w.slice(0,2))])].sort();
+ $('#wildP').hidden=!found.some(w=>pz.wild.includes(w));
+ $('#pairs').innerHTML=[...new Set(starts.map(p=>p[0]))].map(c=>'<li><b>'+c.toUpperCase()+'</b><ul>'+starts.filter(p=>p[0]===c).map(p=>{
+  const mine=found.filter(w=>w.startsWith(p)).sort(),every=mine.filter(w=>pz.words.includes(w)).length;
+  return '<li><span>'+p.toUpperCase()+(pairs[p]?' '+every+' of '+pairs[p]:'')+'</span><i>'+mine.map(w=>w+(pz.wild.includes(w)?' 🦋':'')).join(', ')+'</i></li>'}).join('')+'</ul></li>').join('');
  open('#hintsOver')};
 const showAll=()=>{shown=true;typed='';save();closeAll();paint();$('#list').scrollTop=0;$('#list').focus();say('All words shown. The Earth word '+(gotEarth()?'is ':'was ')+pz.earth)};
 

@@ -16,6 +16,11 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 - Seed Letters lists the words you find in alphabetical order.
 - The board, tiles, keys, buttons, flower and pop-ups are now 50% see-through in every game and on the home page, and the picture behind them is sharp instead of blurred. The game steps aside while a pop-up is open.
 
+### Fixed
+
+- Show hints in Seed Letters now lists every word you have found. Wild words were missing; they appear with their 🦋 and still don't change the counts.
+- The close button no longer covers the first lines of text in pop-ups.
+
 ## 2026-12-28
 
 ### Fixed

@@ -378,3 +378,9 @@ Passed: the launcher shows the same photo as the games, with links to the photog
 On a short sideways phone (812 × 330) the credit is reached by scrolling a little.
 
 Not checked: every daily photo, the launcher with a home region chosen, Bigger text, Safari, real devices and VoiceOver. Scott approved the release on 30 December 2026.
+
+## Found wild words in Show hints: 30 December 2026
+
+Scott reported found words missing from Where to look, with screenshots. All six missing words were wild ones, which the first version left out on purpose. They are now listed with their 🦋 and kept out of the counts. The same screenshots showed the close button covering the end of the first line, so text under a pop-up's title now stops short of it.
+
+Browser checks used the same 14 words as the screenshots. All 14 appear and the counts are unchanged (8 of 29 everyday words). The sheet was inspected at 1440 × 780, 375 × 629 and 744 × 1050, the last in dark mode, with no sideways scrolling at phone width. The Node test suite passes, with new cases for wild words. Physical devices, Safari, VoiceOver and Bigger text were not checked.
