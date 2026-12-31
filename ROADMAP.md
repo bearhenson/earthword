@@ -28,7 +28,7 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Scott approved the release of found words in Show hints and the home screen photo to main on 30 December 2026 (PR #19).
 - [x] Fix found wild words missing from Show hints, which Scott reported on 30 December 2026.
 - [x] Rename wild words to Bonus words, show "8 of 29 words, plus 6 bonus" and move familiar words onto the main list, as Scott agreed on 30 December 2026.
-- [ ] Scott approves the release of both to main (PR #20).
+- [x] Scott approved the release of both to main on 30 December 2026 (PR #20).
 - [ ] Try Show all words, Show hints and the see-through setting on iPhone 13 mini and iPad mini 6, and with VoiceOver.
 
 ## Local nature: where's home?

@@ -396,3 +396,5 @@ Scott agreed to rename wild words to Bonus words and to move familiar ones onto 
 | Bonus words, middle flower | 85 | 68 |
 
 The puzzle check, the ten-year schedule check and the rest of the Node suite pass. In a browser, a flower already in progress kept its words and raindrops, and its count changed from "8 of 29 words, 6 wild" to "12 of 57 words, plus 2 bonus". The game and Where to look were inspected at 375 × 629, 744 × 1050 (dark) and 1440 × 780. The word choice is a judgement, not a measured one, so families may still meet a familiar word marked as a bonus. Physical devices, Safari, VoiceOver and Bigger text were not checked.
+
+Scott approved the release of this and the found-words fix to main on 30 December 2026 (PR 20). The unchecked items above stay open.
