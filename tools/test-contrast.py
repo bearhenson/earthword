@@ -34,4 +34,27 @@ for dark in (False, True):
             low, high = sorted([luminance(colour(foreground)), luminance(colour(background))])
             ratio = (high + .05) / (low + .05)
             assert ratio >= 4.5, (foreground, background, dark, cb, ratio)
-print('40 light/dark and colour-blind palette contrast checks passed')
+
+# Text on the page over the worst photo (black in light, white in dark), at the default 50% and the setting's 60% limit.
+most = int(re.search(r'id="optSee".*?max="(\d+)"', (Path(__file__).resolve().parents[1] / 'shell.js').read_text())[1])
+page = dict(re.findall(r'--([\w]+):([^;}]+)', re.search(r'\nheader,main\{([^}]+)\}', css)[1] + ';' + re.search(r'\nmain\{([^}]+)\}', css)[1]))
+
+
+def layer(value, dark, a, under):
+    rgb, alpha = re.findall(r'rgb\(([\d ]+)/(var\(--a\)|calc\(var\(--a\) \+ \.1\))\)', value)[dark]
+    a = min(1, a + (.1 if 'calc' in alpha else 0))
+    return [int(c) * a + u * (1 - a) for c, u in zip(rgb.split(), under)]
+
+
+for dark in (False, True):
+    for see in (50, most):
+        a = 1 - see / 100
+        card = layer(base['panel'], dark, a, [255 * dark] * 3)
+        for surface, texts in [('panel', ('ink', 'brandInk')), ('key', ('ink',)), ('kb', ('kbInk',)), ('kbFn', ('kbInk',))]:
+            back = luminance('#' + ''.join(f'{round(c):02x}' for c in layer(page.get(surface, base.get(surface)), dark, a, card)))
+            for text in texts:
+                value = page.get(text, base[text])
+                front = luminance(value[11:-1].split(',')[dark].strip())
+                ratio = (max(front, back) + .05) / (min(front, back) + .05)
+                assert ratio >= 4.5, ('see-through', surface, text, dark, see, ratio)
+print('40 light/dark and colour-blind palette contrast checks and the see-through text checks passed')

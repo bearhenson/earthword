@@ -22,14 +22,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=60)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
 <link rel="stylesheet" href="shell.css">
 <style>
 .card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 12px 12px;width:min(100%,460px)}
 .hero{width:100%}
 .hero .logo{width:min(74%,300px);margin:0 auto}
 #games{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
-.game{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;height:100%;padding:12px;border-radius:22px;background:var(--solid);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--edge),0 8px 18px rgba(0,0,0,.14);transition:transform .15s,box-shadow .15s}
+.game{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;height:100%;padding:12px;border-radius:22px;background:var(--panel);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--edge),0 8px 18px rgba(0,0,0,.14);transition:transform .15s,box-shadow .15s}
 .game:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--edge),0 14px 24px rgba(0,0,0,.18)}
 .game:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
 .art{width:92px;height:92px;border-radius:18px;background:var(--tint);display:block}

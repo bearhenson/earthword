@@ -101,6 +101,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="toast" role="status" aria
     <div class="opts">
       <button class="opt" id="optCb" role="switch" aria-checked="false"><span class="cbdemo" aria-hidden="true"><span class="tile ok">A</span><span class="tile near">B</span></span><span><b>Colour-blind tiles</b><small>Orange and blue tiles in place of green and gold.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optBig" role="switch" aria-checked="false"><span aria-hidden="true" style="font:700 22px Fredoka,sans-serif;width:56px;text-align:center;flex:none">Aa</span><span><b>Bigger text</b><small>Larger hints, facts and buttons.</small></span><span class="sw" aria-hidden="true"></span></button>
+      <label class="opt" id="optSee"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">🏞️</span><span><b>See-through board</b><small>See more of the picture behind the game.</small><input type="range" min="0" max="60" step="5" aria-label="See-through board"></span><span class="val" aria-hidden="true"></span></label>
       <button class="opt" id="optSound"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">🎧</span><span><b>Calm sounds</b><small>Nature sounds or gentle music while you play.</small></span><span class="val"></span></button>
       <button class="opt" id="optHome"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">🏡</span><span><b>Where's home?</b><small id="homeNow"></small></span><span class="val" aria-hidden="true">›</span></button>
     </div>
@@ -188,6 +189,9 @@ const OPTS={optCb:['cb','earthword-cb'],optBig:['big','earthword-big']};
 const showOpts=()=>Object.entries(OPTS).forEach(([id,[d]])=>$('#'+id).setAttribute('aria-checked',d in root.dataset));
 Object.entries(OPTS).forEach(([id,[d,key]])=>$('#'+id).addEventListener('click',()=>{const on=!(d in root.dataset);if(on)root.dataset[d]='';else delete root.dataset[d];sset(key,on?'1':'0');showOpts();refit()}));
 showOpts();
+const see=$('#optSee input'),showSee=()=>{$('#optSee .val').textContent=see.value+'%';see.setAttribute('aria-valuetext',see.value+'%')};
+see.value=root.style.getPropertyValue('--see')||50;showSee();
+see.addEventListener('input',()=>{root.style.setProperty('--see',see.value);sset('earthword-see',see.value);showSee()});
 
 /* ---------- home region: the player picks it from a list, it stays on this device, and no location is ever asked for ---------- */
 const homeRegion=()=>REGIONS.find(r=>r.id===sget('earthword-home'));
@@ -277,14 +281,5 @@ ${pines(22,770,120,'#07131e','#07131e',61)}
 ${ridge(950,50,4,'#081420',71)}`};
 
 const SC=[{n:"Forest morning",bg:"#8fcbe6",f:forest,k:"forest"},{n:"Ocean shore",bg:"#62bfe6",f:ocean,k:"ocean"},{n:"Mountain lake",bg:"#9fd0ee",f:mountains,k:"mountains"},{n:"Aurora night",bg:"#050d1c",f:aurora,k:"aurora"}];
-/* The card's frosted glass: a small soft copy of the scenery, drawn once and stretched over the screen behind the card. Canvas 0 holds the drawn scene, canvas 1 the photo. */
-$('.card').insertAdjacentHTML('beforeend','<div class="glass" aria-hidden="true" hidden><canvas></canvas><canvas></canvas></div>');
-const frosts=[...document.querySelectorAll('.glass canvas')];
-const frost=(c,img,w,h)=>{const small=Math.max(80,Math.round(w*Math.max(innerWidth/w,innerHeight/h)/5));let from=img;
- // Halve it step by step: one big jump leaves speckles.
- while(w>small*2){const half=document.createElement('canvas');half.width=w=Math.round(w/2);half.height=h=Math.round(h/2);half.getContext('2d').drawImage(from,0,0,w,h);from=half}
- c.width=small;c.height=Math.round(h*small/w);c.getContext('2d').drawImage(from,0,0,c.width,c.height)};
-let drawn;
-const drawSvg=x=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${x.f()}</svg>`,img=drawn=new Image();
-$('#scene').innerHTML=svg;document.body.style.background=x.bg;
-img.onload=()=>{if(img!==drawn)return;frost(frosts[0],img,1600,1000);$('.glass').hidden=false};img.src='data:image/svg+xml,'+encodeURIComponent(svg.replace('<svg','<svg width="1600" height="1000"'))};
+const drawSvg=x=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${x.f()}</svg>`;
+$('#scene').innerHTML=svg;document.body.style.background=x.bg};
