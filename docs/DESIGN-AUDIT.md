@@ -362,3 +362,19 @@ Checked on claude/project-thread-b3v22a in the built-in Chromium browser. At 100
 Passed: the slider reaches 100%, and every surface seen fades, pop-ups included. Letters, icons and outlines stay. Tile and key colours show as outlines. The first try left dark letters and outlines hard to see over the dark part of the photo, so the glow was made stronger and outlines got a light edge. The growth bar had vanished at 100%, so it got an outline too. The contrast check passes for text at 50% and for each main text colour against its glow. The other regression scripts pass.
 
 Not checked: smoothness, because the browser pane was hidden and does not animate there; every daily photo; Bigger text and colour-blind tiles at 100%; the Daily Word results; Safari, real iPhone, iPad and Mac, and VoiceOver. Small text at 100% depends on the photo and is harder to read than at 50%. Scott approved the release on 30 December 2026.
+
+## Found words in Show hints: 30 December 2026
+
+Checked on claude/project-thread-b3v22a in the built-in Chromium browser with nine words found, at 375 × 629 (light), 744 × 1050 (dark) and 1440 × 780 (light), at 50% see-through. Each two-letter pair has its own row with the found count, the total and the found words. Long lists wrap beside their pair, nothing scrolls sideways, and there were no console errors. The regression scripts pass.
+
+Not checked: Bigger text, Safari, real devices and VoiceOver. Scott approved the release on 30 December 2026.
+
+## Daily photo on the home screen: 30 December 2026
+
+Checked on claude/project-thread-b3v22a in the built-in Chromium browser: the launcher at 375 × 629, 320 × 568, 812 × 330 and 1440 × 780 (light) and 744 × 1050 (dark) at 50% see-through, and at 375 × 629 with a dark aurora photo at 50% and 100%.
+
+Passed: the launcher shows the same photo as the games, with links to the photographer and Unsplash, and Help repeats the credit. The credit was first cut off on short phones, so the game cards there are tighter; the page now fits at 375 × 629 and 320 × 568 without scrolling. The black tagline was hard to read over the dark photo at 100%, so it now has a soft light edge. The regression scripts pass.
+
+On a short sideways phone (812 × 330) the credit is reached by scrolling a little.
+
+Not checked: every daily photo, the launcher with a home region chosen, Bigger text, Safari, real devices and VoiceOver. Scott approved the release on 30 December 2026.

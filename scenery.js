@@ -1,4 +1,4 @@
-/* The scenery behind all three games: today's drawn scene and photo, chosen from the date and the daily word so the background is the same in every game. Loaded after shell.js and words.js. */
+/* The scenery behind the launcher and all three games: today's drawn scene and photo, chosen from the date and the daily word so the background is the same on every page. Loaded after shell.js and words.js. */
 /* The words, facts, hints and Wikipedia links (WIKI: only words whose article isn't simply the word) live in words.js, scrambled so a peek at the source doesn't give the answers away. tools/words.py opens and saves it; this unscrambles it with the same seed and steps. */
 const {W,WIKI,FIX={}}=(()=>{const b=atob(EARTHWORD),u=new Uint8Array(b.length);let s=20261217;for(let i=0;i<b.length;i++){s=(Math.imul(s,1103515245)+12345)>>>0;u[i]=b.charCodeAt(i)^(s>>>24)}return JSON.parse(new TextDecoder().decode(u))})();
 

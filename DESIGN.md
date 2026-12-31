@@ -14,7 +14,7 @@ Scott asked for a launcher as the main screen and one common set of buttons in e
 - **Same buttons, same places.** Home at the left edge, then the game's name, then How to play, Settings and Full screen. Targets are 44 px. Names show beside the icons from 900 px wide; narrower screens keep accessible names and tooltips.
 - **One guide and one Settings.** Every game uses the How to Play, Credits and About tabs. Colour-blind tiles, Bigger text and Calm sounds apply everywhere; a game's own switches sit under their own heading.
 - **Moved to make room.** Calm sounds moved from the header into Settings. The stats button is gone because See results appears when a game ends. The tagline moved from the wide game header to the launcher logo.
-- **One background.** All three games show the same daily scene and photo, with its credit. The launcher keeps the drawn forest.
+- **One background.** The launcher and all three games show the same daily scene and photo, with its credit. The launcher kept the drawn forest until Scott asked for the daily photo there too on 30 December 2026. The photo never matches the day's word, so it gives nothing away. On short phones the game cards are a little tighter so the credit fits without scrolling, and the tagline has a soft edge so it reads over dark photos. Scott approved this change for release on 30 December 2026 (PR 19).
 - **Always a way on.** Every result offers More games.
 
 ## Seed Letters and Little Crossword: 25 December 2026 release
@@ -29,7 +29,9 @@ Browser review on codex/clue-navigation-landscape covered phone, short landscape
 
 Scott asked for found words in alphabetical order and a way to show the rest. A new word hops into its place in the list and scrolls into view. **Show all words** sits beside the list and asks first, because it ends guessing for that flower. Afterwards the letters stop working, the typing controls make way for a taller list, and the player's words (green, with a tick) come before the outlined ones under "Words you didn't find". The difference never relies on colour alone. Shown words add no raindrops and don't count as found, and the Earth word and its fact appear without the bee. Only everyday words are shown: the wild ones are a bonus from a large dictionary, up to hundreds on one flower, so they stay a surprise.
 
-**Show hints** sits under Show all words and says where to look, never which words are left. Scott chose to count the same words Show all words lists, found or not, so the numbers stay the same all day and wild words are left out. A grid counts them by first letter and length, with totals at the far right and along the bottom, and a list below counts them by first two letters. On a narrow screen a wide grid scrolls sideways in its own box while the totals stay in view. Scott approved the release on 30 December 2026.
+**Show hints** sits under Show all words and says where to look, never which words are left. Scott chose to count the same words Show all words lists, found or not, so the numbers stay the same all day and wild words are left out. A grid counts them by first letter and length, with totals at the far right and along the bottom, and a list below counts them by first two letters. On a narrow screen a wide grid scrolls sideways in its own box. Scott approved the release on 30 December 2026.
+
+Scott then asked to see their own progress in the two-letter list. Each pair now has its own row with how many are found out of the total, such as "GO 4 of 7", and the found words beside it. Words still to find are never named. Found wild words are left out, because the totals don't count them. Scott approved this change for release on 30 December 2026 (PR 19).
 
 ## See-through game, 30 December 2026
 
