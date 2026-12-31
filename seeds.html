@@ -69,9 +69,12 @@
 #gridBox .none{color:var(--soft);font-weight:500}
 #hintsOver h3{font:600 17px Fredoka,sans-serif;margin:0 0 6px}
 #pairs{list-style:none;margin:0 0 16px;padding:0}
-#pairs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:4px 0}
-#pairs b{width:20px}
-#pairs span{background:var(--keyBg);border-radius:9px;padding:1px 9px;font-weight:700}
+#pairs>li{display:flex;align-items:baseline;gap:8px;padding:4px 0}
+#pairs b{flex:none;width:20px}
+#pairs ul{flex:1;min-width:0;list-style:none;margin:0;padding:0}
+#pairs li li{display:flex;align-items:baseline;gap:10px;padding:3px 0}
+#pairs span{flex:none;background:var(--keyBg);border-radius:9px;padding:1px 9px;font-weight:700;font-variant-numeric:tabular-nums}
+#pairs i{font-style:normal;overflow-wrap:anywhere;min-width:0}
 #found h2{font:600 15px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px}
 #list{height:59px;overflow-y:auto}
 #list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
@@ -126,7 +129,7 @@
     <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
     <li><b>Find the Earth word.</b> One word from nature uses all seven letters, some of them more than once if it's long. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
     <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
-    <li><b>Need a nudge?</b> Show hints counts all the everyday words by first letter, length and first two letters.</li>
+    <li><b>Need a nudge?</b> Show hints counts all the everyday words by first letter, length and first two letters, with the ones you've found.</li>
     <li><b>Done looking?</b> Show all words lists the ones you didn't find. They don't count towards your flower, and you can't add more words after that. Unfound wild words stay a surprise.</li>
     <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
   </ul>
@@ -239,7 +242,7 @@ const enter=()=>{
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
-/* Counts every everyday word, found or not: Scott wanted only a gentle hint, so nothing here says which are left. */
+/* Counts every everyday word, found or not, and lists only the player's own words: a gentle hint about where to look. */
 const showHints=()=>{
  const tally=key=>pz.words.reduce((t,w)=>(t[key(w)]=(t[key(w)]||0)+1,t),{});
  const cells=tally(w=>w[0]+w.length),rows=tally(w=>w[0]),cols=tally(w=>w.length),pairs=tally(w=>w.slice(0,2));
@@ -248,7 +251,7 @@ const showHints=()=>{
  $('#gridBox').innerHTML='<table><thead><tr><th scope="col"><span class="sr">First letter</span></th>'+lengths.map(n=>'<th scope="col">'+n+'<span class="sr"> letters</span></th>').join('')+'<th scope="col" class="sum">Total</th></tr></thead><tbody>'
   +firsts.map(c=>'<tr><th scope="row">'+c.toUpperCase()+'</th>'+lengths.map(n=>td(cells[c+n])).join('')+td(rows[c],'sum')+'</tr>').join('')
   +'<tr><th scope="row" class="sum">Total</th>'+lengths.map(n=>td(cols[n],'sum')).join('')+td(pz.words.length,'sum')+'</tr></tbody></table>';
- $('#pairs').innerHTML=firsts.map(c=>'<li><b>'+c.toUpperCase()+'</b>'+Object.keys(pairs).sort().filter(p=>p[0]===c).map(p=>'<span>'+p.toUpperCase()+' '+pairs[p]+'</span>').join('')+'</li>').join('');
+ $('#pairs').innerHTML=firsts.map(c=>'<li><b>'+c.toUpperCase()+'</b><ul>'+Object.keys(pairs).sort().filter(p=>p[0]===c).map(p=>{const mine=pz.words.filter(w=>w.startsWith(p)&&found.includes(w)).sort();return '<li><span>'+p.toUpperCase()+' '+mine.length+' of '+pairs[p]+'</span><i>'+mine.join(', ')+'</i></li>'}).join('')+'</ul></li>').join('');
  open('#hintsOver')};
 const showAll=()=>{shown=true;typed='';save();closeAll();paint();$('#list').scrollTop=0;$('#list').focus();say('All words shown. The Earth word '+(gotEarth()?'is ':'was ')+pz.earth)};
 

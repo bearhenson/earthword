@@ -7,7 +7,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ### Added
 
 - **Show all words** in Seed Letters: when you're done looking, see the words you didn't find. The ones you found are green with a tick, the rest are outlined and earn nothing, and that flower is then finished.
-- **Show hints** in Seed Letters: a grid counts the puzzle's everyday words by first letter and length, with totals, and a list below counts them by first two letters.
+- **Show hints** in Seed Letters: a grid counts the puzzle's everyday words by first letter and length, with totals, and a list below counts them by first two letters. Beside each pair of letters are the words you have found, such as "GO 4 of 7".
 - **See-through game** in Settings: slide from 0% to 100% to choose how much of the picture shows through everything, pop-ups included. It is remembered on your device.
 
 ### Changed
