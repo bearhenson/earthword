@@ -128,9 +128,9 @@
     <li><b>Use the seed.</b> Every word needs the gold letter in the middle and at least 3 letters. You can use a letter more than once.</li>
     <li><b>Make it rain.</b> Each letter in a word is a raindrop. Longer words help your flower grow faster.</li>
     <li><b>Find the Earth word.</b> One word from nature uses all seven letters, some of them more than once if it's long. It brings 7 extra raindrops and a fact. Hint helps you find it, as often as you like.</li>
-    <li><b>Go wild.</b> Rarer words count too, and get a 🦋.</li>
-    <li><b>Need a nudge?</b> Show hints counts all the everyday words by first letter, length and first two letters, with the ones you've found.</li>
-    <li><b>Done looking?</b> Show all words lists the ones you didn't find. They don't count towards your flower, and you can't add more words after that. Unfound wild words stay a surprise.</li>
+    <li><b>Bonus words.</b> Rarer words get a 🦋. They earn raindrops too, as extras on top of the flower's word count.</li>
+    <li><b>Need a nudge?</b> Show hints counts the flower's words by first letter, length and first two letters, with the ones you've found.</li>
+    <li><b>Done looking?</b> Show all words lists the ones you didn't find. They don't count towards your flower, and you can't add more words after that. Bonus words you didn't find stay a surprise.</li>
     <li><b>On a keyboard,</b> type letters, press Enter to try a word and Space to mix the petals.</li>
   </ul>
 </template>
@@ -141,7 +141,7 @@
   <p id="hintsP"></p>
   <div id="gridBox" tabindex="0" role="group" aria-label="Words by first letter and length"></div>
   <h3>By first two letters</h3>
-  <p id="wildP" hidden>Your 🦋 wild words are listed too, but the numbers only count everyday words.</p>
+  <p id="bonusP" hidden>🦋 Bonus words are extras, so they aren't in the numbers.</p>
   <ul id="pairs"></ul>
   <div class="acts"><button class="btn" data-close>Keep growing</button></div>
   </div>
@@ -212,10 +212,10 @@ const paint=()=>{
  if(got||shown)$('#clue b').textContent=pz.earth.toUpperCase();
  else if(hints){$('#clue span').textContent=pz.clue;$('#clue b').textContent=spelt;$('#clue b').setAttribute('role','img');$('#clue b').setAttribute('aria-label',hints>1?'Starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '):pz.earth.length+' letters')}
  $('#hint').hidden=got||shown||hints>pz.earth.length;$('#over').hidden=!got&&!shown&&s<LAST;
- const every=found.filter(w=>pz.words.includes(w)).length,wild=found.length-every;
- $('#count').textContent='Found '+every+' of '+pz.words.length+' words'+(wild?', '+wild+' wild':'');
+ const every=found.filter(w=>pz.words.includes(w)).length,bonus=found.length-every;
+ $('#count').textContent=every+' of '+pz.words.length+' words'+(bonus?', plus '+bonus+' bonus':'');
  const chips=(ws,mark='')=>[...ws].sort().map(w=>'<li data-w="'+w+'"'+(w===pz.earth?' class="top"':'')+'>'+mark+w+(w===pz.earth?' 🌍':pz.wild.includes(w)?' 🦋':'')+'</li>').join('');
- /* Wild words are a bonus from a big dictionary, hundreds on some flowers, so only the everyday ones are shown. */
+ /* Bonus words (pz.wild) come from a big dictionary, hundreds on some flowers, so only the main ones are shown. */
  const left=pz.words.filter(w=>!found.includes(w));
  $('#mine').innerHTML=chips(found,shown?'✓ ':'');
  $('#rest').innerHTML=shown?"<h3>Words you didn't find ("+left.length+')</h3><ul>'+chips(left)+'</ul>':'';
@@ -239,22 +239,22 @@ const enter=()=>{
  const before=stage();found.push(w);typed='';save();paint();play($('#flower'),'hop');
  const li=$('#mine [data-w="'+w+'"]');$('#list').scrollTop+=li.getBoundingClientRect().top-$('#list').getBoundingClientRect().top;play(li,'hop');
  const s=stage(),bloom=s===LAST&&before<LAST,earth=w===pz.earth;
- toast(earth?'You found the Earth word! 💧 '+rain(w):(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Wild word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
+ toast(earth?'You found the Earth word! 💧 '+rain(w):(s>before?STAGES[s][1]+'! ':pz.wild.includes(w)?'🦋 Bonus word! ':PRAISE[found.length%PRAISE.length]+' ')+'💧 '+rain(w));
  if(bloom||earth){leaves();const n=idx;setTimeout(()=>{if(idx===n&&!$('.over.on'))showEnd()},1500)}
 };
 const hint=()=>{hints++;save();paint();say(hints===1?pz.clue:'Earth word starts with '+[...pz.earth.slice(0,hints-1).toUpperCase()].join(' '));if($('#hint').hidden)$('#enter').focus()};
-/* Counts every everyday word, found or not, and names only words the player has found: a gentle hint about where to look. */
+/* Counts every main word, found or not, and names only words the player has found: a gentle hint about where to look. */
 const showHints=()=>{
  const tally=key=>pz.words.reduce((t,w)=>(t[key(w)]=(t[key(w)]||0)+1,t),{});
  const cells=tally(w=>w[0]+w.length),rows=tally(w=>w[0]),cols=tally(w=>w.length),pairs=tally(w=>w.slice(0,2));
  const lengths=Object.keys(cols),firsts=Object.keys(rows).sort(),td=(n,c='')=>'<td class="'+(n?c:'none')+'">'+(n||0)+'</td>';
- $('#hintsP').textContent='All '+pz.words.length+' everyday words in this puzzle, counting the ones you have found. The top row is how many letters a word has.';
+ $('#hintsP').textContent='All '+pz.words.length+' words in this puzzle, counting the ones you have found. The top row is how many letters a word has.';
  $('#gridBox').innerHTML='<table><thead><tr><th scope="col"><span class="sr">First letter</span></th>'+lengths.map(n=>'<th scope="col">'+n+'<span class="sr"> letters</span></th>').join('')+'<th scope="col" class="sum">Total</th></tr></thead><tbody>'
   +firsts.map(c=>'<tr><th scope="row">'+c.toUpperCase()+'</th>'+lengths.map(n=>td(cells[c+n])).join('')+td(rows[c],'sum')+'</tr>').join('')
   +'<tr><th scope="row" class="sum">Total</th>'+lengths.map(n=>td(cols[n],'sum')).join('')+td(pz.words.length,'sum')+'</tr></tbody></table>';
- /* Found wild words are listed with their 🦋 but never counted, so a pair with only wild words has no total. */
+ /* Found bonus words are listed with their 🦋 but never counted, so a pair with only bonus words has no total. */
  const starts=[...new Set([...Object.keys(pairs),...found.map(w=>w.slice(0,2))])].sort();
- $('#wildP').hidden=!found.some(w=>pz.wild.includes(w));
+ $('#bonusP').hidden=!found.some(w=>pz.wild.includes(w));
  $('#pairs').innerHTML=[...new Set(starts.map(p=>p[0]))].map(c=>'<li><b>'+c.toUpperCase()+'</b><ul>'+starts.filter(p=>p[0]===c).map(p=>{
   const mine=found.filter(w=>w.startsWith(p)).sort(),every=mine.filter(w=>pz.words.includes(w)).length;
   return '<li><span>'+p.toUpperCase()+(pairs[p]?' '+every+' of '+pairs[p]:'')+'</span><i>'+mine.map(w=>w+(pz.wild.includes(w)?' 🦋':'')).join(', ')+'</i></li>'}).join('')+'</ul></li>').join('');

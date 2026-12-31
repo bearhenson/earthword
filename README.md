@@ -16,7 +16,7 @@ Earthword opens on a launcher with three daily games. Scott approved it for rele
 
 - **Daily Word:** the original five-letter word game, now at `word.html`. The rest of this README describes it.
 - **Little Crossword:** a small 5 by 5 grid of Earth-themed clues, at `crossword.html`.
-- **Seed Letters:** make words from seven letters to grow a flower, at `seeds.html`. Found words are listed alphabetically. **Show all words** reveals the everyday words you missed, marked apart from the ones you found; they earn nothing, and you can't add more words to that flower. **Show hints** counts all the everyday words by first letter, length and first two letters, and lists every word you have found beside its first two letters. Wild words you found are listed with their 🦋 but not counted. It never names a word you haven't found.
+- **Seed Letters:** make words from seven letters to grow a flower, at `seeds.html`. Found words are listed alphabetically. **Show all words** reveals the words you missed, marked apart from the ones you found; they earn nothing, and you can't add more words to that flower. **Show hints** counts all the flower's words by first letter, length and first two letters, and lists every word you have found beside its first two letters. It never names a word you haven't found. Rarer words are **Bonus words** 🦋: they earn raindrops too, as extras on top of the flower's count, such as "8 of 29 words, plus 6 bonus".
 
 All three games share the day's background: the same scene and photo, picked so it never gives away the daily word, with the photographer's credit below the game. Without a connection, the drawn scene shows instead.
 

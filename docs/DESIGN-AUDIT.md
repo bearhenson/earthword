@@ -384,3 +384,15 @@ Not checked: every daily photo, the launcher with a home region chosen, Bigger t
 Scott reported found words missing from Where to look, with screenshots. All six missing words were wild ones, which the first version left out on purpose. They are now listed with their 🦋 and kept out of the counts. The same screenshots showed the close button covering the end of the first line, so text under a pop-up's title now stops short of it.
 
 Browser checks used the same 14 words as the screenshots. All 14 appear and the counts are unchanged (8 of 29 everyday words). The sheet was inspected at 1440 × 780, 375 × 629 and 744 × 1050, the last in dark mode, with no sideways scrolling at phone width. The Node test suite passes, with new cases for wild words. Physical devices, Safari, VoiceOver and Bigger text were not checked.
+
+## Bonus words and a bigger main list: 30 December 2026
+
+Scott agreed to rename wild words to Bonus words and to move familiar ones onto the main list. 3,977 words moved, chosen by reading through the bonus words that Apple's built-in English vocabulary knows. No word was added or removed, so every guess that worked before still works.
+
+| Per flower | Before | After |
+| --- | --- | --- |
+| Main words, middle flower | 42 | 58 |
+| Main words, smallest to largest | 23 to 117 | 29 to 192 |
+| Bonus words, middle flower | 85 | 68 |
+
+The puzzle check, the ten-year schedule check and the rest of the Node suite pass. In a browser, a flower already in progress kept its words and raindrops, and its count changed from "8 of 29 words, 6 wild" to "12 of 57 words, plus 2 bonus". The game and Where to look were inspected at 375 × 629, 744 × 1050 (dark) and 1440 × 780. The word choice is a judgement, not a measured one, so families may still meet a familiar word marked as a bonus. Physical devices, Safari, VoiceOver and Bigger text were not checked.

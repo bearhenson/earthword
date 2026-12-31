@@ -1,4 +1,4 @@
-/* The Show hints grid: every count agrees with all the puzzle's everyday words, found or not, and only found words are named. */
+/* The Show hints grid: every count agrees with all the puzzle's main words, found or not, and only found words are named. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -15,5 +15,5 @@ assert.deepEqual(rows, [
   ['L', '0', '0', '1', '1'],
   ['Total', '1', '4', '1', '6']]);
 assert.deepEqual(els['#pairs'].innerHTML.match(/<span>.*?<\/i>/g).map(s => s.replace(/<\/span>/, ': ').replace(/<.*?>/g, '')), ['EG 1 of 2: eggs', 'GL 0 of 1: ', 'GO 2 of 2: gone, gong', 'LO 0 of 1: ', 'OG: ogle 🦋', 'TO: tongs 🦋']);
-assert.equal(els['#wildP'].hidden, false);
+assert.equal(els['#bonusP'].hidden, false);
 console.log('Seed Letters hint checks passed');

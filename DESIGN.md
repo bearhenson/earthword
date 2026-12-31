@@ -33,6 +33,8 @@ Scott asked for found words in alphabetical order and a way to show the rest. A 
 
 Scott then asked to see their own progress in the two-letter list. Each pair now has its own row with how many are found out of the total, such as "GO 4 of 7", and the found words beside it. Words still to find are never named. Scott approved this change for release on 30 December 2026 (PR 19). That version left out found wild words, and Scott reported them as missing the same day. Every found word is now listed: wild ones carry their 🦋, stay out of the counts, and get a row without a total when no everyday word starts with those letters. A short line explains this when the player has found any.
 
+**Bonus words.** Scott found the split between everyday and wild words confusing, because words like "gel" didn't count. Wild words are now called Bonus words, and the count says "8 of 29 words, plus 6 bonus". The main list holds every word a family would recognise; bonus words are the rare ones, plus a few not suited to a children's list. They earn the same raindrops and keep the 🦋. The two lists stay apart because some flowers have hundreds of rare words, which would put the total out of reach. The game no longer says "everyday words" to players.
+
 ## See-through game, 30 December 2026
 
 Scott asked for the interface to show more of the picture, starting at 50%, with a setting for the whole game that goes all the way to 100% and covers every dialog and control. The launcher and all three games follow the same setting, **See-through game**. The blur behind the card is gone, because it hid the picture. The first version (PR 17) stopped at 60% and kept coloured tiles and pop-ups solid; Scott asked for no limit and no exceptions.
