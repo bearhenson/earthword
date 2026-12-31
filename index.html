@@ -55,8 +55,8 @@
 @media (max-height:640px){#homePatch small{display:none}}
 @media (min-width:700px) and (orientation:portrait){#homePatch{padding:10px 18px}#homePatch b{font-size:22px}#homePatch small{font-size:17px}}
 /* Short phones give the room to the games. */
-@media (max-height:640px) and (orientation:portrait){.card{gap:10px;padding:10px}.hero .logo{width:min(56%,220px)}.art{width:76px;height:76px}}
-@media (max-height:600px) and (orientation:portrait){.card{gap:8px;padding:8px}.hero .logo{width:128px}#games{gap:7px}.game{padding:8px 10px}.game p{margin:1px 0 5px}.go{padding:4px 12px}}
+@media (max-height:640px) and (orientation:portrait){.card{gap:10px;padding:10px}.hero .logo{width:min(56%,220px)}.art{width:76px;height:76px}.game{padding:8px 12px}}
+@media (max-height:600px) and (orientation:portrait){.card{gap:8px;padding:8px}.hero .logo{width:128px}#games{gap:7px}.game{padding:5px 10px}.game p{margin:1px 0 4px}.go{padding:2px 12px}}
 @media (min-width:700px) and (orientation:portrait){.card{width:min(100%,600px);padding:28px 24px 26px;gap:26px}.hero .logo{width:360px}#games{gap:18px}.game{padding:18px;gap:4px 22px}.art{width:128px;height:128px}.game h2{font-size:28px}.game p{font-size:18px}.go{font-size:18px;padding:7px 16px}}
 /* Sideways: the three games side by side. */
 @media (min-width:600px) and (orientation:landscape){.card{width:min(100%,940px);padding:20px;gap:18px}.hero .logo{width:min(320px,38vh)}#games{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;text-align:center;padding:16px 14px}.game .art{width:min(150px,20vh);height:min(150px,20vh)}.game>div{align-items:center;justify-content:flex-start}.game p{margin-bottom:12px}.go{margin-top:auto}}
@@ -66,6 +66,7 @@
 </head>
 <body data-title="Today's games" data-home>
 <div id="scene" aria-hidden="true"></div>
+<div id="photo" aria-hidden="true"></div>
 <main>
   <div class="card">
     <div class="hero"><div data-logo></div></div>
@@ -82,6 +83,7 @@
     </ul>
     <button id="homePatch" data-home-open hidden><span aria-hidden="true">🏡</span><span><b></b><small></small></span></button>
   </div>
+  <p id="credit" hidden></p>
 </main>
 <template id="guide">
   <p class="help-lead">Three little games. One big, beautiful planet.</p>
@@ -98,10 +100,12 @@
 </template>
 <script src="regions.js"></script>
 <script src="shell.js"></script>
+<script src="words.js"></script>
+<script src="scenery.js"></script>
 <script>
 {
-/* Always the forest: a scene that changed with the day could hint at today's word. */
-drawSvg(SC[0]);
+/* The same daily photo as the games, picked so it never hints at today's word. */
+showPhoto(pickPhoto(daily));
 $('#petals').innerHTML=[0,60,120,180,240,300].map(a=>`<ellipse cx="50" cy="25" rx="11.5" ry="17" fill="${a%120?'#f49ac1':'#e46f9f'}" transform="rotate(${a} 50 50)"/>`).join('');
 $('#sub').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
 /* What each game has saved today on this device: [label, finished?]. */
