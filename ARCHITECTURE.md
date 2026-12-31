@@ -74,7 +74,7 @@ brand/build.py takes Bold and Medium font files, outlining the Medium tagline wi
 
 The guesses wrapper holds the existing board and a conditional scrolling cue. fit() reserves cue height only when all six rows cannot fit, then keeps the active row visible. The shared dialogTab() helper wraps Tab and Shift-Tab among visible dialog controls. Pointer letter clicks still blur the key; keyboard activation retains focus. Help's existing play action appears before the examples.
 
-node tools/test-dialog.cjs checks dialog focus boundaries, and tools/test-fit.cjs covers cue visibility and stable repeated fitting. python3 tools/test-contrast.py resolves the actual theme and colour-blind CSS palettes and checks 40 solid text/background pairs against 4.5:1. It also checks page text on the see-through layers over plain black and plain white, at 50% and at the setting's limit. It does not measure real photographs or certify accessibility. No dependency was added.
+node tools/test-dialog.cjs checks dialog focus boundaries, and tools/test-fit.cjs covers cue visibility and stable repeated fitting. python3 tools/test-contrast.py resolves the actual theme and colour-blind CSS palettes and checks 40 solid text/background pairs against 4.5:1. It also checks page text on the see-through layers over plain black and plain white at 50%, and each text colour against its glow for higher settings. It does not measure real photographs or certify accessibility. No dependency was added.
 
 ## Fullscreen and Home Screen guidance
 
@@ -96,7 +96,7 @@ Two more keys are kept on the device: `earthword-home` (the region's id) and `ea
 
 ## Smooth drawing
 
-The card, panels, keys and header are plain see-through colours over the scenery, with no blur. `--see` holds the See-through board setting in percent (50 when unset, saved as `earthword-see`, and set before the first paint by the small script in each page's head). `--a` in `shell.css` turns it into the strength of each layer. The see-through key colours are set on `main`, so the same names stay solid in pop-ups. Don't use `backdrop-filter`: it blurs the scenery again on every frame while anything on the card moves, which made the games lag. With reduced transparency or more contrast `--a` is 1 and everything is solid.
+Every surface is a plain see-through colour over the scenery, with no blur. `--see` holds the See-through game setting in percent (50 when unset, saved as `earthword-see`, and set before the first paint by the small script in each page's head). `--fill` in `shell.css` turns it into how solid each surface is. Backgrounds use the `...Bg` colours, or `color-mix()` with `--p`; a new surface should do the same. The header and pop-ups use `--p2`, as strong as a panel on the card. `--glow` is the colour of the soft glow behind letters and `--rim` the outline that appears past 50%; coloured tiles and buttons set both. While a pop-up is open the header and `main` are hidden with `opacity`. Don't use `backdrop-filter`: it blurs the scenery again on every frame while anything on the card moves, which made the games lag. With reduced transparency or more contrast `--fill` is 1 and everything is solid.
 
 Once the photo covers the drawn scene, the scene is hidden and its aurora paused. Without a photo, the aurora's glow changes about four times a second, because each change redraws the sky.
 

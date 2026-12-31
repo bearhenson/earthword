@@ -354,3 +354,11 @@ Checked in the built-in Chromium browser: the launcher at 375 × 629 (light and 
 Passed: the board starts at 50%; the setting changes it at once, is kept after a reload, and reaches solid at 0%. The contrast check now includes the main text, headings and keys on the see-through layers over plain black in light mode and plain white in dark mode. It found headings and dark keys below 4.5:1, so their colours were changed; all pass at 50% and 60%. The other regression scripts pass.
 
 Not checked: every daily photo, text that sits on the card alone, reduced transparency in a browser, Safari, real iPhone, iPad and Mac, and VoiceOver.
+
+## See-through game, up to 100%: 30 December 2026
+
+Checked on claude/project-thread-b3v22a in the built-in Chromium browser. At 100%: Daily Word at 375 × 629 (light, and dark before the final outline changes) and 812 × 330; Little Crossword at 1440 × 780; Seed Letters at 375 × 629 and 744 × 1050 (dark), with the Show hints and results pop-ups; the launcher and the guide at 1440 × 780; Settings at 375 × 629. At 50%: Daily Word, the guide and Seed Letters at 375 × 629. No console errors.
+
+Passed: the slider reaches 100%, and every surface seen fades, pop-ups included. Letters, icons and outlines stay. Tile and key colours show as outlines. The first try left dark letters and outlines hard to see over the dark part of the photo, so the glow was made stronger and outlines got a light edge. The growth bar had vanished at 100%, so it got an outline too. The contrast check passes for text at 50% and for each main text colour against its glow. The other regression scripts pass.
+
+Not checked: smoothness, because the browser pane was hidden and does not animate there; every daily photo; Bigger text and colour-blind tiles at 100%; the Daily Word results; Safari, real iPhone, iPad and Mac, and VoiceOver. Small text at 100% depends on the photo and is harder to read than at 50%. Scott approved the release on 30 December 2026.
