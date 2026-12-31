@@ -8,9 +8,9 @@
 Never commit seedwords.json: it holds the answers. It is
   {"puzzles": [{"earth": the Earth word, made of exactly seven different letters, "seed": the letter every word must use, "clue", "fact"}, ...],
    "special": {"calendar date slot, as in scenery.js": [puzzles], ...},
-   "words": everyday words, "wild": rarer words that also count}, both shared by all puzzles
+   "words": the words each puzzle counts, "wild": rarer ones the game calls Bonus words}, both shared by all puzzles
 "puzzles" turns with the daily words, one a day, so it must stay as long as their rotation, and moving a puzzle changes its date.
-The everyday words are written by hand for families; the wild ones also passed a spelling dictionary and a filter for rude words. */
+"words" are picked by hand for families to recognise, so put a familiar word there, not in "wild". The wild ones also passed a spelling dictionary and a filter for rude words. */
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const JS = path.join(__dirname, '../seedwords.js'), PLAIN = path.join(__dirname, '../seedwords.json');
 const HEAD = "/* Seed Letters puzzles, scrambled so the source doesn't spoil them. Edit with tools/seeds.cjs, not here. */\n";

@@ -7,14 +7,21 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ### Added
 
 - **Show all words** in Seed Letters: when you're done looking, see the words you didn't find. The ones you found are green with a tick, the rest are outlined and earn nothing, and that flower is then finished.
-- **Show hints** in Seed Letters: a grid counts the puzzle's everyday words by first letter and length, with totals, and a list below counts them by first two letters. Beside each pair of letters are the words you have found, such as "GO 4 of 7".
+- **Show hints** in Seed Letters: a grid counts the puzzle's words by first letter and length, with totals, and a list below counts them by first two letters. Beside each pair of letters are the words you have found, such as "GO 4 of 7".
 - **See-through game** in Settings: slide from 0% to 100% to choose how much of the picture shows through everything, pop-ups included. It is remembered on your device.
 - The daily Unsplash photo is now on the home screen too, with its photographer's credit. It's the same photo as in the games.
 
 ### Changed
 
 - Seed Letters lists the words you find in alphabetical order.
+- Wild words in Seed Letters are now called Bonus words 🦋, and the count reads like "8 of 29 words, plus 6 bonus".
+- About 4,000 familiar words, such as "gel" and "tongs", moved from the bonus list to the main list, so most flowers have more words to find.
 - The board, tiles, keys, buttons, flower and pop-ups are now 50% see-through in every game and on the home page, and the picture behind them is sharp instead of blurred. The game steps aside while a pop-up is open.
+
+### Fixed
+
+- Show hints in Seed Letters now lists every word you have found. Bonus words were missing; they appear with their 🦋 and don't change the counts.
+- The close button no longer covers the first lines of text in pop-ups.
 
 ## 2026-12-28
 
