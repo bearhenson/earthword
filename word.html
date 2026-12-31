@@ -23,13 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=60)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=100)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
 <link rel="stylesheet" href="shell.css">
 <style>
 #photoNav{display:flex;align-items:center;gap:8px;max-width:100%}
-.pnav{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.pnav{flex:none;width:34px;height:34px;border:0;border-radius:50%;--glow:#000;background:rgb(0 0 0/var(--fill));color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
 .pnav:disabled{opacity:.35;cursor:default}
-#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.65);padding:3px 9px;border-radius:999px;flex:none}
+#photoCount{font-size:13px;color:#fff;--glow:#000;background:rgb(0 0 0/calc(var(--fill)*1.3));padding:3px 9px;border-radius:999px;flex:none}
 .card{--r:28px;padding:clamp(12px,3vw,22px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
 .side{display:contents}
 .guesses{display:flex;flex:none;flex-direction:column;align-items:center;gap:6px;min-height:0}
@@ -43,14 +43,14 @@
 #keys{width:100%;display:flex;flex-direction:column;gap:7px;user-select:none;-webkit-user-select:none}
 .kr{display:flex;gap:5px;justify-content:center}
 /* On-screen keyboard: styled after the iPhone keyboard (white keys, grey function keys, a soft bottom edge, a delete key shaped like an arrow). */
-.k{flex:1 1 0;max-width:44px;height:clamp(46px,7vh,56px);border:0;border-radius:9px;background:var(--kb);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;padding:0;touch-action:pan-y pinch-zoom;box-shadow:0 1px 0 rgba(0,0,0,.32);display:inline-flex;align-items:center;justify-content:center}
+.k{flex:1 1 0;max-width:44px;height:clamp(46px,7vh,56px);border:0;border-radius:9px;background:var(--kbBg);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;padding:0;touch-action:pan-y pinch-zoom;box-shadow:var(--lift),0 1px 0 rgb(0 0 0/calc(var(--fill)*.64));display:inline-flex;align-items:center;justify-content:center}
 .k:hover{filter:brightness(.97)}
-.k:active{background:var(--kbOn)}
-.k.wide{max-width:66px;flex:1.5 1 0;font-size:16px;background:var(--kbFn)}
-.k.wide:active{background:var(--kb)}
-.k.wide.ready{background:var(--brand);color:#fff;font-weight:600}
+.k:active{background:var(--kbOnBg)}
+.k.wide{max-width:66px;flex:1.5 1 0;font-size:16px;background:var(--kbFnBg)}
+.k.wide:active{background:var(--kbBg)}
+.k.wide.ready{--glow:var(--brand);--rim:var(--brand);background:var(--brandBg);color:#fff;font-weight:600}
 .k svg{width:27px;height:20px;pointer-events:none}
-.k.ok{background:var(--ok);color:#fff;font-weight:500}.k.near{background:var(--near);color:var(--nearInk);font-weight:500}.k.no{background:var(--kbNo);color:var(--kbNoInk)}
+.k.ok{--glow:var(--ok);--rim:var(--ok);background:var(--okBg);color:#fff;font-weight:500}.k.near{--glow:var(--near);--rim:var(--near);background:var(--nearBg);color:var(--nearInk);font-weight:500}.k.no{--glow:var(--kbNo);--rim:var(--kbNo);background:var(--kbNoBg);color:var(--kbNoInk)}
 .kr.mid{padding:0 5%}
 @media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
 #endOver .acts{margin-bottom:16px}
@@ -60,31 +60,31 @@
 .mini .tile{width:44px;height:44px;font-size:24px}
 .endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
 .endw .mini{margin:0;flex:none}
-.wiki{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;box-sizing:border-box;border-radius:12px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;text-decoration:none}
+.wiki{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;box-sizing:border-box;border-radius:12px;background:var(--keyBg);color:var(--ink);font:600 16px Fredoka,sans-serif;text-decoration:none}
 @container (max-width:370px){.wiki{padding:0}.wiki .t{display:none}}
-.wiki:hover{background:var(--keyh)}
+.wiki:hover{background:var(--keyhBg)}
 /* A plant or animal from the player's home region, in place of the fact. */
 .nbr[hidden]{display:none}
 .nbr h3{font:600 21px/1.2 Fredoka,sans-serif;margin:0 0 6px}
-.np{display:grid;place-items:center;overflow:hidden;height:170px;margin-bottom:10px;border-radius:14px;background:var(--solid);font-size:64px}
+.np{display:grid;place-items:center;overflow:hidden;height:170px;margin-bottom:10px;border-radius:14px;background:var(--panel);font-size:64px}
 .np img{display:block;width:100%;height:170px;object-fit:cover}
 .sheet .nbr p{margin:0 0 8px}
 .nbr small{display:block;font-size:14px;color:var(--soft)}.nbr small a{color:inherit}:root[data-big] .nbr small{font-size:16px}
-#nSpot[aria-pressed=true]{background:var(--key);color:var(--ink)}
+#nSpot[aria-pressed=true]{background:var(--keyBg);color:var(--ink)}
 #nCount:not(:empty),#nCredit:not(:empty){margin-top:8px}
 /* Today's team quest: a playful thing to do with family, friends or your community, in the results pop-up. */
 .quest{border:2px solid light-dark(#cfe5c8,#2c4a36);border-radius:18px;padding:14px 16px;margin:0 0 18px}
 .qh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:4px}
 .qh b{font:600 16px Fredoka,sans-serif;color:var(--brandInk)}
-.lvl{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#e8f3e4,#1c2c24);color:var(--ink);white-space:nowrap}
+.lvl{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,light-dark(#e8f3e4,#1c2c24) var(--p),transparent);color:var(--ink);white-space:nowrap}
 .sheet .quest p{margin:0 0 6px}
 .qsol{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
 .qbtns{display:flex;flex-wrap:wrap;gap:8px}
 .qbtns .btn{min-height:44px;font-size:16px}
 .qn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.qn button{white-space:nowrap;min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;padding:0 8px}
-.qn button[aria-pressed=true]{background:var(--brand);color:#fff}
-.qrip{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#e3f1f7,#16293a);font-size:15px}
+.qn button{white-space:nowrap;min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--keyBg);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;padding:0 8px}
+.qn button[aria-pressed=true]{--glow:var(--brand);--rim:var(--brand);background:var(--brandBg);color:#fff}
+.qrip{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,light-dark(#e3f1f7,#16293a) var(--p),transparent);font-size:15px}
 .qrip b{font:700 20px Fredoka,sans-serif}
 .linkish{border:0;background:none;color:var(--brandInk);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0;margin-top:4px}
 :root[data-big] .qh b,:root[data-big] .qbtns .btn,:root[data-big] .qn button{font-size:18px}:root[data-big] .qsol,:root[data-big] .lvl,:root[data-big] .qrip{font-size:17px}
@@ -93,8 +93,8 @@
 .stats span{font-size:14px;color:var(--soft)}
 .dist{display:grid;gap:4px;margin-bottom:18px}
 .bar{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font:600 14px Fredoka,sans-serif}
-.bar i{display:block;background:var(--no);color:#fff;font-style:normal;text-align:right;padding:1px 8px;border-radius:6px;min-width:26px}
-.bar i.me{background:var(--ok)}
+.bar i{display:block;--glow:var(--no);--rim:var(--no);background:var(--noBg);color:#fff;font-style:normal;text-align:right;padding:1px 8px;border-radius:6px;min-width:26px}
+.bar i.me{--glow:var(--ok);--rim:var(--ok);background:var(--okBg)}
 .ex{display:flex;align-items:center;gap:12px;margin:10px 0}
 .ex .mini{margin:0;flex:none}
 .ex .mini .tile{width:38px;height:38px;font-size:20px}

@@ -17,19 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <!-- The colour-blind and bigger-text choices are the word game's own settings, shared on this device. -->
-<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=60)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big='';const s=localStorage.getItem('earthword-see');if(s>=0&&s<=100)document.documentElement.style.setProperty('--see',s)}catch(e){}</script>
 <link rel="stylesheet" href="shell.css">
 <style>
-:root{--lit:light-dark(#cde6f5,#23506b)}
+:root{--lit:light-dark(#cde6f5,#23506b);--litRim:light-dark(#2f86b5,#6fb8dd)}
 .card{padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,560px)}
 .side{display:flex;flex-direction:column;gap:10px;width:100%}
 /* Tiles take what the header, clue and keys leave; when that is too little the page scrolls instead of shrinking them further. */
 #grid{--t:clamp(44px,min((100vw - 48px)/5,(100dvh - 398px)/5),84px);display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:5px;flex:none}
-.tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:light-dark(rgb(255 255 255/var(--a)),rgb(29 41 37/var(--a)));padding:0;cursor:pointer}
+.tile{position:relative;border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;color:var(--ink);background:color-mix(in srgb,light-dark(#fff,#1d2925) var(--p),transparent);padding:0;cursor:pointer}
 .tile small{position:absolute;top:9%;left:15%;font:600 max(11px,calc(var(--t)*.21))/1 Fredoka,sans-serif}
-.tile.lit{background:var(--lit)}
-.tile.cur{background:var(--near);color:var(--nearInk)}
-.tile.ok{border-color:transparent;background:var(--ok);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.tile.lit{border-color:var(--litRim);background:color-mix(in srgb,var(--lit) var(--p),transparent)}
+.tile.cur{--glow:var(--near);--rim:var(--near);background:var(--nearBg);color:var(--nearInk)}
+.tile.ok{border-color:var(--ok);--glow:var(--ok);--rim:var(--ok);background:var(--okBg);color:#fff;box-shadow:var(--lift),inset 0 -4px 0 rgb(0 0 0/calc(var(--fill)*.14))}
 .tile.ok.lit{border-color:var(--lit)}
 .tile.cur{outline:3px solid var(--ink);outline-offset:1px}
 .tile.tip::after{content:'💡';position:absolute;right:6%;bottom:6%;font-size:calc(var(--t)*.2)}
@@ -40,20 +40,20 @@
 .clue .step{flex:none;width:44px;font:700 26px Fredoka,sans-serif}
 #clue{flex:1;text-align:left;font-size:17px;line-height:1.25;padding:6px 2px}
 #clue b{display:block;font:600 14px Fredoka,sans-serif;color:var(--brandInk)}
-.clue #allClues{align-self:center;flex:none;width:64px;min-height:44px;margin-right:4px;padding:4px 6px;border-radius:11px;background:var(--key);font:600 15px/1.05 Fredoka,sans-serif}
+.clue #allClues{align-self:center;flex:none;width:64px;min-height:44px;margin-right:4px;padding:4px 6px;border-radius:11px;background:var(--keyBg);font:600 15px/1.05 Fredoka,sans-serif}
 .clue #allClues:focus-visible{outline-offset:-4px}
 :root[data-big] .clue #allClues{font-size:17px}
 #keys{display:flex;flex-direction:column;gap:7px;user-select:none;-webkit-user-select:none}
 .kr{display:flex;gap:5px;justify-content:center}
 .kr.mid{padding:0 5%}
-.k{flex:1 1 0;max-width:54px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:var(--kb);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;padding:0;box-shadow:0 1px 0 rgba(0,0,0,.32);display:grid;place-items:center}
-.k:active{background:var(--kbOn)}
-.k.wide{max-width:86px;flex:1.5 1 0;font-size:16px;background:var(--kbFn)}
+.k{flex:1 1 0;max-width:54px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:var(--kbBg);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;padding:0;box-shadow:var(--lift),0 1px 0 rgb(0 0 0/calc(var(--fill)*.64));display:grid;place-items:center}
+.k:active{background:var(--kbOnBg)}
+.k.wide{max-width:86px;flex:1.5 1 0;font-size:16px;background:var(--kbFnBg)}
 .k svg{width:27px;height:20px;pointer-events:none}
 #lists{display:none}
 .clue-list h3{font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin:0 0 4px 8px}
 .clue-list button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;line-height:1.25;padding:5px 8px;cursor:pointer}
-.clue-list button[aria-current=true]{background:var(--lit)}
+.clue-list button[aria-current=true]{--rim:var(--litRim);background:color-mix(in srgb,var(--lit) var(--p),transparent)}
 .clue-list .done{color:var(--soft)}
 #cluesOver .clue-list{display:grid;gap:12px;margin-top:14px}
 @media (min-width:600px) and (orientation:landscape){#cluesOver .sheet{width:min(100%,640px)}#cluesOver .clue-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

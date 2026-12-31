@@ -1,11 +1,17 @@
 /* Shared by the launcher (index.html) and all three games: colours, header, buttons, pop-ups, Settings. Each game's own page styles its board. */
-:root{color-scheme:light dark;--shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35));--brand:#28773b;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--a:calc(1 - var(--see,50)/100);--panel:light-dark(rgb(251 252 247/var(--a)),rgb(13 22 19/var(--a)));--glass:var(--panel);--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#71806f,#b5c4ba);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
-/* See-through surfaces: --see is the player's Settings choice in percent and --a is how solid that leaves each layer. Pop-ups and coloured tiles stay solid.
-   Text on the page sits on two layers (a panel or key on the card), and the header matches that with one layer of the same strength.
-   Small text is darker here than in pop-ups, so it still reads over a black or white photo at 60%, the most the setting allows. Don't add backdrop-filter: it made the games lag. */
-header{--panel:light-dark(rgb(251 252 247/calc(1 - (1 - var(--a))*(1 - var(--a)))),rgb(13 22 19/calc(1 - (1 - var(--a))*(1 - var(--a)))))}
-header,main{--soft:var(--ink);--brandInk:light-dark(#0f4020,#d4f7da);--line:light-dark(#46554b,#b5c4ba)}
-main{--key:light-dark(rgb(225 233 222/var(--a)),rgb(46 60 53/calc(var(--a) + .1)));--keyh:light-dark(rgb(208 220 204/var(--a)),rgb(67 84 73/var(--a)));--kb:light-dark(rgb(255 255 255/var(--a)),rgb(76 76 80/calc(var(--a) + .1)));--kbFn:light-dark(rgb(184 189 198/var(--a)),rgb(60 60 64/calc(var(--a) + .1)))}
+:root{color-scheme:light dark;--shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35));--brand:#28773b;--brandInk:light-dark(#14502a,#b5ecc0);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#34443a,#cfdbd3);--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#46554b,#b5c4ba);--key:light-dark(#e1e9de,#2e3c35);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#4c4c50);--kbFn:light-dark(#b8bdc6,#3c3c40);--kbOn:light-dark(#d5d8de,#59595e);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#626c65,#2a2d2c);--kbNoInk:light-dark(#fff,#b5c4ba);--ok:#28773b;--near:#e6b021;--no:light-dark(#626c65,#59625c);--accent:#0f7a8a}
+/* See-through everything: --see is the player's Settings choice in percent, and --fill is how solid that leaves each surface, down to nothing at 100%.
+   Every background uses a ...Bg colour below, or color-mix() with --p. Pop-ups and the header get --p2, as strong as a panel on the card.
+   What stays: letters, icons, pictures and outlines. As surfaces fade, letters get a soft glow in the colour that was behind them (--glow) and controls get a rim (--rim), so green, gold and grey still show at 100%.
+   Don't add backdrop-filter: it made the games lag. */
+:root{--fill:calc(1 - var(--see,50)/100);--p:calc(var(--fill)*100%);--p2:calc((1 - (1 - var(--fill))*(1 - var(--fill)))*100%);--glowP:calc(min(1,2 - 2*var(--fill))*100%);--rimP:calc(max(0,1 - 2*var(--fill))*100%);--glow:var(--solid);--rim:var(--line);--lift:0 0 3px 1px color-mix(in srgb,var(--solid) var(--rimP),transparent),inset 0 0 3px 2px color-mix(in srgb,var(--solid) var(--rimP),transparent);
+--brandBg:color-mix(in srgb,var(--brand) var(--p),transparent);--okBg:color-mix(in srgb,var(--ok) var(--p),transparent);--nearBg:color-mix(in srgb,var(--near) var(--p),transparent);--noBg:color-mix(in srgb,var(--no) var(--p),transparent);--keyBg:color-mix(in srgb,var(--key) var(--p),transparent);--keyhBg:color-mix(in srgb,var(--keyh) var(--p),transparent);--kbBg:color-mix(in srgb,var(--kb) var(--p),transparent);--kbFnBg:color-mix(in srgb,var(--kbFn) var(--p),transparent);--kbOnBg:color-mix(in srgb,var(--kbOn) var(--p),transparent);--kbNoBg:color-mix(in srgb,var(--kbNo) var(--p),transparent);--panel:color-mix(in srgb,var(--solid) var(--p),transparent);--sheet:color-mix(in srgb,var(--solid) var(--p2),transparent)}
+header{--panel:var(--sheet)}
+*{--gl:color-mix(in srgb,var(--glow) var(--glowP),transparent);text-shadow:0 0 1px var(--gl),0 0 2px var(--gl),0 0 2px var(--gl),0 0 3px var(--gl),0 0 4px var(--gl),0 0 6px var(--gl)}
+svg *{text-shadow:none}
+.icon svg,.k svg{filter:drop-shadow(0 0 1px var(--gl)) drop-shadow(0 0 2px var(--gl))}
+.btn,.opt,.snd,.x,.go,.wiki,.help-card,.tile,#allClues,#homePatch,.qn button{box-shadow:var(--lift)}
+.btn,.k,.icon,.chip,.opt,.snd,.x,.sw,.sheet,.card,.go,.wiki,.help-card,#helpTabs [aria-selected=true],#allClues:not(:focus-visible),#homePatch:not(:focus-visible),.qn button,.clue-list [aria-current=true],#bar,#bar i,.bar i{outline:2px solid color-mix(in srgb,var(--rim) var(--rimP),transparent);outline-offset:-2px}
 /* Colour-blind tiles: orange for the right spot, blue for another spot. */
 :root[data-cb]{--ok:#ad4d0f;--near:#236ba5;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,18 +32,18 @@ body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px
 body:has(#photo.on) #scene{visibility:hidden;transition:visibility 0s .8s}
 body:has(#photo.on) .aur{animation-play-state:paused}
 #photo::after{content:'';position:absolute;inset:0;background:var(--shade)}
-#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.65);padding:3px 12px;border-radius:999px;text-align:center}
+#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;--glow:#000;background:rgb(0 0 0/calc(var(--fill)*1.3));padding:3px 12px;border-radius:999px;text-align:center}
 #credit a{color:#fff;text-decoration:underline}
 :root[data-big] #credit{font-size:15px}
 
 /* ---------- header: Home on the left, then the same three buttons on the right of every page ---------- */
 header,main{position:relative;z-index:1}
 header{display:flex;flex:none;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
-.chip{background:var(--panel);border-radius:22px;min-height:44px;padding:4px 16px;display:flex;flex-direction:column;justify-content:center;margin-right:auto;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.chip{background:var(--panel);border-radius:22px;min-height:44px;padding:4px 16px;display:flex;flex-direction:column;justify-content:center;margin-right:auto;box-shadow:var(--lift),0 6px 20px rgb(0 0 0/calc(var(--fill)*.36))}
 h1{font:700 21px/1.05 Fredoka,Nunito,sans-serif;margin:0}
 #sub{font-size:13px;color:var(--soft);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon{flex:none;min-width:44px;height:44px;border-radius:999px;border:0;padding:0 11px;background:var(--panel);color:var(--ink);font:600 16px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
-.icon:hover{background:var(--solid)}
+.icon{flex:none;min-width:44px;height:44px;border-radius:999px;border:0;padding:0 11px;background:var(--panel);color:var(--ink);font:600 16px Fredoka,sans-serif;box-shadow:var(--lift),0 6px 20px rgb(0 0 0/calc(var(--fill)*.36));cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.icon:hover{background:var(--keyhBg)}
 .icon svg{width:22px;height:22px;flex:none}
 /* Names show beside the icons when there is room; screen readers and tooltips always have them. */
 .lb{display:none}
@@ -47,32 +53,34 @@ h1{font:700 21px/1.05 Fredoka,Nunito,sans-serif;margin:0}
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}}
 
 main{touch-action:pan-y pinch-zoom;flex:1;display:flex;gap:8px;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;min-height:0;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
-.card{--r:26px;position:relative;background:var(--glass);border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.28);flex:none}
-.tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgb(255 255 255/var(--a)),rgba(255,255,255,.05))}
-.tile.ok,.tile.near,.tile.no{border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
-.tile.ok{background:var(--ok)}.tile.near{background:var(--near);color:var(--nearInk)}.tile.no{background:var(--no)}
+.card{--r:26px;position:relative;background:var(--panel);border-radius:var(--r);box-shadow:var(--lift),0 18px 50px rgb(0 0 0/calc(var(--fill)*.56));flex:none}
+.tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:color-mix(in srgb,light-dark(#fff,#1d2925) var(--p),transparent)}
+.tile.ok,.tile.near,.tile.no{border-color:var(--rim);color:#fff;box-shadow:var(--lift),inset 0 -4px 0 rgb(0 0 0/calc(var(--fill)*.14))}
+.tile.ok{--glow:var(--ok);--rim:var(--ok);background:var(--okBg)}.tile.near{--glow:var(--near);--rim:var(--near);background:var(--nearBg);color:var(--nearInk)}.tile.no{--glow:var(--no);--rim:var(--no);background:var(--noBg)}
 button{touch-action:manipulation}
 button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--solid)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#toast{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+#toast{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:50%;transform:translateX(-50%);z-index:9;--glow:var(--ink);background:color-mix(in srgb,var(--ink) var(--p2),transparent);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
 
 /* ---------- pop-ups ---------- */
-.over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* The game steps aside while a pop-up is open, so only the picture shows through it. */
+body:has(.over.on)>:is(header,main){opacity:0}
+.over{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .over.on{display:grid}
-.sheet{background:var(--solid);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.sheet{background:var(--sheet);border-radius:28px;width:min(100%,440px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:var(--lift),0 24px 60px rgb(0 0 0/calc(var(--fill)*.7));position:relative}
 .sheet h2{font:700 30px/1.05 Fredoka,sans-serif;margin:0 0 6px}
 .sheet{text-align:left}
 .sheet p{margin:0 0 12px}
-.x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.x{position:sticky;top:0;display:block;margin:-12px -12px -32px auto;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--keyBg);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
 .sheet h2{padding-right:44px}
 #helpOver .sheet{padding:20px;display:flex;flex-direction:column;overflow:hidden;height:min(700px,calc(100dvh - 32px))}
 .help-top{display:flex;align-items:center;gap:12px;flex:none}
 .help-top h2{flex:1;padding:0;margin:0;font-size:26px}
 .help-top .x{position:static;flex:none;margin:0}
-#helpTabs{display:flex;gap:4px;background:var(--key);border-radius:16px;padding:4px;margin:16px 0 12px;flex:none}
+#helpTabs{display:flex;gap:4px;background:var(--keyBg);border-radius:16px;padding:4px;margin:16px 0 12px;flex:none}
 #helpTabs button{flex:1;min-height:44px;border:0;border-radius:12px;padding:6px 4px;background:transparent;color:var(--ink);font:600 16px/1.2 Fredoka,sans-serif;cursor:pointer}
-#helpTabs [aria-selected=true]{background:var(--brand);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+#helpTabs [aria-selected=true]{--glow:var(--brand);--rim:var(--brand);background:var(--brandBg);color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
 .help-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px 4px 8px}
 .help-body [role=tabpanel][hidden]{display:none}
 .help-body [role=tabpanel]:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
@@ -81,7 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 .tagline-copy{font-family:Fredoka,sans-serif;font-weight:500;font-style:oblique 12deg;color:light-dark(#000,#fff)}
 .logo .tagline{fill:light-dark(#000,#fff)}
 .help-cards{display:grid;gap:14px}
-.help-card{background:var(--key);border-radius:20px;padding:18px;line-height:1.5}
+.help-card{background:var(--keyBg);border-radius:20px;padding:18px;line-height:1.5}
 .help-card h3{font:600 21px/1.25 Fredoka,sans-serif;margin:0 0 10px}
 .help-card a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .help-link,#helpPhoto a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;font-weight:800}
@@ -94,11 +102,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 /* Wide screens use their width for dialog content instead of a phone-shaped column. */
 @media (min-width:800px) and (orientation:landscape){.sheet{width:min(100%,760px)}.opts,.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .logo{display:block;width:min(calc(100% - 110px),300px);height:auto;margin:4px auto 10px}
-.fact{background:light-dark(#e8f3e4,#1c2c24);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
+.fact{background:color-mix(in srgb,light-dark(#e8f3e4,#1c2c24) var(--p),transparent);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
 .fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin-bottom:2px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.btn{flex:1 1 150px;min-height:48px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--brand);color:#fff;display:grid;place-items:center;text-decoration:none;text-align:center;padding:6px 10px}
-.btn.alt{background:var(--key);color:var(--ink)}
+.btn{flex:1 1 150px;min-height:48px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;--glow:var(--brand);--rim:var(--brand);background:var(--brandBg);color:#fff;display:grid;place-items:center;text-decoration:none;text-align:center;padding:6px 10px}
+.btn.alt{--glow:var(--solid);--rim:var(--line);background:var(--keyBg);color:var(--ink)}
 .small{font-size:14px;color:var(--soft)}
 .perks{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px;font-size:15px;line-height:1.35}
 .perks li{display:flex;gap:16px;align-items:flex-start;text-align:left}
@@ -106,13 +114,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 
 /* ---------- Settings and calm sounds ---------- */
 .opts{display:grid;gap:10px;margin:14px 0 18px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--keyBg);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
 .opt b{display:block;font:600 17px Fredoka,sans-serif}
 .opt small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
-.opt .sw{flex:none;margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--no);position:relative;transition:background .2s}
+.opt .sw{flex:none;margin-left:auto;width:48px;height:28px;border-radius:999px;--glow:var(--no);--rim:var(--no);background:var(--noBg);position:relative;transition:background .2s}
 .opt .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .opt[aria-checked=true],.opt[aria-pressed=true]{border-color:var(--brand)}
-.opt[aria-checked=true] .sw{background:var(--brand)}
+.opt[aria-checked=true] .sw{--glow:var(--brand);--rim:var(--brand);background:var(--brandBg)}
 .opt[aria-checked=true] .sw::after{transform:translateX(20px)}
 .cbdemo{display:flex;gap:4px;flex:none}
 .cbdemo .tile{width:26px;height:26px;font-size:14px;border-width:0}
@@ -120,8 +128,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 .opt .val{flex:none;margin-left:auto;font:600 16px Fredoka,sans-serif;color:var(--ink)}
 #optSee>span:nth-child(2){flex:1}#optSee input{display:block;width:100%;height:44px;margin:0;accent-color:var(--brand)}
 .sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
-.snd{min-height:48px;border:2px solid transparent;border-radius:14px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;text-align:left;padding:8px 12px}
-.snd[aria-pressed=true]{border-color:var(--brand);background:light-dark(#dff0da,#1f3a2a)}
+.snd{min-height:48px;border:2px solid transparent;border-radius:14px;background:var(--keyBg);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;text-align:left;padding:8px 12px}
+.snd[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,light-dark(#dff0da,#1f3a2a) var(--p),transparent)}
 .vol{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
 .vol input{flex:1;accent-color:var(--brand)}
 .vol.off{opacity:.4}
@@ -149,7 +157,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 :root[data-big] .small,:root[data-big] .opt small{font-size:16px}
 :root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b,:root[data-big] #toast{font-size:19px}
 @media (min-width:431px){:root[data-big] #sub{font-size:16px}}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--a:1}#optSee{display:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--fill:1}#optSee{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .opt-h{font:600 18px Fredoka,sans-serif;color:var(--brandInk);margin:0}
 .opt-h+.opts{margin-top:8px}
@@ -159,8 +167,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-vi
 /* Where's home?: type a place or pick a region. */
 #placeForm label{display:block;font:600 16px Fredoka,sans-serif;margin-bottom:6px}
 .place{display:flex;gap:8px}
-#place{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--solid);color:var(--ink);font:600 17px Nunito,system-ui,sans-serif}
+#place{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:600 17px Nunito,system-ui,sans-serif}
 .place .btn{flex:0 0 auto;padding:6px 18px}
-#placeSay:not(:empty){margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:light-dark(#e3f1f7,#16293a)}
+#placeSay:not(:empty){margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,light-dark(#e3f1f7,#16293a) var(--p),transparent)}
 #placeSay p{margin:0}#placeSay .btn{margin-top:10px;width:100%}
 #homesH{margin:14px 0 0}#homes{margin-top:8px}

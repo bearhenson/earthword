@@ -31,9 +31,16 @@ Scott asked for found words in alphabetical order and a way to show the rest. A 
 
 **Show hints** sits under Show all words and says where to look, never which words are left. Scott chose to count the same words Show all words lists, found or not, so the numbers stay the same all day and wild words are left out. A grid counts them by first letter and length, with totals at the far right and along the bottom, and a list below counts them by first two letters. On a narrow screen a wide grid scrolls sideways in its own box while the totals stay in view. Scott approved the release on 30 December 2026.
 
-## See-through board, 30 December 2026
+## See-through game, 30 December 2026
 
-Scott asked for the board and interface to show more of the picture, starting at 50%, with a setting. It covers all three games and the launcher, so they stay one family. The blur behind the card is gone, because it hid the picture. The card, panels, keys, empty tiles and header buttons are see-through; coloured tiles, the green action buttons, the flower and pop-ups stay solid, because they carry the play or longer reading. **See-through board** in Settings runs from 0% to 60%. It stops at 60% because small text would become hard to read over very dark or very bright photos beyond that. Small text on the page is a little darker, or lighter in dark mode, than in pop-ups for the same reason. Reduced transparency and more contrast on the device still make everything solid, and the setting is then hidden.
+Scott asked for the interface to show more of the picture, starting at 50%, with a setting for the whole game that goes all the way to 100% and covers every dialog and control. The launcher and all three games follow the same setting, **See-through game**. The blur behind the card is gone, because it hid the picture. The first version (PR 17) stopped at 60% and kept coloured tiles and pop-ups solid; Scott asked for no limit and no exceptions.
+
+- **What fades:** the card, panels, header, keys, tiles, buttons, the flower, badges and pop-ups. At 100% their backgrounds are gone.
+- **What stays:** letters, icons, the logo, the game pictures and outlines. As backgrounds fade, letters get a soft glow in the colour that was behind them and controls get an outline, so buttons can still be found and green, gold and grey still tell the player how a guess went.
+- **Pop-ups:** the game steps aside while one is open. Otherwise its letters would show through the text.
+- **Device settings:** reduced transparency and more contrast still make everything solid, and the setting is then hidden.
+
+This version awaits Scott's approval for release.
 
 ## Where's home? and neighbours
 
