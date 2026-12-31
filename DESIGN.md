@@ -40,7 +40,7 @@ Scott asked for the interface to show more of the picture, starting at 50%, with
 - **Pop-ups:** the game steps aside while one is open. Otherwise its letters would show through the text.
 - **Device settings:** reduced transparency and more contrast still make everything solid, and the setting is then hidden.
 
-This version awaits Scott's approval for release.
+Scott approved this version for release on 30 December 2026 (PR 18).
 
 ## Where's home? and neighbours
 

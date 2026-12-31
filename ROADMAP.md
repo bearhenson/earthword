@@ -22,7 +22,7 @@ Scott asked for a launcher as the opening screen, with common Home, How to play,
 - [x] Make the board and controls 50% see-through in every game, with a See-through board setting.
 - [x] Scott approved the release of Show hints and the see-through board to main on 30 December 2026 (PR #17).
 - [x] Let the see-through setting reach 100% and cover every tile, button and pop-up, as Scott asked on 30 December 2026.
-- [ ] Scott approves the release of the 100% see-through setting to main.
+- [x] Scott approved the release of the 100% see-through setting to main on 30 December 2026 (PR #18).
 - [ ] Try Show all words, Show hints and the see-through setting on iPhone 13 mini and iPad mini 6, and with VoiceOver.
 
 ## Local nature: where's home?
