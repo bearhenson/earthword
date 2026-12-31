@@ -46,6 +46,8 @@ Scott asked for the interface to show more of the picture, starting at 50%, with
 
 Scott approved this version for release on 30 December 2026 (PR 18).
 
+On 31 December 2026 Scott tried it on a phone, where it worked less well than on the desktop, and asked for a 45% default and its release. A player who has moved the slider keeps their own choice.
+
 ## Where's home? and neighbours
 
 Scott approved this for the live site on 26 December 2026; device checks are still open. The exploration behind it is in Notion, under Project Docs.
